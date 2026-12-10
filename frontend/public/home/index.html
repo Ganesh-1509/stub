@@ -11,7 +11,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fbf8f4">
+<meta name="theme-color" content="#f4eee3">
 <!-- <link rel="canonical" href="https://[the client's domain]/"> : no domain yet -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #fbf8f4; --p-surface: #f3eee7; --p-ink: #1d1b20; --p-muted: #57525c;
-  --p-accent: #1d1b20; --p-accent-ink: #ffffff; --p-action: #1d1b20; --p-action-ink: #ffffff;
-  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
-  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --p-bg: #f4eee3; --p-surface: #eae1d1; --p-ink: #20251f; --p-muted: #535a50;
+  --p-accent: #3e5c44; --p-accent-ink: #ffffff; --p-action: #3e5c44; --p-action-ink: #ffffff;
+  --p-inv-bg: #2f4834; --p-inv-surface: #3e5c44; --p-inv-ink: #f4eee3; --p-inv-muted: #d2e1c8;
+  --p-inv-accent: #f4eee3; --p-inv-accent-ink: #2f4834; --p-inv-action: #f4eee3; --p-inv-action-ink: #2f4834;
   --font-display: "Funnel Display", system-ui, sans-serif;
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -55,15 +55,44 @@
 <style>
   /* page transitions between the landing page and the app (both opt in) */
   @view-transition { navigation: auto; }
-  /* pastel accents shared with the app (src/lib/theme.js) */
-  .hero__kicker .dot { background: #e98aa8; }
-  .bk__photo { box-shadow: 0 0 0 8px #e4def7; margin: 8px; }
-  .mb__date { background: #fbd9e3 !important; color: #7a2340; }
-  .mb__date small { color: #7a2340 !important; }
-  #how .card:nth-child(1) .panel { background: linear-gradient(150deg, #fbd9e3, #ffddcc) !important; }
-  #how .card:nth-child(2) .panel { background: linear-gradient(150deg, #d3e7fa, #e4def7) !important; }
-  #how .card:nth-child(3) .panel { background: linear-gradient(150deg, #d2f0de, #fcefc0) !important; }
-  #bookings .frame { background: linear-gradient(150deg, #e4def7, #fbd9e3) !important; border-color: transparent !important; }
+  /* sage and sand: the same pastel family as the app (src/lib/theme.js).
+     Each section sits on its own full-width pastel ground, so the page reads in bands. */
+  header.nav { background: #e4ecdd; border-bottom-color: #d2e1c8; }
+  main > section.hero { background: radial-gradient(60% 80% at 85% 20%, #ccdfec 0%, transparent 60%), radial-gradient(50% 70% at 0% 100%, #d2e1c8 0%, transparent 60%), #f4eee3; }
+  main > #events { background: #e4ecdd; }
+  main > #how { background: #e1ecf3; }
+  main > #seats { background: #2f4834; color: #f4eee3; }
+  main > #seats p, main > #seats dt { color: #d2e1c8; }
+  main > #seats h2 { color: #f4eee3; }
+  main > #seats { --ink: #f4eee3; --muted: #d2e1c8; --line: rgb(244 238 227 / 0.2); }
+  main > #bookings { background: #f4eee3; }
+  main > #questions { background: #e4ecdd; }
+  .hero__kicker .dot { background: #3e5c44; }
+  .bk__photo { box-shadow: 0 0 0 8px #d2e1c8; margin: 8px; }
+  .bk__row, .mb__date { background: #e4ecdd !important; }
+  .mb__date { color: #2f4834; }
+  .mb__date small { color: #3e5c44 !important; }
+  .mb__pill { background: #cdebdf; color: #1f5b47; }
+  #how .card:nth-child(1) .panel { background: linear-gradient(150deg, #d2e1c8, #e4ecdd) !important; }
+  #how .card:nth-child(2) .panel { background: linear-gradient(150deg, #ccdfec, #e1ecf3) !important; }
+  #how .card:nth-child(3) .panel { background: linear-gradient(150deg, #eae1d1, #f1e6c4) !important; }
+  #bookings .frame { background: linear-gradient(150deg, #d2e1c8, #ccdfec) !important; border-color: transparent !important; }
+  .app.ui { box-shadow: 0 30px 60px -30px rgb(47 72 52 / 0.45); }
+  /* the calendar mock's highlighted dates take the page's one action colour (sage), not ink */
+  .app .ui-cal__d:is(.is-start, .is-end) b, .app .ui-cal__ev.is-now .ui-cal__date { background: #3e5c44 !important; }
+  .app .ui-cal__date { background: #e4ecdd !important; box-shadow: none !important; }
+  /* the floating fact sits inside the photo, clear of its edges */
+  .hero__media .ly-float--tr { top: calc(var(--s-5) + 12px); right: calc(var(--s-5) + 12px); }
+  @media (max-width: 639px) { .hero__media .ly-float { display: none; } }
+  /* hero: three facts on the picture's bottom line fill the column under the buttons */
+  .hero__text { display: flex; flex-direction: column; align-self: stretch; }
+  .hero__text .hero__facts { margin-top: auto; padding-top: var(--s-6); border-top: 1px solid #d2e1c8; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__text .hero__facts > div { grid-column: auto; }
+  .hero__text .hero__facts dd { font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: -0.02em; color: #2f4834; }
+  @media (max-width: 1023px) { .hero__text .hero__facts { display: none; } }
+  /* the FAQ answers in two columns, so the section uses its width */
+  #questions .faq { column-gap: var(--s-7); }
+  #questions .faq h3 { color: #2f4834; }
 
   /* app-frame recipe (sections-library.md) */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -92,7 +121,7 @@
   .facts-row { margin-top: var(--s-8); }
   #contact .close__word { line-height: 1.05; }
   @media (min-width: 1024px) { .faq-grid { grid-template-rows: auto minmax(0, 1fr); } .faq-grid > .faq { grid-row: 1 / span 2; } .faq-grid > .frame--fill { grid-row: 2; grid-column: 1 / span 5; } }
-  .facts-row dd { margin: 0; font: var(--display-weight) var(--t-stat)/1 var(--font-display); letter-spacing: -0.03em; }
+  .facts-row dd { margin: 0; font: var(--display-weight) calc(var(--t-h2) * 0.96)/1 var(--font-display); letter-spacing: -0.04em; color: #f4eee3; }
   .facts-row dt { margin-top: var(--s-2); color: var(--muted); font-size: var(--t-small); }
   @media (max-width: 639px) { #how .panel { --p-h: 200px; } }
 
@@ -177,6 +206,11 @@
         <h1 id="hero-h">Event tickets across India</h1>
         <p class="hero__lead">Concerts, matches, talks and shows, each with its seats left and its price. Pick up to 10 tickets, see the total, confirm, and the seats are yours.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/register">Book tickets<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#events">See the event list</a></div>
+        <dl class="hero__facts">
+          <div><dt>Per booking</dt><dd>Up to 10 seats</dd></div>
+          <div><dt>Kinds of event</dt><dd>7 categories</dd></div>
+          <div><dt>Cancel</dt><dd>Until doors open</dd></div>
+        </dl>
       </div>
       <div class="hero__media span-6 start-7">
         <div class="ui ui-panel bk" role="img" aria-label="The booking dialog for Hamlet at Prithvi Theatre: three tickets at ₹750, ₹2,250 in total, only six seats left">

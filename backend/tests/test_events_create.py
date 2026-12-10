@@ -96,3 +96,14 @@ def test_validation_errors_have_a_readable_message(client, admin_headers):
     response = client.post("/api/events", json=event_payload(price=-1), headers=admin_headers)
 
     assert response.json()["detail"] == "price: Input should be greater than or equal to 0"
+
+
+def test_token_of_a_deleted_user_is_rejected(client, db_session, admin_headers):
+    from app.models import User
+
+    db_session.query(User).filter_by(email="admin@example.com").delete()
+    db_session.commit()
+
+    response = client.post("/api/events", json=event_payload(), headers=admin_headers)
+
+    assert response.status_code == 401

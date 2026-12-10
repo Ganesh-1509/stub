@@ -93,6 +93,44 @@ describe('EventsPage', () => {
     expect(screen.getByText('Only 8 left')).toBeInTheDocument()
   })
 
+  it('spotlights the soonest event that can still be booked, skipping sold-out ones', async () => {
+    const soldOut = apiEvent({
+      id: 3,
+      code: 'JAZZ',
+      name: 'Jazz Night',
+      starts_at: '2027-01-01T14:30:00+00:00',
+      seats_available: 0,
+      is_bookable: false,
+    })
+    const later = apiEvent({ id: 2, code: 'DERBY', name: 'City Derby', starts_at: '2027-03-01T14:30:00+00:00' })
+    fakeApi({ 'GET /api/events': [soldOut, hamlet, later] })
+
+    renderPage(<EventsPage />)
+
+    const spotlight = await screen.findByRole('complementary', { name: 'Next up' })
+    expect(within(spotlight).getByText('Hamlet')).toBeInTheDocument()
+    expect(within(spotlight).queryByText('Jazz Night')).not.toBeInTheDocument()
+  })
+
+  it('books the spotlighted event straight from the spotlight', async () => {
+    fakeApi({ 'GET /api/events': [hamlet] })
+    renderPage(<EventsPage />)
+
+    const spotlight = await screen.findByRole('complementary', { name: 'Next up' })
+    await userEvent.click(within(spotlight).getByRole('button', { name: 'Book next: Hamlet' }))
+
+    expect(screen.getByRole('dialog', { name: /hamlet/i })).toBeInTheDocument()
+  })
+
+  it('shows no spotlight when nothing can be booked', async () => {
+    fakeApi({ 'GET /api/events': [apiEvent({ seats_available: 0, is_bookable: false })] })
+    renderPage(<EventsPage />)
+
+    await screen.findByRole('heading', { name: '1 event coming up' })
+
+    expect(screen.queryByRole('complementary', { name: 'Next up' })).not.toBeInTheDocument()
+  })
+
   it('shows the API error when the event list cannot load', async () => {
     fakeApi({ 'GET /api/events': { status: 500, body: { detail: 'Database is down' } } })
 

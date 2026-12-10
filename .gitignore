@@ -20,3 +20,7 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+
+# Design-skill working files
+.taste-skill/
+shots/

@@ -6,7 +6,7 @@ import BookingDialog from '../components/BookingDialog'
 import EventCard from '../components/EventCard'
 import FilterPanel from '../components/FilterPanel'
 import { useToast } from '../components/Toast'
-import useTilt from '../components/useTilt'
+import TypingHeadline from '../components/TypingHeadline'
 import { activeFilterCount, filtersFromParams, paramsFromFilters } from '../lib/filters'
 import { availability, formatDateTime, formatPrice } from '../lib/format'
 import { CATEGORIES, categoryLabel, eventImage } from '../lib/images'
@@ -92,9 +92,10 @@ export default function EventsPage() {
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
           <div>
             <p className="eyebrow">Hi {firstName}</p>
-            <h1 className="mt-2 max-w-3xl text-4xl leading-[1.02] sm:text-6xl">
-              Book seats for concerts, matches and talks
-            </h1>
+            <TypingHeadline
+              text="Book seats for concerts, matches and talks"
+              className="mt-2 max-w-3xl text-4xl leading-[1.02] sm:text-6xl"
+            />
             <p className="mt-4 max-w-xl text-muted">
               Every event shows the seats left before you book. Choose how many you need and you're in.
             </p>
@@ -233,12 +234,10 @@ function NextUp({ event, onBook }) {
   const tone = categoryTone(event.category)
   const seats = availability(event)
   const image = eventImage(event)
-  const tilt = useTilt(10)
   return (
     <aside
-      {...tilt}
       aria-label="Next up"
-      className="group tilt tilt--rest relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
+      className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
     >
       <div className="p-2 pb-0" style={{ background: tone.tint }}>
         <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">

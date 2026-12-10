@@ -79,26 +79,27 @@
   }
 }
 
+/* One button system: primary (cobalt), quiet (outlined), ghost (text), danger. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 text-sm font-medium whitespace-nowrap transition duration-150 select-none;
+  @apply active:scale-[0.97] disabled:pointer-events-none;
+}
+@utility btn-primary {
+  @apply btn bg-accent text-white hover:-translate-y-px hover:bg-accent-deep;
+  @apply disabled:bg-surface disabled:text-muted;
+}
+@utility btn-quiet {
+  @apply btn border border-line bg-card text-ink hover:-translate-y-px hover:border-ink/40;
+  @apply disabled:text-muted;
+}
+@utility btn-ghost {
+  @apply btn px-3 text-muted hover:bg-surface hover:text-ink;
+}
+@utility btn-danger {
+  @apply btn bg-danger text-white hover:brightness-110;
+}
+
 @layer components {
-  /* One button system: primary (cobalt), quiet (outlined), ghost (text). */
-  .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] px-4 text-sm font-medium whitespace-nowrap transition duration-150 select-none;
-    @apply active:scale-[0.97] disabled:pointer-events-none disabled:opacity-100;
-  }
-  .btn-primary {
-    @apply btn bg-accent text-white hover:bg-accent-deep hover:-translate-y-px;
-    @apply disabled:bg-surface disabled:text-muted;
-  }
-  .btn-quiet {
-    @apply btn border border-line bg-card text-ink hover:border-ink/40 hover:-translate-y-px;
-    @apply disabled:text-muted;
-  }
-  .btn-ghost {
-    @apply btn px-3 text-muted hover:bg-surface hover:text-ink;
-  }
-  .btn-danger {
-    @apply btn bg-danger text-white hover:brightness-110;
-  }
 
   .field {
     @apply block w-full min-h-11 rounded-[var(--radius-control)] border border-line bg-card px-3.5 text-[15px] text-ink transition placeholder:text-muted/70;

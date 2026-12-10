@@ -32,8 +32,11 @@ const navClass = ({ isActive }) =>
 
 export default function Layout() {
   const { user, isAdmin, logout } = useAuth()
-  const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
+  // The menu is open only on the page it was opened on, so any page change closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState(null)
+  const menuOpen = menuOpenOn === pathname
+  const setMenuOpen = (open) => setMenuOpenOn(open ? pathname : null)
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -45,7 +48,7 @@ export default function Layout() {
       </a>
       <header className="sticky top-0 z-40 border-b border-line/60 bg-ground/75 backdrop-blur-xl [view-transition-name:site-header]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/" viewTransition className="rounded-md" aria-label="Stub, all events">
+          <Link to="/" viewTransition className="inline-flex min-h-11 items-center rounded-md" aria-label="Stub, all events">
             <Logo />
           </Link>
 
@@ -79,7 +82,7 @@ export default function Layout() {
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
             <svg viewBox="0 0 20 20" className="size-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
               {menuOpen ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}

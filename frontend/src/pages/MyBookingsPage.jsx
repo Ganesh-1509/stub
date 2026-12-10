@@ -132,7 +132,7 @@ function BookingTicket({ booking, onCancel, style }) {
 
   return (
     <li
-      className={`card flex flex-col overflow-hidden animate-[var(--animate-pop)] sm:flex-row ${cancelled ? 'opacity-70' : ''}`}
+      className={`card flex flex-col overflow-hidden animate-[var(--animate-card-in)] sm:flex-row ${cancelled ? 'opacity-70' : ''}`}
       style={style}
     >
       <div className="relative h-32 shrink-0 p-2 sm:h-auto sm:w-48" style={{ background: tone.tint }}>

@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="assets/ui/search/fragment.css">
 <link rel="stylesheet" href="assets/ui/slider/fragment.css">
 <link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<script>try { if (localStorage.getItem('stub.motion') === 'paused') document.documentElement.dataset.motion = 'paused' } catch {}</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -89,6 +90,23 @@
   @media (max-width: 639px) { .backdrop__orb { display: none; } .backdrop__ticket { opacity: 0.3 !important; } }
   /* text inside the drawn windows is petrol */
   .bk, .mb { color: #002d37; }
+
+  /* "No seat sold twice": a field of seats laid back in 3D; the five that were left
+     rise in saffron (the concurrency test's 5 seats). Large screens only, beside the words. */
+  #seats .wrap { position: relative; }
+  .seat-stage { position: absolute; right: 7%; top: 40%; width: min(30vw, 420px); aspect-ratio: 1.35; translate: 0 -50%; perspective: 1100px; pointer-events: none; }
+  .seat-stage__grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; height: 100%; transform: rotateX(58deg) rotateZ(-26deg); transform-style: preserve-3d; }
+  .seat-stage__grid i { border-radius: 8px 8px 4px 4px; background: rgb(254 240 221 / 0.13); box-shadow: inset 0 -5px 0 rgb(0 0 0 / 0.28); transform-style: preserve-3d;
+    animation: seat-wave 4.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) calc(var(--i) * -0.075s) infinite alternate; }
+  .seat-stage__grid i.is-taken { background: #f7a724; box-shadow: inset 0 -5px 0 rgb(184 110 0 / 0.9), 0 18px 30px -8px rgb(247 167 36 / 0.55);
+    animation: seat-rise 3.2s cubic-bezier(0.2, 0.85, 0.25, 1) calc(var(--i) * -0.05s) infinite alternate; }
+  @keyframes seat-wave { from { transform: translateZ(0); } to { transform: translateZ(9px); } }
+  @keyframes seat-rise { from { transform: translateZ(10px); } to { transform: translateZ(46px); } }
+  @media (max-width: 1023px) { .seat-stage { display: none; } }
+
+  /* honour the app's "Pause background motion" choice (same site, same setting) */
+  html[data-motion="paused"] .backdrop > span, html[data-motion="paused"] .seat-stage__grid i, html[data-motion="paused"] .hero__media { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .seat-stage__grid i { animation: none; } }
   /* on a phone the booking window shows whole: a shorter photo, tighter spacing */
   @media (max-width: 639px) { .hero__media > .bk { padding: 16px; gap: 8px; } .hero__media .bk .bk__photo { flex: 0 0 84px; min-height: 0; margin: 4px; } .hero__media .bk .bk__title { font-size: 24px; } }
   .ui { --fx-bg: #fef0dd; --fx-surface: #f3dfc2; --fx-ink: #002d37; --fx-muted: #3e5458; --fx-accent: #f7a724; --fx-accent-ink: #002d37; }
@@ -462,6 +480,7 @@
         <h2 class="mo-lt__type" id="seats-h">No seat sold twice</h2>
         <p>When more people ask for the last seats than there are seats, only that many bookings go through. A test fires the requests at once on every change to the code.</p>
       </div>
+      <div class="seat-stage" aria-hidden="true"><div class="seat-stage__grid"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34" class="is-taken"></i><i style="--i:35" class="is-taken"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i><i style="--i:42"></i><i style="--i:43"></i><i style="--i:44" class="is-taken"></i><i style="--i:45" class="is-taken"></i><i style="--i:46" class="is-taken"></i><i style="--i:47"></i><i style="--i:48"></i><i style="--i:49"></i><i style="--i:50"></i><i style="--i:51"></i><i style="--i:52"></i><i style="--i:53"></i><i style="--i:54"></i><i style="--i:55"></i><i style="--i:56"></i><i style="--i:57"></i><i style="--i:58"></i><i style="--i:59"></i></div></div>
       <dl class="facts-row grid">
         <div class="span-4"><dd>20</dd><dt>requests at once</dt></div>
         <div class="span-4"><dd>5</dd><dt>seats left</dt></div>

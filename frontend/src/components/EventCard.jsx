@@ -22,7 +22,7 @@ export default function EventCard({ event, onBook, style }) {
 
   return (
     <article
-      className="group card tilt relative flex flex-col overflow-hidden hover:shadow-[var(--shadow-lift)] animate-[var(--animate-pop)]"
+      className="group card tilt relative flex flex-col overflow-hidden hover:shadow-[var(--shadow-lift)] animate-[var(--animate-card-in)]"
       {...tilt}
       style={{ ...style, '--tone-tint': tone.tint, '--tone-ink': tone.ink }}
     >

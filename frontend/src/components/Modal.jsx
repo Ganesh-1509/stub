@@ -41,7 +41,7 @@ export default function Modal({ title, onClose, children, wide = false }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`surface-light relative max-h-[92vh] w-full overflow-y-auto rounded-t-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] sm:rounded-[var(--radius-card)] ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
+        className={`surface-light relative max-h-[92vh] w-full overflow-y-auto rounded-t-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] origin-top animate-[var(--animate-swing)] sm:rounded-[var(--radius-card)] ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
       >
         <button
           type="button"

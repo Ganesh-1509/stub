@@ -5,8 +5,8 @@
 #   1. a logged-out visit to / shows the public landing page
 #   2. register a new account (lands on the events page)
 #   3. book 2 tickets for an event and see the confirmation
-#   4. find the booking under My bookings and cancel it (two-step)
-#   5. log in as an admin and open Manage events
+#   4. find the booking under My bookings, cancel it, undo, cancel again
+#   5. log in with the one-click demo admin and see Manage events and sales
 #
 # Needs both servers running (backend on :8000, frontend on :5173) and the demo
 # data (python -m app.cli seed). Each run books and then cancels, so seat counts
@@ -19,8 +19,6 @@ set -euo pipefail
 
 BASE_URL="${BASE_URL:-http://localhost:5173}"
 EVENT="${EVENT:-Arijit Singh Live}"
-ADMIN_EMAIL="${ADMIN_EMAIL:-admin@eventbooking.dev}"
-ADMIN_PASSWORD="${ADMIN_PASSWORD:-admin12345}"
 SHOTS="${SHOTS:-e2e/screenshots}"
 export AGENT_BROWSER_DEFAULT_TIMEOUT="${AGENT_BROWSER_DEFAULT_TIMEOUT:-15000}"
 
@@ -67,6 +65,7 @@ ab wait --text "Up to 10 per booking"
 ab find role button click --name "Add a ticket"
 ab find role button click --name "Confirm 2 tickets"
 ab wait --text "You're going to $EVENT"
+ab wait --text "Download ticket"
 ab screenshot "$SHOTS/03-booked.png"
 
 step "4. Cancel it from My bookings"
@@ -77,17 +76,24 @@ ab wait --text "Release 2 seats?"
 ab find role button click --name "Yes, cancel"
 ab wait --text "Cancelled. 2 seats released."
 ab wait --text "No upcoming tickets"
+
+step "4b. Undo the cancellation, then cancel again (seats end where they started)"
+ab find role button click --name "Undo"
+ab wait --text "Booking restored"
+ab wait --text "2 tickets for 1 upcoming event."
+ab find role button click --name "Cancel booking"
+ab find role button click --name "Yes, cancel"
+ab wait --text "No upcoming tickets"
 ab screenshot "$SHOTS/04-cancelled.png"
 
-step "5. Admin can open Manage events"
+step "5. One-click demo admin sees Manage events and the sales overview"
 ab find role button click --name "Log out"
 ab open "$BASE_URL/login"
-ab find label "Email" fill "$ADMIN_EMAIL"
-ab find label "Password" fill "$ADMIN_PASSWORD"
-ab find role button click --name "Log in"
+ab find role button click --name "Try as admin"
 ab wait --text "events coming up"
 ab open "$BASE_URL/admin"
 ab wait --text "seats on sale"
+ab wait --text "Revenue by event"
 ab screenshot "$SHOTS/05-admin.png"
 
 step "No uncaught page errors"

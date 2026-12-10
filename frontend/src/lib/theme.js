@@ -1,26 +1,27 @@
 /**
- * Pastel tones, one per event category. `tint` is the soft background and
- * `ink` the dark text of the same hue that reads on it (6.6:1 contrast or more).
+ * Pastel tones in one blue, green and beige family, one per event category.
+ * `tint` is the soft background and `ink` the dark text of the same hue that
+ * reads on it (6.2:1 contrast or more).
  */
 const TONES = {
-  rose: { tint: '#FBD9E3', ink: '#7A2340' },
-  sky: { tint: '#D3E7FA', ink: '#17497A' },
-  mint: { tint: '#D2F0DE', ink: '#1B5A37' },
-  lilac: { tint: '#E4DEF7', ink: '#45397D' },
-  butter: { tint: '#FCEFC0', ink: '#6A4F00' },
-  peach: { tint: '#FFDDCC', ink: '#7C3517' },
-  sage: { tint: '#E0EAD6', ink: '#3B5530' },
-  neutral: { tint: '#EFEAE3', ink: '#3A3640' },
+  sage: { tint: '#D2E1C8', ink: '#3E5C44' },
+  sky: { tint: '#CCDFEC', ink: '#2D5670' },
+  mint: { tint: '#CDEBDF', ink: '#1F5B47' },
+  sand: { tint: '#EADFCB', ink: '#5E4A2C' },
+  butter: { tint: '#F1E6C4', ink: '#5D4A12' },
+  seafoam: { tint: '#CFE7E6', ink: '#1F5552' },
+  olive: { tint: '#E0E4C4', ink: '#4B5320' },
+  neutral: { tint: '#EAE1D1', ink: '#4A4438' },
 }
 
 const BY_CATEGORY = {
-  concert: 'rose',
+  concert: 'sage',
   conference: 'sky',
   sports: 'mint',
-  theatre: 'lilac',
+  theatre: 'sand',
   comedy: 'butter',
-  festival: 'peach',
-  workshop: 'sage',
+  festival: 'seafoam',
+  workshop: 'olive',
 }
 
 export function categoryTone(category) {

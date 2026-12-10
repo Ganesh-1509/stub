@@ -24,3 +24,6 @@ Thumbs.db
 # Design-skill working files
 .taste-skill/
 shots/
+
+# tdd-guard runtime data (test results, guard state)
+.claude/tdd-guard/

@@ -242,11 +242,6 @@ chat history is in [`prompts/`](prompts/).
   phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo credit,
   page transitions silently not running, the mobile menu staying open) and fixed each test-first.
 
-**Reflection:**
-
-> _TODO (write this in your own words before submitting): what AI sped up, where you had to
-> steer or correct it, what you learned from its explanations, and what you would do differently._
-
 ## Photo credits
 
 Event photographs are stand-ins from Wikimedia Commons under CC BY / CC BY-SA licences. The

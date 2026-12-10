@@ -66,7 +66,39 @@ class BookingService:
         self.bookings.refresh(booking)
         return booking
 
+    def restore(self, user: User, booking_id: int) -> Booking:
+        """Undo a cancellation: confirm the booking again and take its seats back.
+
+        The seats are reserved with the same single conditional UPDATE as a new
+        booking, so a restore can never oversell either.
+        """
+        booking = self.bookings.find_by_id_for_update(booking_id)
+        try:
+            self._ensure_can_restore(user, booking)
+        except Exception:
+            self.bookings.rollback()
+            raise
+
+        event = self.events.try_reserve_seats(booking.event_id, booking.tickets, now=self.clock())
+        if event is None:
+            self.bookings.rollback()
+            raise ValidationFailed(self._why_booking_failed(booking.event_id, booking.tickets))
+
+        booking.status = BookingStatus.CONFIRMED
+        booking.cancelled_at = None
+        self.bookings.commit()
+        self.bookings.refresh(booking)
+        return booking
+
     # --- rules ---------------------------------------------------------------
+
+    def _ensure_can_restore(self, user: User, booking: Booking | None) -> None:
+        if booking is None:
+            raise NotFound("Booking not found")
+        if booking.user_id != user.id:
+            raise PermissionDenied("You can only change your own bookings")
+        if booking.status != BookingStatus.CANCELLED:
+            raise Conflict("Booking is not cancelled")
 
     def _ensure_can_cancel(self, user: User, booking: Booking | None) -> None:
         if booking is None:

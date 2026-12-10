@@ -16,3 +16,8 @@ def my_bookings(service: BookingServiceDep, user: CurrentUser):
 @router.post("/{booking_id}/cancel", response_model=BookingResponse)
 def cancel_booking(booking_id: int, service: BookingServiceDep, user: CurrentUser):
     return service.cancel(user, booking_id)
+
+
+@router.post("/{booking_id}/restore", response_model=BookingResponse)
+def restore_booking(booking_id: int, service: BookingServiceDep, user: CurrentUser):
+    return service.restore(user, booking_id)

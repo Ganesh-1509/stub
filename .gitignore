@@ -32,3 +32,6 @@ shots/
 e2e/screenshots/
 .neon
 .vercel
+
+# Launch-video working files (final video lives in docs/)
+brag-output/

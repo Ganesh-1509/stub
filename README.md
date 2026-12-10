@@ -1,3 +1,7 @@
+<a href="docs/demo/stub-demo.mp4"><img src="docs/demo/stub-demo.gif" alt="A 20-second tour of Stub: searching events, booking seats with a live total, cancelling with undo, and the admin sales dashboard" width="100%"></a>
+
+<sub>▶ A 20-second tour of the live app (silent preview). Click it for the full video with sound.</sub>
+
 # Stub: Event Ticket Booking System
 
 [![CI](https://github.com/Ganesh-1509/stub/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganesh-1509/stub/actions/workflows/ci.yml)
@@ -225,6 +229,7 @@ with these open-source add-ons:
 | [tdd-guard](https://github.com/nizos/tdd-guard) | A hook that blocks AI edits not backed by a failing test |
 | [agent-browser](https://github.com/vercel-labs/agent-browser) | Real-browser end-to-end test and visual QA at 1440, 1024, 768, 390 and 375px |
 | [design-motion-principles](https://github.com/kylezantos/design-motion-principles) | Rules for the 3D motion: purpose, timing, easing, interruptible transitions, reduced motion |
+| [brag](https://github.com/latent-spaces/brag) (`/brag-slim`) | The 20-second tour at the top: storyboard, real screens captured from the live site, rendered frame by frame in Chrome with a generated soundtrack, encoded with ffmpeg |
 | dataviz (Claude skill) | Chart form, mark specs and the palette validator for the admin sales chart |
 
 Every commit it helped with carries a `Co-Authored-By: Claude` trailer, and the full, unedited

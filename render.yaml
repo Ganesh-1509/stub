@@ -1,0 +1,17 @@
+# Render Blueprint for the backend API (https://render.com/docs/blueprint-spec).
+# In Render: New > Blueprint > pick this repo, then paste DATABASE_URL (from Neon) when asked.
+services:
+  - type: web
+    name: stub-event-booking-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false # secret: the Neon connection string, entered in the dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_MINUTES
+        value: "60"

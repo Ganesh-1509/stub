@@ -1,10 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { categoryTone } from './theme'
 import { CATEGORIES } from './images'
+import { categoryTone } from './theme'
 
 describe('categoryTone', () => {
-  it('gives concerts the rose tone', () => {
-    expect(categoryTone('concert')).toEqual({ name: 'rose', tint: '#FBD9E3', ink: '#7A2340' })
+  it('gives concerts the sage tone', () => {
+    expect(categoryTone('concert')).toEqual({ name: 'sage', tint: '#D2E1C8', ink: '#3E5C44' })
+  })
+
+  it('gives conferences the sky tone', () => {
+    expect(categoryTone('conference')).toEqual({ name: 'sky', tint: '#CCDFEC', ink: '#2D5670' })
   })
 
   it('gives every category its own tone, so categories are told apart at a glance', () => {
@@ -13,7 +17,15 @@ describe('categoryTone', () => {
     expect(new Set(names).size).toBe(CATEGORIES.length)
   })
 
-  it('falls back to a neutral tone for a category it does not know', () => {
-    expect(categoryTone('opera')).toEqual({ name: 'neutral', tint: '#EFEAE3', ink: '#3A3640' })
+  it('keeps every tone in the blue, green and beige family', () => {
+    const family = ['sage', 'sky', 'mint', 'sand', 'butter', 'seafoam', 'olive']
+
+    for (const category of CATEGORIES) {
+      expect(family).toContain(categoryTone(category).name)
+    }
+  })
+
+  it('falls back to a neutral sand tone for a category it does not know', () => {
+    expect(categoryTone('opera')).toEqual({ name: 'neutral', tint: '#EAE1D1', ink: '#4A4438' })
   })
 })

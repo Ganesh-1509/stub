@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import credits from '../../public/img/credits.json'
+import { loadMotionPaused, saveMotionPaused } from '../lib/motion'
+import Backdrop3D from './Backdrop3D'
 
 export function Logo({ inverted = false }) {
   return (
@@ -33,6 +35,7 @@ const navClass = ({ isActive }) =>
 export default function Layout() {
   const { user, isAdmin, logout } = useAuth()
   const { pathname } = useLocation()
+  const [motionPaused, setMotionPaused] = useMotionPause()
   // The menu is open only on the page it was opened on, so any page change closes it.
   const [menuOpenOn, setMenuOpenOn] = useState(null)
   const menuOpen = menuOpenOn === pathname
@@ -40,6 +43,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <Backdrop3D />
       <a
         href="#main"
         className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
@@ -115,7 +119,20 @@ export default function Layout() {
 
       <footer className="border-t border-sage-100 bg-sage-50">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
-          <Logo />
+          <div className="flex items-center justify-between gap-4">
+            <Logo />
+            <button
+              type="button"
+              className="btn-ghost min-h-11 gap-2 text-xs"
+              aria-pressed={motionPaused}
+              onClick={() => setMotionPaused(!motionPaused)}
+            >
+              <svg viewBox="0 0 16 16" className="size-3.5" fill="currentColor" aria-hidden="true">
+                {motionPaused ? <path d="M4 3l9 5-9 5z" /> : <path d="M4 3h3v10H4zM9 3h3v10H9z" />}
+              </svg>
+              Pause background motion
+            </button>
+          </div>
           <p>
             Photographs via Wikimedia Commons:{' '}
             {credits.map((photo, index) => (
@@ -131,4 +148,15 @@ export default function Layout() {
       </footer>
     </div>
   )
+}
+
+/** The visitor's choice to pause ambient motion: applied to <html data-motion> and remembered. */
+function useMotionPause() {
+  const [paused, setPaused] = useState(loadMotionPaused)
+  useEffect(() => {
+    if (paused) document.documentElement.dataset.motion = 'paused'
+    else delete document.documentElement.dataset.motion
+    saveMotionPaused(paused)
+  }, [paused])
+  return [paused, setPaused]
 }

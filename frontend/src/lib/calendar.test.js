@@ -18,7 +18,7 @@ describe('buildIcs', () => {
     expect(ics).toContain('BEGIN:VCALENDAR')
     expect(ics).toContain('DTSTART:20270115T143000Z')
     expect(ics).toContain('SUMMARY:Hamlet')
-    expect(ics).toContain('LOCATION:Prithvi Theatre\, Mumbai')
+    expect(ics).toContain('LOCATION:Prithvi Theatre\\, Mumbai')
     expect(ics).toContain('UID:booking-42@stub')
     expect(ics).toContain('END:VCALENDAR')
   })

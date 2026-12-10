@@ -65,7 +65,7 @@
       linear-gradient(in oklch 160deg, #002d37, #00262f 60%, #013340) fixed;
   }
   body { background: transparent; }
-  header.nav { background: rgb(0 45 55 / 0.82); backdrop-filter: blur(18px); border-bottom-color: rgb(254 240 221 / 0.14); }
+  header.nav { background: rgb(0 45 55 / 0.97); backdrop-filter: blur(18px); border-bottom-color: rgb(254 240 221 / 0.14); }
   main > section.hero { background: radial-gradient(60% 80% at 85% 20%, rgb(247 167 36 / 0.14) 0%, transparent 60%); }
   main > #events { background: rgb(11 62 75 / 0.78); }
   /* ivory bands: the same variables, light values */
@@ -110,19 +110,12 @@
     to { transform: translate3d(7vw, -9vh, 140px) rotateX(-18deg) rotateY(34deg) rotateZ(calc(var(--rz, 0deg) * -1)); }
   }
 
-  /* subtle 3D: the hero's booking window and the app frame sit at a slight angle
-     and settle flat under the pointer (an interruptible transition, not a loop) */
-  .hero__media { perspective: 1400px; }
-  .hero__media > .bk { transform: rotateY(14deg) rotateX(-5deg); transform-origin: 0 0; transition: transform 700ms cubic-bezier(0.2, 0.9, 0.25, 1.1); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.75); }
+  /* the hero's booking window floats gently (no tilt); the app frame sits flat */
+  .hero__media > .bk { box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.75); }
   .hero__media { animation: hero-float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
   @keyframes hero-float { from { translate: 0 0; } to { translate: 0 -7px; } }
-  .hero__media:hover > .bk { transform: none; }
-  #events .wrap { perspective: 1800px; }
-  .app.ui { transform: rotateX(-11deg); transform-origin: 50% 0; transition: transform 700ms cubic-bezier(0.22, 0.75, 0.2, 1); }
-  .app.ui:hover { transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .backdrop > span, .hero__media { animation: none; }
-    .hero__media > .bk, .app.ui { transform: none; transition: none; }
   }
 
   .hero__kicker .dot { background: #f7a724; }
@@ -153,6 +146,30 @@
   /* the FAQ answers in two columns, so the section uses its width */
   #questions .faq { column-gap: var(--s-7); }
   #questions .faq h3 { color: #002d37; }
+  /* each question can be pointed at, focused or tapped; the active one gets a saffron bar */
+  #questions .faq__item { position: relative; cursor: pointer; border-radius: 4px; }
+  #questions .faq__item::before { content: ""; position: absolute; left: -14px; top: 0.35em; bottom: 0.35em; width: 3px; border-radius: 3px; background: #f7a724; transform: scaleY(0); transform-origin: top; transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #questions .faq__item[data-active]::before { transform: scaleY(1); }
+
+  /* the 3D photo deck: photographs stacked in depth, the active one in front; earlier ones
+     swing out to the left. --o is a card's distance behind the front one. */
+  .deck { position: relative; min-height: 320px; perspective: 1400px; perspective-origin: 30% 40%; }
+  .deck__card {
+    position: absolute; inset: 0 16% 12% 0; margin: 0; overflow: hidden; border-radius: 24px;
+    box-shadow: 0 40px 70px -30px rgb(0 45 55 / 0.55), 0 0 0 1px rgb(0 45 55 / 0.08);
+    transform-origin: 0% 50%;
+    transform: translate3d(calc(min(var(--o), 3) * 5%), calc(min(var(--o), 3) * 3%), calc(min(var(--o), 3) * -150px)) rotateY(calc(min(var(--o), 3) * -14deg));
+    opacity: max(0, calc(1 - var(--o) * 0.3));
+    filter: brightness(calc(1 - var(--o) * 0.1)) saturate(calc(1 - var(--o) * 0.12));
+    z-index: calc(10 - var(--o));
+    transition: transform 850ms cubic-bezier(0.2, 0.85, 0.25, 1), opacity 600ms ease-out, filter 600ms ease-out;
+  }
+  .deck__card[data-state="front"] { box-shadow: 0 50px 90px -30px rgb(0 45 55 / 0.65), 0 0 0 3px #f7a724; }
+  .deck__card[data-state="past"] { transform: translate3d(3%, -12%, -80px) rotateX(28deg); transform-origin: 50% 0%; opacity: 0; pointer-events: none; }
+  .deck__card img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 1023px) { .deck { min-height: 300px; } .deck__card { inset: 0 14% 12% 0; } }
+  @media (max-width: 639px) { .deck__card { inset: 0 12% 3% 0; } }
+  @media (prefers-reduced-motion: reduce) { .deck__card, #questions .faq__item, #questions .faq__item::before { transition: none; } }
 
   /* app-frame recipe (sections-library.md) */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -493,14 +510,19 @@
           <p>Anything else, ask the event's organiser.</p>
         </div>
         <div class="faq span-6 start-7">
-          <div class="faq__item"><h3>How many tickets can I book at once?</h3><p>Up to 10 in one booking, and never more than the seats left.</p></div>
-          <div class="faq__item"><h3>Can I cancel a booking?</h3><p>Yes, any time before the event starts. Your seats go back on sale at once.</p></div>
-          <div class="faq__item"><h3>What happens when an event sells out?</h3><p>Its Book button turns off. If the organiser adds seats, it turns back on.</p></div>
-          <div class="faq__item"><h3>Who can add or change events?</h3><p>Only organiser accounts. Everyone else can search, book and cancel.</p></div>
-          <div class="faq__item"><h3>Do I pay for tickets in Stub?</h3><p>Not yet. Stub records each booking's total; payment is still arranged with the organiser.</p></div>
+          <div class="faq__item" data-deck-to="0" tabindex="0" data-active><h3>How many tickets can I book at once?</h3><p>Up to 10 in one booking, and never more than the seats left.</p></div>
+          <div class="faq__item" data-deck-to="1" tabindex="0"><h3>Can I cancel a booking?</h3><p>Yes, any time before the event starts. Your seats go back on sale at once.</p></div>
+          <div class="faq__item" data-deck-to="2" tabindex="0"><h3>What happens when an event sells out?</h3><p>Its Book button turns off. If the organiser adds seats, it turns back on.</p></div>
+          <div class="faq__item" data-deck-to="3" tabindex="0"><h3>Who can add or change events?</h3><p>Only organiser accounts. Everyone else can search, book and cancel.</p></div>
+          <div class="faq__item" data-deck-to="4" tabindex="0"><h3>Do I pay for tickets in Stub?</h3><p>Not yet. Stub records each booking's total; payment is still arranged with the organiser.</p></div>
         </div>
-        <div class="frame frame--photo frame--fill span-5">
-          <img class="frame__img" src="/img/photo-f146865176-960.webp" alt="A football stadium lit up at night, seen from above" loading="lazy" data-source="stand-in" data-subject="a stadium at night">
+        <!-- 3D photo deck: the question under the pointer, focus or tap brings its photograph to the front -->
+        <div class="deck frame--fill span-5" data-deck>
+          <figure class="deck__card" data-state="front" style="--o: 0"><img src="/img/photo-f191175557-960.webp" alt="A festival crowd under stage lights" loading="lazy" data-source="stand-in" data-subject="a festival crowd under stage lights"></figure>
+          <figure class="deck__card" data-state="behind" style="--o: 1"><img src="/img/photo-f178934676-960.webp" alt="A performer mid-act on a lit stage" loading="lazy" data-source="stand-in" data-subject="a performer mid-act on a lit stage"></figure>
+          <figure class="deck__card" data-state="behind" style="--o: 2"><img src="/img/photo-f190017879-960.webp" alt="A rock band playing to a packed crowd" loading="lazy" data-source="stand-in" data-subject="a rock band playing to a packed crowd"></figure>
+          <figure class="deck__card" data-state="behind" style="--o: 3"><img src="/img/photo-f199249885-960.webp" alt="A speaker taking questions from an audience" loading="lazy" data-source="stand-in" data-subject="a speaker taking questions from an audience"></figure>
+          <figure class="deck__card" data-state="behind" style="--o: 4"><img src="/img/photo-f146865176-960.webp" alt="A football stadium lit up at night, seen from above" loading="lazy" data-source="stand-in" data-subject="a football stadium lit up at night, seen from above"></figure>
         </div>
       </div>
     </div>
@@ -536,6 +558,25 @@
   </div>
 </footer>
 
+<script type="module">
+  // The FAQ's 3D photo deck: the question under the pointer, focus or tap comes to the front.
+  const deck = document.querySelector('[data-deck]')
+  if (deck) {
+    const cards = [...deck.querySelectorAll('.deck__card')]
+    const items = [...document.querySelectorAll('[data-deck-to]')]
+    const show = (active) => {
+      cards.forEach((card, k) => {
+        const offset = k - active
+        card.style.setProperty('--o', Math.max(offset, 0))
+        card.dataset.state = offset < 0 ? 'past' : offset === 0 ? 'front' : 'behind'
+      })
+      items.forEach((item, k) => item.toggleAttribute('data-active', k === active))
+    }
+    items.forEach((item, k) => {
+      for (const type of ['pointerenter', 'focus', 'click']) item.addEventListener(type, () => show(k))
+    })
+  }
+</script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

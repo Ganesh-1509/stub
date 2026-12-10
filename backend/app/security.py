@@ -11,6 +11,7 @@ import bcrypt
 import jwt
 
 JWT_ALGORITHM = "HS256"
+DEFAULT_PASSWORD_ROUNDS = 12  # bcrypt cost: each +1 doubles the time needed to guess passwords
 
 
 class InvalidTokenError(Exception):
@@ -25,9 +26,9 @@ class TokenClaims:
     role: str
 
 
-def hash_password(plain_password: str) -> str:
+def hash_password(plain_password: str, rounds: int = DEFAULT_PASSWORD_ROUNDS) -> str:
     """Return a salted bcrypt hash of the password, safe to store in the database."""
-    hashed = bcrypt.hashpw(plain_password.encode("utf-8"), bcrypt.gensalt())
+    hashed = bcrypt.hashpw(plain_password.encode("utf-8"), bcrypt.gensalt(rounds))
     return hashed.decode("utf-8")
 
 

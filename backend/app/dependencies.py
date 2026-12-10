@@ -37,6 +37,7 @@ def get_auth_service(session: SessionDep) -> AuthService:
         UserRepository(session),
         jwt_secret=settings.jwt_secret,
         jwt_expires_minutes=settings.jwt_expires_minutes,
+        password_rounds=settings.password_rounds,
     )
 
 

@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     )
     jwt_secret: str = "dev-only-secret-change-me-in-production-please"
     jwt_expires_minutes: int = 60
+    # Lowered only in tests to keep them fast; never lower it in production.
+    password_rounds: int = 12
     cors_origins: list[str] = ["http://localhost:5173"]
 
 

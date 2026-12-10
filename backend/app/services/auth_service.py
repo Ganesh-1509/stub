@@ -6,16 +6,28 @@ from app.errors import AuthenticationFailed, Conflict
 from app.models import Role, User
 from app.repositories.user_repository import UserRepository
 from app.schemas import LoginRequest, RegisterRequest
-from app.security import create_access_token, hash_password, verify_password
+from app.security import (
+    DEFAULT_PASSWORD_ROUNDS,
+    create_access_token,
+    hash_password,
+    verify_password,
+)
 
 INVALID_CREDENTIALS = "Invalid email or password"
 
 
 class AuthService:
-    def __init__(self, users: UserRepository, jwt_secret: str, jwt_expires_minutes: int):
+    def __init__(
+        self,
+        users: UserRepository,
+        jwt_secret: str,
+        jwt_expires_minutes: int,
+        password_rounds: int = DEFAULT_PASSWORD_ROUNDS,
+    ):
         self.users = users
         self.jwt_secret = jwt_secret
         self.jwt_expires_minutes = jwt_expires_minutes
+        self.password_rounds = password_rounds
 
     def register(self, request: RegisterRequest) -> User:
         email = request.email.lower()
@@ -25,7 +37,7 @@ class AuthService:
         user = User(
             name=request.name,
             email=email,
-            password_hash=hash_password(request.password),
+            password_hash=hash_password(request.password, self.password_rounds),
             role=Role.USER,  # admins are never created through public registration
         )
         try:

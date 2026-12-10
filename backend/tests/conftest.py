@@ -5,7 +5,11 @@ Tables are created once per test run and emptied before every test, so each
 test starts from a clean, predictable state.
 """
 
+import os
 from collections.abc import Iterator
+
+# Must be set before the app reads its settings. bcrypt's minimum cost keeps tests fast.
+os.environ["PASSWORD_ROUNDS"] = "4"
 
 import pytest
 from fastapi.testclient import TestClient
@@ -67,7 +71,7 @@ def _create_user_and_login(client, db_session, *, email: str, role: str) -> dict
         User(
             name=email.split("@")[0],
             email=email,
-            password_hash=hash_password("pass-1234"),
+            password_hash=hash_password("pass-1234", rounds=4),
             role=role,
         )
     )

@@ -30,3 +30,4 @@ shots/
 
 # agent-browser e2e screenshots (regenerated each run)
 e2e/screenshots/
+.neon

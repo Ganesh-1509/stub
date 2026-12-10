@@ -97,4 +97,6 @@ export const endpoints = {
     api(`/api/events/${eventId}/book`, { method: 'POST', body: { tickets }, token }),
   myBookings: (token) => api('/api/bookings/me', { token }),
   cancelBooking: (token, id) => api(`/api/bookings/${id}/cancel`, { method: 'POST', token }),
+  restoreBooking: (token, id) => api(`/api/bookings/${id}/restore`, { method: 'POST', token }),
+  salesStats: (token) => api('/api/admin/stats', { token }),
 }

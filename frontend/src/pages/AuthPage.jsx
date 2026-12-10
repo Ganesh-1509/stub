@@ -3,6 +3,7 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import Backdrop3D from '../components/Backdrop3D'
 import { Logo } from '../components/Layout'
+import { DEMO_ACCOUNTS } from '../lib/demo'
 import { MAX_TICKETS_PER_BOOKING } from '../lib/format'
 
 const COPY = {
@@ -37,6 +38,18 @@ export default function AuthPage({ mode }) {
   if (user) return <Navigate to="/" replace />
 
   const set = (field) => (event) => setForm((f) => ({ ...f, [field]: event.target.value }))
+
+  async function tryDemo(account) {
+    setBusy(true)
+    setError('')
+    try {
+      await login(account.email, account.password)
+      navigate(location.state?.from?.pathname ?? '/', { replace: true })
+    } catch (err) {
+      setError(err.message)
+      setBusy(false)
+    }
+  }
 
   async function submit(event) {
     event.preventDefault()
@@ -116,6 +129,19 @@ export default function AuthPage({ mode }) {
                 {busy ? copy.busy : copy.button}
               </button>
             </form>
+
+            {mode === 'login' && (
+              <div className="mt-8 max-w-md">
+                <p className="eyebrow">Just looking? Skip the sign-up</p>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {Object.values(DEMO_ACCOUNTS).map((account) => (
+                    <button key={account.email} type="button" className="btn-quiet" disabled={busy} onClick={() => tryDemo(account)}>
+                      {account.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <p className="mt-6 text-sm text-muted">
               {copy.switchText}{' '}

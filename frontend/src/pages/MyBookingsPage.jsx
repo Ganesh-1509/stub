@@ -23,7 +23,20 @@ export default function MyBookingsPage() {
     try {
       const updated = await endpoints.cancelBooking(token, booking.id)
       setBookings((list) => list.map((b) => (b.id === updated.id ? updated : b)))
-      toast(`Cancelled. ${booking.tickets} ${booking.tickets === 1 ? 'seat' : 'seats'} released.`)
+      toast(`Cancelled. ${booking.tickets} ${booking.tickets === 1 ? 'seat' : 'seats'} released.`, 'ok', {
+        label: 'Undo',
+        onClick: () => restore(booking),
+      })
+    } catch (err) {
+      toast(err.message, 'error')
+    }
+  }
+
+  async function restore(booking) {
+    try {
+      const restored = await endpoints.restoreBooking(token, booking.id)
+      setBookings((list) => list.map((b) => (b.id === restored.id ? restored : b)))
+      toast('Booking restored')
     } catch (err) {
       toast(err.message, 'error')
     }

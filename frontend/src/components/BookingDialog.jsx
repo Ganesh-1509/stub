@@ -4,6 +4,8 @@ import { formatDateTime, formatPrice, MAX_TICKETS_PER_BOOKING, maxTickets } from
 import { categoryLabel } from '../lib/images'
 import { categoryTone } from '../lib/theme'
 import Modal from './Modal'
+import SeatMap from './SeatMap'
+import TicketStub from './TicketStub'
 
 /**
  * Choose how many tickets, see the total, confirm. The result (success or the
@@ -44,13 +46,13 @@ export default function BookingDialog({ event, onBook, onClose }) {
             </svg>
           </div>
           <h2 className="text-2xl">You're going to {event.name}</h2>
-          <p className="mt-2 text-muted">
+          <p className="mt-2 mb-5 text-muted">
             {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'} ·{' '}
             {formatPrice(booking.total_price)} · booking{' '}
             <span className="font-mono text-ink">#{booking.id}</span>
           </p>
-          <p className="mt-1 text-sm text-muted">{formatDateTime(event.starts_at)} · {event.venue}</p>
-          <div className="mt-7 flex flex-col gap-2 sm:flex-row">
+          <TicketStub booking={booking} event={event} />
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Link to="/bookings" viewTransition className="btn-primary flex-1">
               See my bookings
             </Link>
@@ -104,6 +106,10 @@ export default function BookingDialog({ event, onBook, onClose }) {
                 <path d="M5 10h10M10 5v10" />
               </StepButton>
             </div>
+          </div>
+
+          <div className="mt-5">
+            <SeatMap capacity={event.capacity} available={event.seats_available} selecting={tickets} />
           </div>
 
           <dl className="mt-5 space-y-1.5 text-sm">

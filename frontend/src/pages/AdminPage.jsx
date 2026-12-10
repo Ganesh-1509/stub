@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { endpoints } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
 import EventFormDialog from '../components/EventFormDialog'
+import SalesOverview from '../components/SalesOverview'
 import SeatMeter from '../components/SeatMeter'
 import { useToast } from '../components/Toast'
 import { availability, formatDateTime, formatPrice } from '../lib/format'
@@ -16,9 +17,17 @@ export default function AdminPage() {
   const [editing, setEditing] = useState(null) // null | 'new' | event
   const [filter, setFilter] = useState('')
 
+  const [stats, setStats] = useState(null)
+
   useEffect(() => {
     endpoints.listEvents(token).then(setEvents, (err) => setError(err.message))
   }, [token])
+
+  // The sales overview is extra: if it can't load, event management still works.
+  const loadStats = useCallback(() => {
+    endpoints.salesStats(token).then(setStats, () => setStats(null))
+  }, [token])
+  useEffect(loadStats, [loadStats])
 
   const replace = (updated) => setEvents((list) => list.map((e) => (e.id === updated.id ? updated : e)))
 
@@ -76,6 +85,8 @@ export default function AdminPage() {
           Add event
         </button>
       </section>
+
+      {stats && <SalesOverview stats={stats} />}
 
       <div className="mb-4 max-w-sm">
         <label htmlFor="admin-filter" className="sr-only">Find an event</label>

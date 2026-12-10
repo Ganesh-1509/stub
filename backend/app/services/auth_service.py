@@ -2,16 +2,20 @@
 
 from sqlalchemy.exc import IntegrityError
 
-from app.errors import Conflict
+from app.errors import AuthenticationFailed, Conflict
 from app.models import Role, User
 from app.repositories.user_repository import UserRepository
-from app.schemas import RegisterRequest
-from app.security import hash_password
+from app.schemas import LoginRequest, RegisterRequest
+from app.security import create_access_token, hash_password, verify_password
+
+INVALID_CREDENTIALS = "Invalid email or password"
 
 
 class AuthService:
-    def __init__(self, users: UserRepository):
+    def __init__(self, users: UserRepository, jwt_secret: str, jwt_expires_minutes: int):
         self.users = users
+        self.jwt_secret = jwt_secret
+        self.jwt_expires_minutes = jwt_expires_minutes
 
     def register(self, request: RegisterRequest) -> User:
         email = request.email.lower()
@@ -30,3 +34,17 @@ class AuthService:
             # Two simultaneous sign-ups with the same email: the unique index wins.
             self.users.session.rollback()
             raise Conflict("Email is already registered") from error
+
+    def login(self, request: LoginRequest) -> tuple[str, User]:
+        """Return (access_token, user) when the credentials are correct."""
+        user = self.users.find_by_email(request.email.lower())
+        if user is None or not verify_password(request.password, user.password_hash):
+            raise AuthenticationFailed(INVALID_CREDENTIALS)
+
+        token = create_access_token(
+            user_id=user.id,
+            role=user.role,
+            secret=self.jwt_secret,
+            expires_minutes=self.jwt_expires_minutes,
+        )
+        return token, user

@@ -53,3 +53,41 @@ def client() -> Iterator[TestClient]:
     app.dependency_overrides[get_session] = override_get_session
     with TestClient(app) as test_client:
         yield test_client
+
+
+# --- Authenticated users ------------------------------------------------------
+
+
+def _create_user_and_login(client, db_session, *, email: str, role: str) -> dict:
+    """Insert a user directly (so we can create admins), then log in through the API."""
+    from app.models import User
+    from app.security import hash_password
+
+    db_session.add(
+        User(
+            name=email.split("@")[0],
+            email=email,
+            password_hash=hash_password("pass-1234"),
+            role=role,
+        )
+    )
+    db_session.commit()
+    token = client.post("/api/auth/login", json={"email": email, "password": "pass-1234"}).json()[
+        "access_token"
+    ]
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture
+def admin_headers(client, db_session) -> dict:
+    return _create_user_and_login(client, db_session, email="admin@example.com", role="admin")
+
+
+@pytest.fixture
+def user_headers(client, db_session) -> dict:
+    return _create_user_and_login(client, db_session, email="user@example.com", role="user")
+
+
+@pytest.fixture
+def other_user_headers(client, db_session) -> dict:
+    return _create_user_and_login(client, db_session, email="other@example.com", role="user")

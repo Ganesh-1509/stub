@@ -33,6 +33,9 @@ export default function SeatMap({ capacity, available, selecting }) {
         <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-[3px] bg-petrol/25" />Sold</span>
         <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-[3px] bg-saffron" />Yours</span>
         <span className="flex items-center gap-1.5"><i className="size-2.5 rounded-[3px] bg-ok/70" />Free</span>
+        {cells.length < capacity && (
+          <span className="ml-auto">1 square ≈ {Math.round(capacity / cells.length)} seats</span>
+        )}
       </figcaption>
     </figure>
   )

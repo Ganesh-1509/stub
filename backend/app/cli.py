@@ -32,6 +32,27 @@ def create_admin(session: Session, *, name: str, email: str, password: str) -> U
     return user
 
 
+# One-click demo accounts for reviewers (the frontend's "Try as guest / admin" buttons
+# use the same details). Demo data only: never real people or real passwords.
+DEMO_GUEST = {"name": "Guest", "email": "guest@stub.example", "password": "stub-guest-demo"}
+DEMO_ADMIN = {"name": "Demo admin", "email": "admin@stub.example", "password": "stub-admin-demo"}
+
+
+def seed_demo_users(session: Session) -> int:
+    """Create (or reset) the demo guest and admin. Returns how many were new."""
+    created = 0
+    for details, role in ((DEMO_GUEST, Role.USER), (DEMO_ADMIN, Role.ADMIN)):
+        user = session.scalar(select(User).where(User.email == details["email"]))
+        if user is None:
+            user = User(name=details["name"], email=details["email"])
+            session.add(user)
+            created += 1
+        user.role = role
+        user.password_hash = hash_password(details["password"])
+    session.commit()
+    return created
+
+
 # Demo venues are in India, so start hours are India time.
 INDIA = ZoneInfo("Asia/Kolkata")
 
@@ -221,7 +242,8 @@ def main(argv: list[str] | None = None) -> None:
     admin.add_argument("--email", required=True)
     admin.add_argument("--password", required=True)
 
-    commands.add_parser("seed", help="load demo events")
+    seed = commands.add_parser("seed", help="load demo events")
+    seed.add_argument("--demo-users", action="store_true", help="also create the demo accounts")
 
     args = parser.parse_args(argv)
     with SessionLocal() as session:
@@ -230,6 +252,9 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Admin ready: {user.email}")
         else:
             print(f"Added {seed_demo_events(session)} demo events")
+            if args.demo_users:
+                seed_demo_users(session)
+                print(f"Demo accounts ready: {DEMO_GUEST['email']}, {DEMO_ADMIN['email']}")
 
 
 if __name__ == "__main__":

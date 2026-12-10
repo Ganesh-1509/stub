@@ -145,3 +145,29 @@ class BookingResponse(BaseModel):
     cancelled_at: datetime | None
     can_cancel: bool
     event: EventResponse
+
+
+# --- Admin stats -----------------------------------------------------------------
+
+
+class EventSales(BaseModel):
+    id: int
+    code: str
+    name: str
+    category: str
+    tickets_sold: int
+    revenue: Money
+    capacity: int
+    seats_available: int
+
+
+class SalesTotals(BaseModel):
+    events: int
+    bookings: int
+    tickets_sold: int
+    revenue: Money
+
+
+class SalesStats(BaseModel):
+    totals: SalesTotals
+    events: list[EventSales]

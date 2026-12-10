@@ -35,7 +35,9 @@ def test_seed_creates_upcoming_demo_events_across_categories(db_session):
     events = list(db_session.scalars(select(Event)))
     assert created == len(events) >= 8
     assert {e.category for e in events} >= {"concert", "conference", "sports", "theatre"}
-    assert all(e.is_bookable for e in events)
+    assert not any(e.has_started for e in events)
+    # Includes a sold-out event so the UI can demonstrate the disabled Book button.
+    assert any(e.seats_available == 0 for e in events)
 
 
 def test_seeding_twice_does_not_duplicate_events(db_session):

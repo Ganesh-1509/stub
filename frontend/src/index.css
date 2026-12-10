@@ -9,12 +9,12 @@
   DM Mono for codes and small labels.
 */
 @theme {
-  --color-ground: #f4eee3;
-  --color-surface: #eae1d1;
+  --color-ground: #dcead2;
+  --color-surface: #cbe0be;
   --color-card: #fffcf6;
-  --color-ink: #20251f;
-  --color-muted: #535a50;
-  --color-line: #e2d8c6;
+  --color-ink: #1e271f;
+  --color-muted: #46503f;
+  --color-line: #c6d7ba;
   --color-accent: #3e5c44;
   --color-accent-deep: #2f4834;
   --color-accent-soft: #d2e1c8;
@@ -35,7 +35,7 @@
   --color-sky-50: #e1ecf3;
   --color-sky-100: #ccdfec;
   --color-sky-700: #2d5670;
-  --color-sand-100: #eae1d1;
+  --color-sand-100: #eee2cb;
 
   --font-display: 'Funnel Display', system-ui, sans-serif;
   --font-sans: 'Funnel Sans', system-ui, sans-serif;
@@ -47,8 +47,8 @@
   --shadow-card: 0 1px 2px rgb(32 37 31 / 0.05), 0 14px 34px -20px rgb(47 72 52 / 0.28);
   --shadow-lift: 0 2px 6px rgb(32 37 31 / 0.06), 0 26px 50px -22px rgb(47 72 52 / 0.36);
 
-  --animate-enter: enter 640ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
-  --animate-pop: pop 360ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  --animate-enter: enter 560ms cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
+  --animate-pop: pop 480ms cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
   --animate-fade: fade 200ms ease-out both;
 }
 
@@ -57,8 +57,8 @@
   to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes pop {
-  from { opacity: 0; transform: translateY(10px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
 @keyframes fade {
   from { opacity: 0; }
@@ -71,6 +71,79 @@
 @keyframes drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(2%, 3%, 0) scale(1.06); }
+}
+
+/* ---- Ambient 3D background (components/Backdrop3D.jsx) ------------------------
+   Decorative and slow: each shape drifts and turns a little in 3D over 34-52 s, on a
+   custom ease-in-out (a state change while visible). Transform-only, so it stays on
+   the compositor. Frozen by "Pause background motion" and by reduced motion. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 1200px;
+}
+.backdrop > span {
+  position: absolute;
+  transform-style: preserve-3d;
+  animation: backdrop-float var(--dur, 44s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate;
+}
+.backdrop__ticket {
+  width: clamp(180px, 22vw, 300px);
+  aspect-ratio: 5 / 3;
+  border-radius: 28px;
+  border: 1px solid rgb(255 255 255 / 0.6);
+  box-shadow: 0 30px 60px -30px rgb(47 72 52 / 0.35);
+  /* the ticket's notches, cut with a mask */
+  mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+        radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  opacity: 0.55;
+}
+.backdrop__orb {
+  width: var(--size, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: 0.6;
+  filter: blur(1px);
+}
+.backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #b9d3aa); }
+.backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #a9cbe2); }
+.backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #e4cfa8); }
+.backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #ffffff, #b9d3aa 55%, #8fb47f); }
+.backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffffff, #a9cbe2 55%, #7fadcc); }
+.backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #ffffff, #e4cfa8 55%, #cdb07c); }
+@keyframes backdrop-float {
+  from { transform: translate3d(0, 0, 0) rotateX(14deg) rotateY(-18deg) rotateZ(var(--rz, 0deg)); }
+  to { transform: translate3d(3vw, -4vh, 60px) rotateX(-10deg) rotateY(22deg) rotateZ(calc(var(--rz, 0deg) * -0.5)); }
+}
+html[data-motion='paused'] .backdrop > span {
+  animation-play-state: paused;
+}
+@media (max-width: 639px) {
+  .backdrop__ticket { opacity: 0.4; }
+}
+
+/* ---- Card tilt (components/useTilt.js) -----------------------------------------
+   The JS writes the transform; this transition eases it back when the pointer
+   leaves, and can be interrupted. A soft sheen follows the pointer. */
+.tilt {
+  transition: transform 450ms cubic-bezier(0.22, 0.75, 0.2, 1), box-shadow 300ms ease-out;
+  will-change: transform;
+}
+.tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.28), transparent 45%);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+.tilt:hover::after {
+  opacity: 1;
 }
 
 /* ---- Page transitions ------------------------------------------------------
@@ -95,25 +168,22 @@
 
 @layer base {
   html {
-    background: var(--color-ground);
+    background-color: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  /* Soft pastel light at the top of every page; it drifts very slowly. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: -20% -10% auto -10%;
-    height: 70vh;
-    z-index: -1;
-    pointer-events: none;
+  /* The page background: a full-screen pastel mesh, green with sky and beige light.
+     It sits on <html> so the 3D backdrop (z-index -1) paints above it. */
+  html {
+    min-height: 100dvh;
     background:
-      radial-gradient(42% 55% at 10% 25%, rgb(210 225 200 / 0.75), transparent 70%),
-      radial-gradient(35% 45% at 55% 5%, rgb(234 225 209 / 0.8), transparent 70%),
-      radial-gradient(42% 55% at 92% 30%, rgb(204 223 236 / 0.75), transparent 70%);
-    animation: drift 18s ease-in-out infinite alternate;
+      radial-gradient(55% 45% at 100% 0%, #cfe3f0 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, #eee2cb 0%, transparent 70%),
+      radial-gradient(40% 35% at 15% 10%, #cbe0be 0%, transparent 70%),
+      linear-gradient(in oklch 160deg, #dcead2, #d6e7d6 55%, #d9e5e6);
+    background-attachment: fixed;
   }
   h1, h2, h3 {
     font-family: var(--font-display);
@@ -172,7 +242,7 @@
     @apply font-mono text-[11px] tracking-[0.08em] text-muted uppercase;
   }
   .card {
-    @apply rounded-[var(--radius-card)] border border-line/70 bg-card shadow-[var(--shadow-card)];
+    @apply rounded-[var(--radius-card)] border border-white/70 bg-card shadow-[var(--shadow-card)];
   }
 
   /* The page's main area takes part in view transitions as "page". */
@@ -228,4 +298,6 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
     animation: none !important;
   }
+  .backdrop > span { animation: none !important; }
+  .tilt { transform: none !important; }
 }

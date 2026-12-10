@@ -50,7 +50,7 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-sage-100 bg-sage-50/80 backdrop-blur-xl [view-transition-name:site-header]">
+      <header className="sticky top-0 z-40 border-b border-white/60 bg-white/55 backdrop-blur-xl [view-transition-name:site-header]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" viewTransition className="inline-flex min-h-11 items-center rounded-md" aria-label="Stub, all events">
             <Logo />
@@ -98,7 +98,7 @@ export default function Layout() {
           <nav
             id="mobile-menu"
             aria-label="Main"
-            className="border-t border-sage-100 bg-sage-50 px-4 pb-4 sm:hidden"
+            className="border-t border-white/60 bg-white/70 px-4 pb-4 backdrop-blur-xl sm:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <NavLink to="/" end viewTransition className={navClass}>Events</NavLink>
@@ -117,7 +117,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-sage-100 bg-sage-50">
+      <footer className="border-t border-white/60 bg-white/40 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <Logo />

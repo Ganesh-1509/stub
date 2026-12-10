@@ -6,6 +6,7 @@ import BookingDialog from '../components/BookingDialog'
 import EventCard from '../components/EventCard'
 import FilterPanel from '../components/FilterPanel'
 import { useToast } from '../components/Toast'
+import useTilt from '../components/useTilt'
 import { activeFilterCount, filtersFromParams, paramsFromFilters } from '../lib/filters'
 import { availability, formatDateTime, formatPrice } from '../lib/format'
 import { CATEGORIES, categoryLabel, eventImage } from '../lib/images'
@@ -87,7 +88,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] bg-sage-100/80">
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] bg-sky-100/85 shadow-[0_30px_60px_-40px_rgb(45_86_112/0.5)] ring-1 ring-white/60">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
           <div>
             <p className="eyebrow">Hi {firstName}</p>
@@ -97,65 +98,65 @@ export default function EventsPage() {
             <p className="mt-4 max-w-xl text-muted">
               Every event shows the seats left before you book. Choose how many you need and you're in.
             </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="relative flex-1">
+                <svg viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.5" />
+                  <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+                </svg>
+                <label htmlFor="search" className="sr-only">Search events</label>
+                <input
+                  id="search"
+                  ref={searchInput}
+                  type="search"
+                  className="field min-h-14 pr-12 pl-12 text-base"
+                  placeholder="Search by event, venue or city"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  autoComplete="off"
+                />
+                <kbd className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded border border-line bg-ground px-1.5 py-0.5 font-mono text-xs text-muted sm:block">
+                  /
+                </kbd>
+              </div>
+              <button
+                type="button"
+                className="btn-quiet min-h-14 px-5"
+                aria-expanded={showFilters}
+                aria-controls="filters"
+                onClick={() => setShowFilters((open) => !open)}
+              >
+                <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M3 5h14M6 10h8M8.5 15h3" />
+                </svg>
+                Filters
+                {filterCount > 0 && (
+                  <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold text-white">
+                    {filterCount}
+                  </span>
+                )}
+              </button>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category">
+              <CategoryChip active={!filters.category} onClick={() => updateFilters({ category: '' })}>
+                All
+              </CategoryChip>
+              {CATEGORIES.map((category) => (
+                <CategoryChip
+                  key={category}
+                  tone={categoryTone(category)}
+                  active={filters.category === category}
+                  onClick={() => updateFilters({ category: filters.category === category ? '' : category })}
+                >
+                  {categoryLabel(category)}
+                </CategoryChip>
+              ))}
+            </div>
           </div>
           {nextUp && <NextUp event={nextUp} onBook={setBookingFor} />}
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <div className="relative flex-1">
-            <svg viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <circle cx="9" cy="9" r="5.5" />
-              <path d="M13.5 13.5L17 17" strokeLinecap="round" />
-            </svg>
-            <label htmlFor="search" className="sr-only">Search events</label>
-            <input
-              id="search"
-              ref={searchInput}
-              type="search"
-              className="field min-h-14 pr-12 pl-12 text-base"
-              placeholder="Search by event, venue or city"
-              value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              autoComplete="off"
-            />
-            <kbd className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 rounded border border-line bg-ground px-1.5 py-0.5 font-mono text-xs text-muted sm:block">
-              /
-            </kbd>
-          </div>
-          <button
-            type="button"
-            className="btn-quiet min-h-14 px-5"
-            aria-expanded={showFilters}
-            aria-controls="filters"
-            onClick={() => setShowFilters((open) => !open)}
-          >
-            <svg viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-              <path d="M3 5h14M6 10h8M8.5 15h3" />
-            </svg>
-            Filters
-            {filterCount > 0 && (
-              <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold text-white">
-                {filterCount}
-              </span>
-            )}
-          </button>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Category">
-          <CategoryChip active={!filters.category} onClick={() => updateFilters({ category: '' })}>
-            All
-          </CategoryChip>
-          {CATEGORIES.map((category) => (
-            <CategoryChip
-              key={category}
-              tone={categoryTone(category)}
-              active={filters.category === category}
-              onClick={() => updateFilters({ category: filters.category === category ? '' : category })}
-            >
-              {categoryLabel(category)}
-            </CategoryChip>
-          ))}
-        </div>
 
         {showFilters && (
           <FilterPanel
@@ -232,10 +233,12 @@ function NextUp({ event, onBook }) {
   const tone = categoryTone(event.category)
   const seats = availability(event)
   const image = eventImage(event)
+  const tilt = useTilt(5)
   return (
     <aside
+      {...tilt}
       aria-label="Next up"
-      className="group overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-card)] animate-[var(--animate-pop)] [animation-delay:140ms]"
+      className="group tilt relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
     >
       <div className="p-2 pb-0" style={{ background: tone.tint }}>
         <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">

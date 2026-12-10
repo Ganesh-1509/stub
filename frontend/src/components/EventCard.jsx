@@ -2,6 +2,7 @@ import { availability, dateParts, formatDateTime, formatPrice } from '../lib/for
 import { categoryLabel, eventImage } from '../lib/images'
 import { categoryTone } from '../lib/theme'
 import SeatMeter from './SeatMeter'
+import useTilt from './useTilt'
 
 const STATUS_TONE = {
   open: 'text-muted',
@@ -17,10 +18,12 @@ export default function EventCard({ event, onBook, style }) {
   const image = eventImage(event)
   const canBook = event.is_bookable
   const tone = categoryTone(event.category)
+  const tilt = useTilt(4)
 
   return (
     <article
-      className="group card flex flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] animate-[var(--animate-pop)]"
+      className="group card tilt relative flex flex-col overflow-hidden hover:shadow-[var(--shadow-lift)] animate-[var(--animate-pop)]"
+      {...tilt}
       style={{ ...style, '--tone-tint': tone.tint, '--tone-ink': tone.ink }}
     >
       {/* the photo sits inset on its category's pastel tint */}

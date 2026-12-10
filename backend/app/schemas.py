@@ -105,3 +105,21 @@ class EventSearch(BaseModel):
     date_to: date | None = None
     min_price: Decimal | None = Field(default=None, ge=0)
     max_price: Decimal | None = Field(default=None, ge=0)
+
+
+class EventUpdate(BaseModel):
+    """Partial update: only the fields sent are changed. Seats change via add-seats."""
+
+    # Defaults of None mean "not sent"; an explicit null is still rejected by the types.
+    code: EventCode = None
+    name: _text(150) = None
+    description: _text(2000, min_length=0) = None
+    venue: _text(150) = None
+    category: Category = None
+    starts_at: AwareDatetime = None
+    price: PriceInput = None
+    image_url: _text(500, min_length=0) | None = None
+
+
+class AddSeatsRequest(BaseModel):
+    seats: int = Field(ge=1, strict=True)

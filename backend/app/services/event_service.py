@@ -5,10 +5,10 @@ from datetime import UTC, datetime
 
 from sqlalchemy.exc import IntegrityError
 
-from app.errors import Conflict, ValidationFailed
+from app.errors import Conflict, NotFound, ValidationFailed
 from app.models import Event
 from app.repositories.event_repository import EventRepository
-from app.schemas import EventCreate, EventSearch
+from app.schemas import AddSeatsRequest, EventCreate, EventSearch, EventUpdate
 
 
 def utc_now() -> datetime:
@@ -41,6 +41,38 @@ class EventService:
         except IntegrityError as error:  # a concurrent create took the same code
             self.events.session.rollback()
             raise Conflict(self._duplicate_code_message(request.code)) from error
+
+    def get(self, event_id: int) -> Event:
+        event = self.events.find_by_id(event_id)
+        if event is None:
+            raise NotFound("Event not found")
+        return event
+
+    def update(self, event_id: int, request: EventUpdate) -> Event:
+        event = self.get(event_id)
+        changes = request.model_dump(exclude_unset=True)
+
+        if "starts_at" in changes:
+            self._ensure_in_future(changes["starts_at"])
+        if "code" in changes:
+            self._ensure_code_is_free(changes["code"], ignore_event_id=event.id)
+
+        for field, value in changes.items():
+            setattr(event, field, value)
+        try:
+            return self.events.save(event)
+        except IntegrityError as error:
+            self.events.session.rollback()
+            raise Conflict(self._duplicate_code_message(changes["code"])) from error
+
+    def delete(self, event_id: int) -> None:
+        self.events.delete(self.get(event_id))
+
+    def add_seats(self, event_id: int, request: AddSeatsRequest) -> Event:
+        event = self.get(event_id)
+        if event.starts_at <= self.clock():
+            raise ValidationFailed("Event has already started")
+        return self.events.add_seats(event.id, request.seats)
 
     def list_upcoming(self) -> list[Event]:
         return self.events.search_upcoming(EventSearch(), now=self.clock())

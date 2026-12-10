@@ -2,7 +2,7 @@
 
 from datetime import datetime, time, timedelta
 
-from sqlalchemy import Select, or_, select
+from sqlalchemy import Select, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Event
@@ -29,6 +29,31 @@ class EventRepository:
         self.session.add(event)
         self.session.commit()
         self.session.refresh(event)
+        return event
+
+    def save(self, event: Event) -> Event:
+        self.session.commit()
+        self.session.refresh(event)
+        return event
+
+    def delete(self, event: Event) -> None:
+        self.session.delete(event)
+        self.session.commit()
+
+    def add_seats(self, event_id: int, seats: int) -> Event | None:
+        """Increase seats in a single SQL UPDATE, so a booking running at the same
+        moment can't overwrite the change (no read-modify-write race)."""
+        event = self.session.scalar(
+            update(Event)
+            .where(Event.id == event_id)
+            .values(
+                seats_available=Event.seats_available + seats,
+                capacity=Event.capacity + seats,
+            )
+            .returning(Event)
+            .execution_options(populate_existing=True)
+        )
+        self.session.commit()
         return event
 
     def search_upcoming(self, filters: EventSearch, now: datetime) -> list[Event]:

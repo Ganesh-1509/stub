@@ -164,7 +164,7 @@ Three layers, all run from the repo root:
 
 ```bash
 backend/.venv/Scripts/python -m pytest backend --cov=app   # 115 tests on a real PostgreSQL test DB
-npm --prefix frontend test                                 # 86 component and page tests (Vitest)
+npm --prefix frontend test                                 # 88 component and page tests (Vitest)
 bash e2e/booking-flow.sh                                   # end to end in real Chrome (both servers running)
 ```
 
@@ -176,7 +176,7 @@ run a View Transition and that the page throws no errors. It only uses labels, r
 text, so it tests behaviour rather than styling.
 
 The latest run of all three is in [docs/test-report.md](docs/test-report.md):
-**115 backend tests, 86 frontend tests and the end-to-end journey passing.**
+**115 backend tests, 88 frontend tests and the end-to-end journey passing.**
 
 **CI:** `.github/workflows/ci.yml` runs backend lint and tests (against a PostgreSQL 16 service)
 and frontend tests and build on every push and pull request.

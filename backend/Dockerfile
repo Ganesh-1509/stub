@@ -1,4 +1,4 @@
-# Backend image: FastAPI on uvicorn. Used by docker-compose.yml and by Render.
+# Backend image: FastAPI on uvicorn. Used by docker-compose.yml.
 FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

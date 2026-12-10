@@ -1,3 +1,5 @@
+# NOT IN USE: the live backend now runs on Vercel (see vercel.json). Kept only as a reference
+# for hosting the backend container elsewhere.
 # Render Blueprint for the backend API (https://render.com/docs/blueprint-spec).
 # In Render: New > Blueprint > pick this repo, then paste DATABASE_URL (from Neon) when asked.
 services:

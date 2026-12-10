@@ -7,8 +7,8 @@ and search upcoming events, see how many seats are left, book tickets and cancel
 edit and delete events and add seats.
 
 **Live demo: https://stub-kappa.vercel.app.** Use "Try as guest" or "Try as admin" on the login
-page. The frontend runs on Vercel, which forwards `/api` to the FastAPI backend on Render
-(free plan, so the first request after a quiet spell takes about a minute), backed by Neon Postgres.
+page. Both halves run as one Vercel project with two services (see `vercel.json`): the Vite
+frontend serves every page and the FastAPI backend serves `/api`, backed by Neon Postgres.
 
 | Layer | Stack |
 |---|---|

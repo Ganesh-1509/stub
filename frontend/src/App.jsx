@@ -11,7 +11,14 @@ import NotFoundPage from './pages/NotFoundPage'
 function RequireAuth({ children, admin = false }) {
   const { user, isAdmin } = useAuth()
   const location = useLocation()
-  if (!user) return <Navigate to="/login" replace state={{ from: location }} />
+  if (!user) {
+    // Logged-out visitors to the home page see the public landing page (a static page in public/home).
+    if (location.pathname === '/') {
+      window.location.replace('/home/index.html')
+      return null
+    }
+    return <Navigate to="/login" replace state={{ from: location }} />
+  }
   if (admin && !isAdmin) return <Navigate to="/" replace />
   return children
 }

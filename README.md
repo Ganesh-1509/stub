@@ -10,7 +10,7 @@ edit and delete events and add seats.
 | Frontend | React 19 (JavaScript), Vite, Tailwind CSS 4, React Router |
 | Tests | pytest + pytest-cov (against a real PostgreSQL test database), Vitest + Testing Library |
 
-![Events page](docs/screenshots/02-events.png)
+![Landing page](docs/screenshots/00-landing.png)
 
 ## What stands out
 
@@ -30,6 +30,14 @@ edit and delete events and add seats.
   meter in place, cancel is a two-step inline confirm, and bookings export to your calendar (.ics).
 - **Accessible and responsive.** Skip link, visible focus, focus-trapped dialogs that close on
   Escape, labelled controls, 44px tap targets, reduced-motion support, and layouts from 320px up.
+
+## Landing page
+
+Logged-out visitors to `/` see a public landing page (`frontend/public/home/index.html`): what Stub
+does, a live-HTML view of the event list and calendar, how booking works in three steps, the
+no-overselling guarantee and a short FAQ. It's a static page, built and checked with the
+[taste-skill](https://github.com/Leonxlnx/taste-skill) design kit (MIT licence, included in
+`frontend/public/home/assets/`). Logged-in users go straight to the events dashboard.
 
 ## Architecture
 
@@ -127,8 +135,9 @@ The latest run, with coverage, is in [docs/test-report.md](docs/test-report.md):
 
 | | |
 |---|---|
-| ![Login](docs/screenshots/01-login.png) | ![Book tickets](docs/screenshots/03-book-tickets.png) |
-| ![My bookings](docs/screenshots/04-my-bookings.png) | ![Manage events](docs/screenshots/05-admin.png) |
+| ![Events](docs/screenshots/02-events.png) | ![Login](docs/screenshots/01-login.png) |
+| ![Book tickets](docs/screenshots/03-book-tickets.png) | ![Manage events](docs/screenshots/05-admin.png) |
+| ![My bookings](docs/screenshots/04-my-bookings.png) | |
 | ![Events on a phone](docs/screenshots/06-mobile-events.png) | ![Bookings on a phone](docs/screenshots/07-mobile-bookings.png) |
 
 ## How it was built (TDD)
@@ -154,7 +163,8 @@ history is in [`prompts/`](prompts/).
   business rules, ran them to show red, then wrote the implementation and showed green. I reviewed
   each step and asked it to explain the design (layers, atomic seat updates, row locking).
 - **Design.** I pointed it at a design skill (taste-skill), which it used to pick the palette and
-  typefaces and to source licensed stand-in photographs from Wikimedia Commons.
+  typefaces, source licensed stand-in photographs from Wikimedia Commons, and build and check the
+  public landing page against the skill's layout, copy and accessibility checks.
 - **Checking its own work.** It screenshotted the running app in a headless browser at desktop
   and phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo
   credit) and fixed them test-first.

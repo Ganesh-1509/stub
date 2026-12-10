@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 const ToastContext = createContext(() => {})
 
@@ -16,6 +17,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={show}>
       {children}
+      {createPortal(
       <div
         className="pointer-events-none fixed inset-x-0 bottom-4 z-[60] flex flex-col items-center gap-2 px-4"
         role="status"
@@ -33,7 +35,9 @@ export function ToastProvider({ children }) {
             {toast.message}
           </div>
         ))}
-      </div>
+      </div>,
+      document.body,
+      )}
     </ToastContext.Provider>
   )
 }

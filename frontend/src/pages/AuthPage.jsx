@@ -2,11 +2,11 @@ import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import { Logo } from '../components/Layout'
+import { MAX_TICKETS_PER_BOOKING } from '../lib/format'
 
 const COPY = {
   login: {
-    title: 'Log in to book your seats',
-    lead: 'Concerts, matches, talks and shows, with the seats left on every one.',
+    title: 'Log in to book event tickets',
     button: 'Log in',
     busy: 'Logging in…',
     switchText: 'New here?',
@@ -14,8 +14,7 @@ const COPY = {
     switchTo: '/register',
   },
   register: {
-    title: 'Create your account',
-    lead: 'It takes a minute. Then pick an event and choose how many seats you need.',
+    title: 'Create an account for event tickets',
     button: 'Create account',
     busy: 'Creating account…',
     switchText: 'Already have an account?',
@@ -24,7 +23,7 @@ const COPY = {
   },
 }
 
-/** Login and registration share one split layout: a photograph and the form. */
+/** Login and registration share one layout: the form beside a photograph. */
 export default function AuthPage({ mode }) {
   const copy = COPY[mode]
   const { user, login, register } = useAuth()
@@ -53,81 +52,100 @@ export default function AuthPage({ mode }) {
   }
 
   return (
-    <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-      <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <img
-          src="/img/photo-f190017879-960.webp"
-          alt="A rock band playing under stage lights to a crowd"
-          className="absolute inset-0 h-full w-full object-cover opacity-85 animate-[var(--animate-fade)]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-ink/30" />
-        <div className="absolute top-8 left-10">
-          <Logo inverted />
+    <div className="flex min-h-dvh flex-col">
+      <a
+        href="#auth-form"
+        className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Skip to the form
+      </a>
+      <header className="nav">
+        <div className="wrap flex h-16 items-center">
+          <Logo />
         </div>
-        <div className="absolute right-10 bottom-10 left-10 text-white animate-[var(--animate-enter)]">
-          <p className="max-w-md font-display text-4xl leading-[1.05] tracking-tight">
-            See how many seats are left, pick how many you need, and you're in.
-          </p>
-        </div>
-      </div>
+      </header>
 
-      <div className="flex flex-col justify-center px-5 py-10 sm:px-12">
-        <div className="mx-auto w-full max-w-sm animate-[var(--animate-enter)]">
-          <div className="mb-10 lg:hidden">
-            <Logo />
-          </div>
-          <h1 className="text-4xl leading-[1.05]">{copy.title}</h1>
-          <p className="mt-3 text-muted">{copy.lead}</p>
+      <main className="flex-1">
+        <section className="wrap grid items-start gap-8 pt-6 pb-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16 lg:pt-10" data-enter>
+          <div className="animate-[var(--animate-enter)]">
+            <h1 className="text-4xl leading-[1.05] sm:text-5xl">{copy.title}</h1>
+            <p className="mt-3 text-ink/80">
+              Concerts, matches, talks and shows, with the seats left shown on every event. Book up
+              to {MAX_TICKETS_PER_BOOKING} tickets at a time.
+            </p>
 
-          <form className="mt-8 space-y-4" onSubmit={submit} noValidate={false}>
-            {mode === 'register' && (
-              <div>
-                <label htmlFor="name" className="label">Your name</label>
-                <input id="name" className="field" autoComplete="name" required maxLength={100} value={form.name} onChange={set('name')} />
-              </div>
-            )}
-            <div>
-              <label htmlFor="email" className="label">Email</label>
-              <input id="email" type="email" className="field" autoComplete="email" required value={form.email} onChange={set('email')} />
-            </div>
-            <div>
-              <label htmlFor="password" className="label">Password</label>
-              <input
-                id="password"
-                type="password"
-                className="field"
-                autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                required
-                minLength={mode === 'register' ? 8 : undefined}
-                maxLength={72}
-                value={form.password}
-                onChange={set('password')}
-                aria-describedby={mode === 'register' ? 'password-hint' : undefined}
-              />
+            <form id="auth-form" className="mt-8 max-w-md space-y-4" onSubmit={submit}>
               {mode === 'register' && (
-                <p id="password-hint" className="mt-1.5 text-xs text-muted">At least 8 characters.</p>
+                <div>
+                  <label htmlFor="name" className="label">Your name</label>
+                  <input id="name" className="field" autoComplete="name" required maxLength={100} value={form.name} onChange={set('name')} />
+                </div>
               )}
-            </div>
+              <div>
+                <label htmlFor="email" className="label">Email</label>
+                <input id="email" type="email" className="field" autoComplete="email" required value={form.email} onChange={set('email')} />
+              </div>
+              <div>
+                <label htmlFor="password" className="label">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  className="field"
+                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                  required
+                  minLength={mode === 'register' ? 8 : undefined}
+                  maxLength={72}
+                  value={form.password}
+                  onChange={set('password')}
+                  aria-describedby={mode === 'register' ? 'password-hint' : undefined}
+                />
+                {mode === 'register' && (
+                  <p id="password-hint" className="mt-1.5 text-xs text-muted">At least 8 characters.</p>
+                )}
+              </div>
 
-            {error && (
-              <p role="alert" className="rounded-[var(--radius-control)] bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
-                {error}
-              </p>
-            )}
+              {error && (
+                <p role="alert" className="rounded-[var(--radius-control)] bg-danger-soft px-3.5 py-2.5 text-sm text-danger">
+                  {error}
+                </p>
+              )}
 
-            <button type="submit" className="btn-primary w-full text-base" disabled={busy}>
-              {busy ? copy.busy : copy.button}
-            </button>
-          </form>
+              <button type="submit" className="btn-primary w-full text-base" disabled={busy}>
+                {busy ? copy.busy : copy.button}
+              </button>
+            </form>
 
-          <p className="mt-6 text-sm text-muted">
-            {copy.switchText}{' '}
-            <Link to={copy.switchTo} state={location.state} className="font-medium text-accent underline-offset-4 hover:underline">
-              {copy.switchLink}
-            </Link>
-          </p>
-        </div>
-      </div>
+            <p className="mt-6 text-sm text-muted">
+              {copy.switchText}{' '}
+              <Link
+                to={copy.switchTo}
+                state={location.state}
+                className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline"
+              >
+                {copy.switchLink}
+              </Link>
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-[var(--radius-card)] bg-ink lg:h-[calc(100dvh-10rem)] lg:max-h-[620px]">
+            <img
+              src="/img/photo-f190017879.webp"
+              srcSet="/img/photo-f190017879-500.webp 500w, /img/photo-f190017879-960.webp 960w, /img/photo-f190017879.webp 1280w"
+              sizes="(max-width: 1023px) 100vw, 640px"
+              width="1280"
+              height="853"
+              alt="A rock band playing under stage lights"
+              className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto"
+            />
+          </div>
+        </section>
+      </main>
+
+      <footer className="closing border-t border-line">
+        <p className="wrap py-5 text-xs text-muted">
+          Photograph: Shixart1985, CC BY 2.0, via Wikimedia Commons.
+        </p>
+      </footer>
     </div>
   )
 }

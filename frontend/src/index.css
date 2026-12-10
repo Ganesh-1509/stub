@@ -11,7 +11,7 @@
   --color-surface: #e2e5ea;
   --color-card: #ffffff;
   --color-ink: #0b0c0e;
-  --color-muted: #5d6470;
+  --color-muted: #454b54;
   --color-line: #d3d7de;
   --color-accent: #1f2de6;
   --color-accent-deep: #1520b8;
@@ -151,5 +151,13 @@
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+}
+
+/* One page container: equal left and right margins (120px at 1440, ~20px on a phone). */
+@layer components {
+  .wrap {
+    width: min(100% - 2 * clamp(16px, 5vw, 64px), 1200px);
+    margin-inline: auto;
   }
 }

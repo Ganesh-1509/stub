@@ -48,3 +48,14 @@ def test_seeding_twice_does_not_duplicate_events(db_session):
     assert created_again == 0
     count = db_session.scalar(select(func.count()).select_from(Event))
     assert count >= 8
+
+
+def test_demo_events_start_at_evening_or_daytime_hours_in_india(db_session):
+    from zoneinfo import ZoneInfo
+
+    seed_demo_events(db_session)
+
+    for event in db_session.scalars(select(Event)):
+        local = event.starts_at.astimezone(ZoneInfo("Asia/Kolkata"))
+        assert 9 <= local.hour <= 21, f"{event.code} starts at {local:%H:%M} IST"
+        assert local.minute == 0

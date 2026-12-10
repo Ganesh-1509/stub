@@ -1,10 +1,10 @@
 # Test report
 
-Generated 2026-12-10 17:48 UTC on Windows 11, Python 3.13, Node v26.13.1, PostgreSQL 18.
+Generated 2026-12-10 19:06 UTC on Windows 11, Python 3.13, Node v26.13.1, PostgreSQL 18, agent-browser 0.45.0.
 
 ## Backend (pytest + coverage)
 
-Command: `cd backend && .venv/Scripts/python -m pytest --cov=app --cov-report=term-missing -v`
+Command (from the repo root): `backend/.venv/Scripts/python -m pytest backend --cov=app --cov-report=term-missing -v`
 
 ```
 ============================= test session starts =============================
@@ -12,7 +12,7 @@ platform win32 -- Python 3.13.17, pytest-8.4.2, pluggy-1.7.0 -- event-booking\ba
 rootdir: event-booking/backend
 configfile: pyproject.toml
 testpaths: tests
-plugins: anyio-4.16.0, cov-7.0.0
+plugins: anyio-4.16.0, cov-7.0.0, tdd-guard-pytest-0.1.2
 collecting ... collected 100 items
 
 tests/test_auth_login.py::test_login_returns_a_bearer_token_for_the_user PASSED [  1%]
@@ -145,24 +145,26 @@ app\services\booking_service.py             59      0   100%
 app\services\event_service.py               66      0   100%
 ----------------------------------------------------------------------
 TOTAL                                      632     17    97%
-============================ 100 passed in 14.36s =============================
+============================= 100 passed in 5.73s =============================
 ```
 
 ## Frontend (Vitest + Testing Library)
 
-Command: `cd frontend && npm test`
+Command: `npm --prefix frontend test`
 
 ```
 
  RUN  v5.1.2 event-booking/frontend
 
+ ✓ src/lib/calendar.test.js > buildIcs > creates a calendar entry starting at the event time in UTC 2ms
+ ✓ src/lib/calendar.test.js > buildIcs > assumes the event lasts three hours 0ms
  ✓ src/lib/filters.test.js > filters <-> URL > reads known filters from the query string 2ms
- ✓ src/lib/filters.test.js > filters <-> URL > writes only the filters that are set, trimmed 0ms
+ ✓ src/lib/filters.test.js > filters <-> URL > writes only the filters that are set, trimmed 1ms
  ✓ src/lib/filters.test.js > filters <-> URL > counts filters other than the free-text search 0ms
- ✓ src/lib/format.test.js > formatPrice > shows free events as "Free" 1ms
+ ✓ src/lib/format.test.js > formatPrice > shows free events as "Free" 2ms
  ✓ src/lib/format.test.js > formatPrice > formats rupees with Indian digit grouping and no paise for whole amounts 1ms
  ✓ src/lib/format.test.js > formatPrice > keeps paise when there are any 0ms
- ✓ src/lib/format.test.js > availability > says an event that has started can no longer be booked 1ms
+ ✓ src/lib/format.test.js > availability > says an event that has started can no longer be booked 2ms
  ✓ src/lib/format.test.js > availability > says sold out when no seats are left 0ms
  ✓ src/lib/format.test.js > availability > warns when only a few seats are left 0ms
  ✓ src/lib/format.test.js > availability > treats under 5% of a big venue as a few seats 0ms
@@ -170,23 +172,115 @@ Command: `cd frontend && npm test`
  ✓ src/lib/format.test.js > availability > reports how full the event is, as a percentage 0ms
  ✓ src/lib/format.test.js > maxTickets > is capped at 10 per booking 0ms
  ✓ src/lib/format.test.js > maxTickets > is the seats left when fewer than 10 remain 0ms
- ✓ src/lib/calendar.test.js > buildIcs > creates a calendar entry starting at the event time in UTC 2ms
- ✓ src/lib/calendar.test.js > buildIcs > assumes the event lasts three hours 0ms
- ✓ src/components/EventCard.test.jsx > EventCard > shows the event name, venue and price 46ms
- ✓ src/components/EventCard.test.jsx > EventCard > lets the user book a bookable event 52ms
- ✓ src/components/EventCard.test.jsx > EventCard > disables booking when the event is sold out 5ms
- ✓ src/components/EventCard.test.jsx > EventCard > disables booking when the event has started 4ms
- ✓ src/components/EventCard.test.jsx > EventCard > warns when only a few seats are left 3ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > starts at one ticket with the total shown 50ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > updates the total as tickets are added 37ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > cannot go above the seats left 111ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > books the chosen number of tickets and confirms 124ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > shows the reason when the booking is refused 46ms
- ✓ src/components/BookingDialog.test.jsx > BookingDialog > closes on Escape 30ms
+ ✓ src/lib/theme.test.js > categoryTone > gives concerts the rose tone 2ms
+ ✓ src/lib/theme.test.js > categoryTone > gives every category its own tone, so categories are told apart at a glance 0ms
+ ✓ src/lib/theme.test.js > categoryTone > falls back to a neutral tone for a category it does not know 0ms
+ ✓ src/components/EventCard.test.jsx > EventCard > shows the event name, venue and price 93ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > starts at one ticket with the total shown 99ms
+stderr | src/components/Layout.test.jsx > Layout mobile menu > closes after choosing a page from it
+You provided the `viewTransition` option to a router update, but you do not appear to be running in a DOM environment as `window.startViewTransition` is not available.
 
- Test Files  5 passed (5)
-      Tests  27 passed (27)
-   Start at  23:18:44
-   Duration  1.41s (environment 65%, setup 17%, tests 13%, import 4%, transform 1%)
+ ✓ src/components/EventCard.test.jsx > EventCard > lets the user book a bookable event 47ms
+ ✓ src/components/EventCard.test.jsx > EventCard > disables booking when the event is sold out 8ms
+ ✓ src/components/EventCard.test.jsx > EventCard > disables booking when the event has started 5ms
+ ✓ src/components/EventCard.test.jsx > EventCard > warns when only a few seats are left 4ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > shows only upcoming bookings first, with a ticket summary 116ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > moves past and cancelled bookings to their own view 59ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > lists upcoming events with a count 142ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > updates the total as tickets are added 64ms
+ ✓ src/components/Layout.test.jsx > Layout mobile menu > closes after choosing a page from it 205ms
+ ✓ src/components/Layout.test.jsx > Layout mobile menu > closes when the page changes by any other link, such as the logo 135ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > searches by category when a category chip is pressed 112ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > reads filters from the URL, so a shared search link works 27ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > offers to clear a search that finds nothing 62ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > cannot go above the seats left 108ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > asks before cancelling, and keeping the booking sends nothing 105ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > adds seats inline and shows the new count 316ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > books the chosen number of tickets and confirms 107ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > shows the reason when the booking is refused 48ms
+ ✓ src/components/BookingDialog.test.jsx > BookingDialog > closes on Escape 27ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > cancels after confirmation and moves the booking out of upcoming 121ms
+ ✓ src/pages/MyBookingsPage.test.jsx > MyBookingsPage > shows the reason when a cancel is refused 111ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > deletes an event only after confirmation 124ms
+stderr | src/pages/AuthPage.test.jsx > AuthPage > logs in and keeps the session
+No routes matched location "/" 
 
+ ✓ src/pages/AuthPage.test.jsx > AuthPage > logs in and keeps the session 558ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > books tickets and shows the new seat count on the card 282ms
+ ✓ src/pages/EventsPage.test.jsx > EventsPage > shows the API error when the event list cannot load 28ms
+ ✓ src/pages/AdminPage.test.jsx > AdminPage > shows a duplicate event code under the code field 478ms
+ ✓ src/pages/AuthPage.test.jsx > AuthPage > shows the API message when the password is wrong 444ms
+stderr | src/pages/AuthPage.test.jsx > AuthPage > registers, then logs straight in
+No routes matched location "/" 
+
+ ✓ src/pages/AuthPage.test.jsx > AuthPage > registers, then logs straight in 646ms
+ ✓ src/pages/AuthPage.test.jsx > AuthPage > shows why registration was refused 675ms
+
+ Test Files  11 passed (11)
+      Tests  50 passed (50)
+   Start at  00:37:00
+   Duration  4.39s (environment 54%, tests 25%, setup 14%, import 5%, transform 1%)
+
+```
+
+## End to end (agent-browser, real Chrome)
+
+Command (both servers running): `bash e2e/booking-flow.sh`
+
+```
+
+== 1. Logged-out visitors see the landing page
+[agent-browser] launched browser
+✓ Stub: event tickets for concerts, matches and talks
+  http://localhost:5173/
+http://localhost:5173/home/index.html
+Event tickets across India
+
+== 2. Register a new account
+✓ Stub · Event tickets
+  http://localhost:5173/register
+✓ Done
+✓ Done
+✓ Done
+✓ Done
+events coming up
+
+== 2b. Moving between pages runs a view transition
+✓ Done
+Your tickets
+view transitions run: 1
+✓ Done
+events coming up
+
+== 3. Book 2 tickets for Arijit Singh Live
+✓ Done
+Up to 10 per booking
+✓ Done
+✓ Done
+You're going to Arijit Singh Live
+
+== 4. Cancel it from My bookings
+✓ Done
+2 tickets for 1 upcoming event.
+✓ Done
+Release 2 seats?
+✓ Done
+Cancelled. 2 seats released.
+No upcoming tickets
+
+== 5. Admin can open Manage events
+✓ Done
+✓ Stub · Event tickets
+  http://localhost:5173/login
+✓ Done
+✓ Done
+✓ Done
+events coming up
+✓ Stub · Event tickets
+  http://localhost:5173/admin
+seats on sale
+
+== No uncaught page errors
+
+PASS: landing, register, book, cancel and admin all work (e2e-1796929626@example.com)
 ```

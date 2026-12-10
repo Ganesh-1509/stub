@@ -28,6 +28,10 @@ edit and delete events and add seats.
 - **A UI built for speed.** Filters live in the URL (shareable, Back button works), `/` jumps to
   search, the Book dialog has a bounded −/+ counter and a live total, a booking updates the seat
   meter in place, cancel is a two-step inline confirm, and bookings export to your calendar (.ics).
+- **Pastel minimal design with page animation.** A warm off-white ground, ink buttons, and one
+  pastel tone per event category (cards, filter chips, bookings, admin) from `src/lib/theme.js`.
+  Every text colour is 6.6:1 contrast or more. Page changes animate with the View Transitions API
+  (the header stays still); reduced-motion turns every animation off.
 - **Accessible and responsive.** Skip link, visible focus, focus-trapped dialogs that close on
   Escape, labelled controls, 44px tap targets, reduced-motion support, and layouts from 320px up.
 
@@ -123,13 +127,22 @@ Log in with the admin you created, or register a new account for a regular user.
 
 ### Tests
 
+Three layers, all run from the repo root:
+
 ```bash
-cd backend && python -m pytest --cov=app      # 100 tests, uses event_booking_test
-cd frontend && npm test                       # 27 tests
+backend/.venv/Scripts/python -m pytest backend --cov=app   # 100 tests on a real PostgreSQL test DB
+npm --prefix frontend test                                 # 50 component and page tests (Vitest)
+bash e2e/booking-flow.sh                                   # end to end in real Chrome (both servers running)
 ```
 
-The latest run, with coverage, is in [docs/test-report.md](docs/test-report.md):
-**100 backend tests and 27 frontend tests passing, 97% backend coverage.**
+The end-to-end test uses [agent-browser](https://github.com/vercel-labs/agent-browser)
+(`npm i -g agent-browser && agent-browser install`). It walks the main journey: landing page,
+register, book 2 tickets, cancel from My bookings, admin access. It also checks that page changes
+run a View Transition and that the page throws no errors. It only uses labels, roles and visible
+text, so it tests behaviour rather than styling.
+
+The latest run of all three is in [docs/test-report.md](docs/test-report.md):
+**100 backend tests (97% coverage), 50 frontend tests and the end-to-end journey passing.**
 
 ## Screenshots
 
@@ -143,15 +156,37 @@ The latest run, with coverage, is in [docs/test-report.md](docs/test-report.md):
 ## How it was built (TDD)
 
 The commit history follows red → green → refactor: each `test: … (red)` commit adds failing tests
-and the next `feat: … (green)` commit makes them pass. Backend tests run against real PostgreSQL,
-because the booking rules depend on database behaviour (row locks, constraints) that a mock would
-hide.
+and the next `feat: … (green)` or `fix: … (green)` commit makes them pass. Backend tests run against
+real PostgreSQL, because the booking rules depend on database behaviour (row locks, constraints) that
+a mock would hide.
+
+- **Bugs start as failing tests.** Two bugs found while testing in a real browser were each
+  reproduced by a red test before being fixed: page transitions silently not running (an e2e check)
+  and the mobile menu staying open after navigating (a component test).
+- **Characterization tests for code written before its tests.** The frontend pages were built
+  before they had page-level tests, so those tests were added (and labelled) as characterization
+  tests. To prove they can fail, deliberate breaks were made to the real code and each was caught.
+- **Only the boundary is faked.** Frontend tests replace `fetch` with complete, realistic API
+  responses; the router, auth and providers are the real ones.
+- **[tdd-guard](https://github.com/nizos/tdd-guard)** runs as a Claude Code hook in this repo
+  (`.claude/settings.json`). It checks each AI edit against the latest test results, which the
+  pytest and Vitest reporters write to `.claude/tdd-guard/data/`. See `CLAUDE.md`.
 
 ## My AI Usage
 
-**Tool:** Claude Code (Anthropic's CLI agent, model Claude Opus 5.5), used throughout. Every
-commit it helped with carries a `Co-Authored-By: Claude` trailer, and the full, unedited chat
-history is in [`prompts/`](prompts/).
+**Tools:** Claude Code (Anthropic's CLI agent, model Claude Opus 5.5), used throughout, together
+with these open-source add-ons:
+
+| Add-on | What it did here |
+|---|---|
+| [taste-skill](https://github.com/Leonxlnx/taste-skill) | Design rules and checks for the landing page; palette, type, licensed photos |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design-system search (style, palette) and the UX pre-delivery checklist behind the pastel redesign |
+| [superpowers](https://github.com/obra/superpowers) | Its TDD and testing guidance: watch every test fail, mutation checks, no testing of mocks |
+| [tdd-guard](https://github.com/nizos/tdd-guard) | A hook that blocks AI edits not backed by a failing test |
+| [agent-browser](https://github.com/vercel-labs/agent-browser) | Real-browser end-to-end test and visual QA at 1440, 1024, 768, 390 and 375px |
+
+Every commit it helped with carries a `Co-Authored-By: Claude` trailer, and the full, unedited
+chat history is in [`prompts/`](prompts/).
 
 **How I used it:**
 
@@ -165,9 +200,9 @@ history is in [`prompts/`](prompts/).
 - **Design.** I pointed it at a design skill (taste-skill), which it used to pick the palette and
   typefaces, source licensed stand-in photographs from Wikimedia Commons, and build and check the
   public landing page against the skill's layout, copy and accessibility checks.
-- **Checking its own work.** It screenshotted the running app in a headless browser at desktop
-  and phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo
-  credit) and fixed them test-first.
+- **Checking its own work.** It drove the running app in a real browser at desktop, tablet and
+  phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo credit,
+  page transitions silently not running, the mobile menu staying open) and fixed each test-first.
 
 **Reflection:**
 

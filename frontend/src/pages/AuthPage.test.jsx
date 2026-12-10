@@ -71,4 +71,24 @@ describe('AuthPage', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Email is already registered')
   })
+
+  it('logs straight in as the demo guest', async () => {
+    const calls = fakeApi({ 'POST /api/auth/login': { access_token: TOKEN, token_type: 'bearer', user: USER } })
+    renderAuth('login')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Try as guest' }))
+
+    await vi.waitFor(() => expect(localStorage.getItem('stub.session')).not.toBeNull())
+    expect(calls[0].body).toEqual({ email: 'guest@stub.example', password: 'stub-guest-demo' })
+  })
+
+  it('logs straight in as the demo admin', async () => {
+    const calls = fakeApi({ 'POST /api/auth/login': { access_token: TOKEN, token_type: 'bearer', user: USER } })
+    renderAuth('login')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Try as admin' }))
+
+    await vi.waitFor(() => expect(calls).toHaveLength(1))
+    expect(calls[0].body).toEqual({ email: 'admin@stub.example', password: 'stub-admin-demo' })
+  })
 })

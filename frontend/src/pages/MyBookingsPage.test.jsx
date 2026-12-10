@@ -92,4 +92,42 @@ describe('MyBookingsPage', () => {
     const list = screen.getByRole('list')
     expect(within(list).getByText('Confirmed')).toBeInTheDocument()
   })
+
+  it('offers to undo a cancellation, and undoing restores the booking', async () => {
+    const calls = fakeApi({
+      'GET /api/bookings/me': [upcoming],
+      'POST /api/bookings/10/cancel': {
+        ...upcoming,
+        status: 'cancelled',
+        can_cancel: false,
+        cancelled_at: '2026-12-11T10:00:00+00:00',
+      },
+      'POST /api/bookings/10/restore': { ...upcoming },
+    })
+    renderPage(<MyBookingsPage />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Cancel booking' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, cancel' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+
+    expect(await screen.findByText('Booking restored')).toBeInTheDocument()
+    expect(calls.some((c) => c.method === 'POST' && c.url === '/api/bookings/10/restore')).toBe(true)
+    expect(screen.getByRole('heading', { name: 'Hamlet' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Cancel booking' })).toBeInTheDocument()
+  })
+
+  it('says why an undo failed, for example when the seats were taken', async () => {
+    fakeApi({
+      'GET /api/bookings/me': [upcoming],
+      'POST /api/bookings/10/cancel': { ...upcoming, status: 'cancelled', can_cancel: false },
+      'POST /api/bookings/10/restore': { status: 400, body: { detail: 'Only 1 seat left for this event' } },
+    })
+    renderPage(<MyBookingsPage />)
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Cancel booking' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Yes, cancel' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Undo' }))
+
+    expect(await screen.findByText('Only 1 seat left for this event')).toBeInTheDocument()
+  })
 })

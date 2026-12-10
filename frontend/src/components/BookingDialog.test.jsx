@@ -87,4 +87,26 @@ describe('BookingDialog', () => {
 
     expect(onClose).toHaveBeenCalled()
   })
+
+  it('shows the booking as a ticket with its code and a QR code', async () => {
+    const onBook = vi.fn().mockResolvedValue({ id: 99, tickets: 1, total_price: 750, event })
+    renderDialog({ onBook })
+
+    await userEvent.click(screen.getByRole('button', { name: /confirm 1 ticket/i }))
+
+    expect(await screen.findByText('STUB-000099-HAMLET-PRI')).toBeInTheDocument()
+    expect(await screen.findByRole('img', { name: 'QR code for ticket STUB-000099-HAMLET-PRI' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Download ticket' })).toBeInTheDocument()
+  })
+
+  it('shows which seats are sold, free and about to be yours', async () => {
+    renderDialog({ overrides: { seats_available: 3, capacity: 10 } })
+
+    const map = screen.getByRole('img', { name: '7 of 10 seats sold, 3 left; you are taking 1' })
+    expect(map).toBeInTheDocument()
+
+    await userEvent.click(plus())
+
+    expect(screen.getByRole('img', { name: '7 of 10 seats sold, 3 left; you are taking 2' })).toBeInTheDocument()
+  })
 })

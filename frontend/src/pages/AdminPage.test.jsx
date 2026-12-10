@@ -72,4 +72,32 @@ describe('AdminPage', () => {
     expect(code).toHaveAttribute('aria-invalid', 'true')
     expect(within(dialog).getByText("Event code 'HAMLET-PRI' already exists")).toBeInTheDocument()
   })
+
+  it("shows a sales overview with totals and each event's revenue", async () => {
+    fakeApi({
+      'GET /api/events': [hamlet],
+      'GET /api/admin/stats': {
+        totals: { events: 2, bookings: 3, tickets_sold: 7, revenue: 5250 },
+        events: [
+          { id: 1, code: 'HAMLET-PRI', name: 'Hamlet', category: 'theatre', tickets_sold: 5, revenue: 3750, capacity: 220, seats_available: 6 },
+          { id: 2, code: 'TALK', name: 'Tech Talk', category: 'conference', tickets_sold: 2, revenue: 1500, capacity: 50, seats_available: 48 },
+        ],
+      },
+    })
+    renderPage(<AdminPage />)
+
+    const overview = await screen.findByRole('region', { name: 'Sales overview' })
+    expect(within(overview).getByText('₹5,250')).toBeInTheDocument()
+    expect(within(overview).getByText('7')).toBeInTheDocument()
+    expect(within(overview).getByRole('img', { name: 'Hamlet: ₹3,750 from 5 tickets' })).toBeInTheDocument()
+    expect(within(overview).getByRole('img', { name: 'Tech Talk: ₹1,500 from 2 tickets' })).toBeInTheDocument()
+  })
+
+  it('still manages events when the sales overview cannot load', async () => {
+    fakeApi({ 'GET /api/events': [hamlet], 'GET /api/admin/stats': { status: 500, body: { detail: 'down' } } })
+    renderPage(<AdminPage />)
+
+    expect(await screen.findByRole('heading', { name: 'Hamlet' })).toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Sales overview' })).not.toBeInTheDocument()
+  })
 })

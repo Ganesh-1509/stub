@@ -1,0 +1,90 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { describe, expect, it, vi } from 'vitest'
+import BookingDialog from './BookingDialog'
+
+const event = {
+  id: 7,
+  code: 'HAMLET-PRI',
+  name: 'Hamlet',
+  venue: 'Prithvi Theatre, Mumbai',
+  category: 'theatre',
+  starts_at: '2027-01-15T14:30:00+00:00',
+  price: 750,
+  seats_available: 3,
+  capacity: 220,
+  has_started: false,
+  is_bookable: true,
+}
+
+function renderDialog({ onBook = vi.fn(), onClose = vi.fn(), overrides = {} } = {}) {
+  render(
+    <MemoryRouter>
+      <BookingDialog event={{ ...event, ...overrides }} onBook={onBook} onClose={onClose} />
+    </MemoryRouter>,
+  )
+  return { onBook, onClose }
+}
+
+const plus = () => screen.getByRole('button', { name: 'Add a ticket' })
+const minus = () => screen.getByRole('button', { name: 'Remove a ticket' })
+
+describe('BookingDialog', () => {
+  it('starts at one ticket with the total shown', () => {
+    renderDialog()
+
+    expect(screen.getByRole('dialog', { name: /hamlet/i })).toBeInTheDocument()
+    expect(screen.getByLabelText('Tickets')).toHaveTextContent('1')
+    expect(screen.getByTestId('total')).toHaveTextContent('₹750')
+    expect(minus()).toBeDisabled()
+  })
+
+  it('updates the total as tickets are added', async () => {
+    renderDialog()
+
+    await userEvent.click(plus())
+
+    expect(screen.getByLabelText('Tickets')).toHaveTextContent('2')
+    expect(screen.getByTestId('total')).toHaveTextContent('₹1,500')
+  })
+
+  it('cannot go above the seats left', async () => {
+    renderDialog()
+
+    await userEvent.click(plus())
+    await userEvent.click(plus())
+
+    expect(screen.getByLabelText('Tickets')).toHaveTextContent('3')
+    expect(plus()).toBeDisabled()
+  })
+
+  it('books the chosen number of tickets and confirms', async () => {
+    const onBook = vi.fn().mockResolvedValue({ id: 99, tickets: 2, total_price: 1500 })
+    renderDialog({ onBook })
+
+    await userEvent.click(plus())
+    await userEvent.click(screen.getByRole('button', { name: /confirm 2 tickets/i }))
+
+    expect(onBook).toHaveBeenCalledWith(event.id, 2)
+    expect(await screen.findByText(/you're going/i)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /my bookings/i })).toBeInTheDocument()
+  })
+
+  it('shows the reason when the booking is refused', async () => {
+    const onBook = vi.fn().mockRejectedValue(new Error('Only 1 seat left for this event'))
+    renderDialog({ onBook })
+
+    await userEvent.click(screen.getByRole('button', { name: /confirm 1 ticket/i }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Only 1 seat left for this event')
+  })
+
+  it('closes on Escape', async () => {
+    const { onClose } = renderDialog()
+
+    await userEvent.keyboard('{Escape}')
+
+    expect(onClose).toHaveBeenCalled()
+  })
+})

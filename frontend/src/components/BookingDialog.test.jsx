@@ -109,4 +109,16 @@ describe('BookingDialog', () => {
 
     expect(screen.getByRole('img', { name: '7 of 10 seats sold, 3 left; you are taking 2' })).toBeInTheDocument()
   })
+
+  it('says how many seats each square stands for when a big venue is scaled down', () => {
+    renderDialog({ overrides: { seats_available: 300, capacity: 1200 } })
+
+    expect(screen.getByText('1 square ≈ 10 seats')).toBeInTheDocument()
+  })
+
+  it('shows no scale note when every seat has its own square', () => {
+    renderDialog({ overrides: { seats_available: 3, capacity: 10 } })
+
+    expect(screen.queryByText(/1 square ≈/)).not.toBeInTheDocument()
+  })
 })

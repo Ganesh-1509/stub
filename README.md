@@ -1,7 +1,6 @@
 # Stub: Event Ticket Booking System
 
-<!-- CI badge: add once the repo is on GitHub, e.g.
-![CI](https://github.com/<you>/<repo>/actions/workflows/ci.yml/badge.svg) -->
+[![CI](https://github.com/Ganesh-1509/stub/actions/workflows/ci.yml/badge.svg)](https://github.com/Ganesh-1509/stub/actions/workflows/ci.yml)
 
 A full-stack ticket booking app built test-first for the Incubyte TDD kata. People sign up, browse
 and search upcoming events, see how many seats are left, book tickets and cancel them. Admins add,

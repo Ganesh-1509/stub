@@ -6,6 +6,10 @@ A full-stack ticket booking app built test-first for the Incubyte TDD kata. Peop
 and search upcoming events, see how many seats are left, book tickets and cancel them. Admins add,
 edit and delete events and add seats.
 
+**Live demo: https://stub-kappa.vercel.app.** Use "Try as guest" or "Try as admin" on the login
+page. The frontend runs on Vercel, which forwards `/api` to the FastAPI backend on Render
+(free plan, so the first request after a quiet spell takes about a minute), backed by Neon Postgres.
+
 | Layer | Stack |
 |---|---|
 | Backend | Python 3.13, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, JWT (PyJWT), bcrypt |

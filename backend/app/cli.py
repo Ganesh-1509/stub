@@ -10,6 +10,7 @@ regular user), so the first admin is created here by someone with server access.
 import argparse
 from datetime import UTC, datetime, time, timedelta
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -30,6 +31,9 @@ def create_admin(session: Session, *, name: str, email: str, password: str) -> U
     session.commit()
     return user
 
+
+# Demo venues are in India, so start hours are India time.
+INDIA = ZoneInfo("Asia/Kolkata")
 
 # (code, name, venue, category, days from today, hour, price, seats left, capacity, description)
 DEMO_EVENTS = [
@@ -195,7 +199,7 @@ def seed_demo_events(session: Session) -> int:
                 venue=venue,
                 category=category,
                 description=description,
-                starts_at=datetime.combine(today + timedelta(days=days), time(hour), UTC),
+                starts_at=datetime.combine(today + timedelta(days=days), time(hour), INDIA),
                 price=Decimal(price),
                 seats_available=seats,
                 capacity=capacity,

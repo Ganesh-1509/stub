@@ -5,7 +5,8 @@ import { useAuth } from '../auth/AuthContext'
 import { useToast } from '../components/Toast'
 import { downloadIcs } from '../lib/calendar'
 import { dateParts, formatDateTime, formatPrice } from '../lib/format'
-import { eventImage } from '../lib/images'
+import { categoryLabel, eventImage } from '../lib/images'
+import { categoryTone } from '../lib/theme'
 
 export default function MyBookingsPage() {
   const { token } = useAuth()
@@ -107,6 +108,7 @@ function BookingTicket({ booking, onCancel, style }) {
   const { day, month } = dateParts(event.starts_at)
   const cancelled = booking.status === 'cancelled'
   const image = eventImage(event)
+  const tone = categoryTone(event.category)
 
   async function confirmCancel() {
     setBusy(true)
@@ -120,9 +122,12 @@ function BookingTicket({ booking, onCancel, style }) {
       className={`card flex flex-col overflow-hidden animate-[var(--animate-pop)] sm:flex-row ${cancelled ? 'opacity-70' : ''}`}
       style={style}
     >
-      <div className="relative h-28 shrink-0 overflow-hidden bg-surface sm:h-auto sm:w-44">
-        <img src={image.src} alt="" loading="lazy" className={`h-full w-full object-cover ${cancelled ? 'grayscale' : ''}`} />
-        <time dateTime={event.starts_at} className="absolute top-3 left-3 flex min-w-12 flex-col items-center rounded-xl bg-card px-2 py-1.5 leading-none shadow-sm">
+      <div className="relative h-32 shrink-0 p-2 sm:h-auto sm:w-48" style={{ background: tone.tint }}>
+        <img src={image.src} alt="" loading="lazy" className={`h-full w-full rounded-[16px] object-cover ${cancelled ? 'grayscale' : ''}`} />
+        <span className="absolute right-4 bottom-4 rounded-full px-2.5 py-0.5 text-xs font-medium shadow-sm" style={{ background: tone.tint, color: tone.ink }}>
+          {categoryLabel(event.category)}
+        </span>
+        <time dateTime={event.starts_at} className="absolute top-4 left-4 flex min-w-12 flex-col items-center rounded-xl bg-card px-2 py-1.5 leading-none shadow-sm">
           <span className="font-display text-xl">{day}</span>
           <span className="eyebrow mt-1 text-[10px]">{month}</span>
         </time>

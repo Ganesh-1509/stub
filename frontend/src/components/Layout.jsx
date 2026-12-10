@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import { useAuth } from '../auth/AuthContext'
 import credits from '../../public/img/credits.json'
 
@@ -8,7 +8,7 @@ export function Logo({ inverted = false }) {
     <span className={`flex items-center gap-2 font-display text-xl tracking-tight ${inverted ? 'text-white' : 'text-ink'}`}>
       <svg viewBox="0 0 32 32" className="size-7" aria-hidden="true">
         <path
-          fill={inverted ? '#fff' : 'var(--color-accent)'}
+          fill={inverted ? '#fff' : 'var(--color-ink)'}
           d="M4 8a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v4a4 4 0 0 0 0 8v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-4a4 4 0 0 0 0-8z"
         />
         <path
@@ -33,6 +33,7 @@ const navClass = ({ isActive }) =>
 export default function Layout() {
   const { user, isAdmin, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -42,21 +43,21 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-ground/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-line/60 bg-ground/75 backdrop-blur-xl [view-transition-name:site-header]">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/" className="rounded-md" aria-label="Stub, all events">
+          <Link to="/" viewTransition className="rounded-md" aria-label="Stub, all events">
             <Logo />
           </Link>
 
           <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
-            <NavLink to="/" end className={navClass}>
+            <NavLink to="/" end viewTransition className={navClass}>
               Events
             </NavLink>
-            <NavLink to="/bookings" className={navClass}>
+            <NavLink to="/bookings" viewTransition className={navClass}>
               My bookings
             </NavLink>
             {isAdmin && (
-              <NavLink to="/admin" className={navClass}>
+              <NavLink to="/admin" viewTransition className={navClass}>
                 Manage events
               </NavLink>
             )}
@@ -65,7 +66,7 @@ export default function Layout() {
           <div className="hidden items-center gap-3 sm:flex">
             <span className="text-sm text-muted">
               {user.name}
-              {isAdmin && <span className="ml-2 rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Admin</span>}
+              {isAdmin && <span className="ml-2 rounded-full bg-lilac px-2 py-0.5 text-xs font-medium text-[#45397D]">Admin</span>}
             </span>
             <button type="button" className="btn-ghost" onClick={logout}>
               Log out
@@ -93,9 +94,9 @@ export default function Layout() {
             className="border-t border-line bg-ground px-4 pb-4 sm:hidden"
             onClick={() => setMenuOpen(false)}
           >
-            <NavLink to="/" end className={navClass}>Events</NavLink>
-            <NavLink to="/bookings" className={navClass}>My bookings</NavLink>
-            {isAdmin && <NavLink to="/admin" className={navClass}>Manage events</NavLink>}
+            <NavLink to="/" end viewTransition className={navClass}>Events</NavLink>
+            <NavLink to="/bookings" viewTransition className={navClass}>My bookings</NavLink>
+            {isAdmin && <NavLink to="/admin" viewTransition className={navClass}>Manage events</NavLink>}
             <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
               <span className="text-sm text-muted">{user.name}</span>
               <button type="button" className="btn-quiet" onClick={logout}>Log out</button>
@@ -104,11 +105,12 @@ export default function Layout() {
         )}
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 pb-20 sm:px-6">
+      {/* key: each route remounts, so pages without View Transitions still get the entrance animation */}
+      <main id="main" key={pathname} className="page mx-auto w-full max-w-6xl flex-1 px-4 pb-20 sm:px-6">
         <Outlet />
       </main>
 
-      <footer className="border-t border-line">
+      <footer className="border-t border-line/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
           <Logo />
           <p>

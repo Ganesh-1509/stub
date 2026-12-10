@@ -120,14 +120,14 @@ export default function AuthPage({ mode }) {
               <Link
                 to={copy.switchTo}
                 state={location.state}
-                className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center font-medium text-ink underline decoration-line decoration-2 underline-offset-4 transition hover:decoration-ink"
               >
                 {copy.switchLink}
               </Link>
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[var(--radius-card)] bg-ink lg:h-[calc(100dvh-10rem)] lg:max-h-[620px]">
+          <div className="overflow-hidden rounded-[var(--radius-card)] bg-rose p-2 shadow-[var(--shadow-card)] lg:h-[calc(100dvh-10rem)] lg:max-h-[620px] animate-[var(--animate-enter)] [animation-delay:120ms]">
             <img
               src="/img/photo-f190017879.webp"
               srcSet="/img/photo-f190017879-500.webp 500w, /img/photo-f190017879-960.webp 960w, /img/photo-f190017879.webp 1280w"
@@ -135,7 +135,7 @@ export default function AuthPage({ mode }) {
               width="1280"
               height="853"
               alt="A rock band playing under stage lights"
-              className="aspect-[16/10] h-full w-full object-cover lg:aspect-auto"
+              className="aspect-[16/10] h-full w-full rounded-[18px] object-cover lg:aspect-auto"
             />
           </div>
         </section>

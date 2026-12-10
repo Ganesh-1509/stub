@@ -8,6 +8,7 @@ import FilterPanel from '../components/FilterPanel'
 import { useToast } from '../components/Toast'
 import { activeFilterCount, filtersFromParams, paramsFromFilters } from '../lib/filters'
 import { CATEGORIES, categoryLabel } from '../lib/images'
+import { categoryTone } from '../lib/theme'
 
 const SEARCH_DELAY_MS = 250
 
@@ -140,6 +141,7 @@ export default function EventsPage() {
           {CATEGORIES.map((category) => (
             <CategoryChip
               key={category}
+              tone={categoryTone(category)}
               active={filters.category === category}
               onClick={() => updateFilters({ category: filters.category === category ? '' : category })}
             >
@@ -211,18 +213,28 @@ export default function EventsPage() {
   )
 }
 
-function CategoryChip({ active, onClick, children }) {
+function CategoryChip({ active, onClick, tone, children }) {
+  // A category chip shows its pastel dot, and fills with its tint when selected.
+  const selected = tone
+    ? { background: tone.tint, color: tone.ink, borderColor: tone.ink }
+    : { background: 'var(--color-ink)', color: '#fff', borderColor: 'var(--color-ink)' }
   return (
     <button
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`min-h-10 rounded-full border px-4 text-sm transition active:scale-95 ${
-        active
-          ? 'border-ink bg-ink text-white'
-          : 'border-line bg-card text-ink hover:-translate-y-px hover:border-ink/40'
+      style={active ? selected : undefined}
+      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition duration-200 active:scale-95 ${
+        active ? 'font-medium' : 'border-line bg-card/80 text-ink hover:-translate-y-0.5 hover:border-ink/30'
       }`}
     >
+      {tone && (
+        <span
+          aria-hidden="true"
+          className="size-2.5 rounded-full ring-1 ring-black/5"
+          style={{ background: active ? tone.ink : tone.tint }}
+        />
+      )}
       {children}
     </button>
   )

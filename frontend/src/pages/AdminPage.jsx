@@ -6,6 +6,7 @@ import SeatMeter from '../components/SeatMeter'
 import { useToast } from '../components/Toast'
 import { availability, formatDateTime, formatPrice } from '../lib/format'
 import { categoryLabel } from '../lib/images'
+import { categoryTone } from '../lib/theme'
 
 export default function AdminPage() {
   const { token } = useAuth()
@@ -117,6 +118,7 @@ function AdminRow({ event, onEdit, onDelete, onAddSeats }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const seatInfo = availability(event)
+  const tone = categoryTone(event.category)
 
   async function submitSeats(e) {
     e.preventDefault()
@@ -139,7 +141,10 @@ function AdminRow({ event, onEdit, onDelete, onAddSeats }) {
           <span className="rounded bg-surface px-1.5 py-0.5 font-mono text-[11px] text-muted">{event.code}</span>
         </div>
         <p className="mt-0.5 truncate text-sm text-muted">
-          {categoryLabel(event.category)} · {event.venue}
+          <span className="mr-1.5 rounded-full px-2 py-0.5 text-xs font-medium" style={{ background: tone.tint, color: tone.ink }}>
+            {categoryLabel(event.category)}
+          </span>
+          {event.venue}
         </p>
       </div>
       <div className="text-sm">
@@ -153,7 +158,7 @@ function AdminRow({ event, onEdit, onDelete, onAddSeats }) {
           </span>
           <span className="font-mono text-xs text-muted">{seatInfo.percentSold}%</span>
         </p>
-        <SeatMeter percentSold={seatInfo.percentSold} state={seatInfo.state} />
+        <SeatMeter percentSold={seatInfo.percentSold} state={seatInfo.state} tone={tone.ink} />
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5 lg:justify-end">

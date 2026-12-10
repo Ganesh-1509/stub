@@ -1,6 +1,7 @@
-import { Navigate, Route, Routes, useLocation } from 'react-router'
-import { useAuth } from './auth/AuthContext'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { AuthProvider, useAuth } from './auth/AuthContext'
 import Layout from './components/Layout'
+import { ToastProvider } from './components/Toast'
 import AdminPage from './pages/AdminPage'
 import AuthPage from './pages/AuthPage'
 import EventsPage from './pages/EventsPage'
@@ -23,30 +24,47 @@ function RequireAuth({ children, admin = false }) {
   return children
 }
 
-export default function App() {
+function Providers() {
   return (
-    <Routes>
-      <Route path="/login" element={<AuthPage mode="login" />} />
-      <Route path="/register" element={<AuthPage mode="register" />} />
-      <Route
-        element={
+    <AuthProvider>
+      <ToastProvider>
+        <Outlet />
+      </ToastProvider>
+    </AuthProvider>
+  )
+}
+
+/**
+ * The route table, used by createBrowserRouter in main.jsx. These must be data
+ * routes (not a <Routes> tree): React Router only runs <Link viewTransition>
+ * page animations for navigation between data routes.
+ */
+export const routes = [
+  {
+    element: <Providers />,
+    children: [
+      { path: 'login', element: <AuthPage mode="login" /> },
+      { path: 'register', element: <AuthPage mode="register" /> },
+      {
+        element: (
           <RequireAuth>
             <Layout />
           </RequireAuth>
-        }
-      >
-        <Route index element={<EventsPage />} />
-        <Route path="bookings" element={<MyBookingsPage />} />
-        <Route
-          path="admin"
-          element={
-            <RequireAuth admin>
-              <AdminPage />
-            </RequireAuth>
-          }
-        />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  )
-}
+        ),
+        children: [
+          { index: true, element: <EventsPage /> },
+          { path: 'bookings', element: <MyBookingsPage /> },
+          {
+            path: 'admin',
+            element: (
+              <RequireAuth admin>
+                <AdminPage />
+              </RequireAuth>
+            ),
+          },
+          { path: '*', element: <NotFoundPage /> },
+        ],
+      },
+    ],
+  },
+]

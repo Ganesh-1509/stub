@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { formatDateTime, formatPrice, MAX_TICKETS_PER_BOOKING, maxTickets } from '../lib/format'
+import { categoryLabel } from '../lib/images'
+import { categoryTone } from '../lib/theme'
 import Modal from './Modal'
 
 /**
@@ -16,6 +18,7 @@ export default function BookingDialog({ event, onBook, onClose }) {
   const [booking, setBooking] = useState(null)
 
   const limit = maxTickets(event)
+  const tone = categoryTone(event.category)
   const total = event.price * tickets
   const ticketWord = tickets === 1 ? 'ticket' : 'tickets'
 
@@ -48,7 +51,7 @@ export default function BookingDialog({ event, onBook, onClose }) {
           </p>
           <p className="mt-1 text-sm text-muted">{formatDateTime(event.starts_at)} · {event.venue}</p>
           <div className="mt-7 flex flex-col gap-2 sm:flex-row">
-            <Link to="/bookings" className="btn-primary flex-1">
+            <Link to="/bookings" viewTransition className="btn-primary flex-1">
               See my bookings
             </Link>
             <button type="button" className="btn-quiet flex-1" onClick={onClose}>
@@ -58,7 +61,12 @@ export default function BookingDialog({ event, onBook, onClose }) {
         </div>
       ) : (
         <div className="p-6 pt-8 sm:p-8">
-          <p className="eyebrow">Book tickets</p>
+          <p className="flex items-center gap-2">
+            <span className="eyebrow">Book tickets</span>
+            <span className="rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: tone.tint, color: tone.ink }}>
+              {categoryLabel(event.category)}
+            </span>
+          </p>
           <h2 className="mt-1 pr-8 text-2xl leading-tight">{event.name}</h2>
           <p className="mt-1 text-sm text-muted">
             {formatDateTime(event.starts_at)} · {event.venue}

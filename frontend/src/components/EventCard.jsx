@@ -1,5 +1,6 @@
 import { availability, dateParts, formatDateTime, formatPrice } from '../lib/format'
 import { categoryLabel, eventImage } from '../lib/images'
+import { categoryTone } from '../lib/theme'
 import SeatMeter from './SeatMeter'
 
 const STATUS_TONE = {
@@ -15,13 +16,16 @@ export default function EventCard({ event, onBook, style }) {
   const { day, month } = dateParts(event.starts_at)
   const image = eventImage(event)
   const canBook = event.is_bookable
+  const tone = categoryTone(event.category)
 
   return (
     <article
-      className="group card flex flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)] animate-[var(--animate-pop)]"
-      style={style}
+      className="group card flex flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] animate-[var(--animate-pop)]"
+      style={{ ...style, '--tone-tint': tone.tint, '--tone-ink': tone.ink }}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+      {/* the photo sits inset on its category's pastel tint */}
+      <div className="bg-[var(--tone-tint)] p-2 pb-0">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[18px] bg-surface">
         <img
           src={image.src}
           srcSet={image.srcSet}
@@ -31,12 +35,12 @@ export default function EventCard({ event, onBook, style }) {
           decoding="async"
           className={`h-full w-full object-cover transition duration-500 group-hover:scale-[1.03] ${canBook ? '' : 'grayscale-[0.6]'}`}
         />
-        <span className="absolute top-3 left-3 rounded-full bg-ink/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+        <span className="absolute top-3 left-3 rounded-full bg-[var(--tone-tint)] px-3 py-1 text-xs font-medium text-[var(--tone-ink)] shadow-sm">
           {categoryLabel(event.category)}
         </span>
         <time
           dateTime={event.starts_at}
-          className="absolute top-3 right-3 flex min-w-14 flex-col items-center rounded-xl bg-card px-2.5 py-1.5 leading-none shadow-sm"
+          className="absolute top-3 right-3 flex min-w-14 flex-col items-center rounded-2xl bg-card/95 px-2.5 py-1.5 leading-none shadow-sm backdrop-blur"
         >
           <span className="font-display text-2xl tracking-tight">{day}</span>
           <span className="eyebrow mt-1 text-[10px]">{month}</span>
@@ -47,8 +51,11 @@ export default function EventCard({ event, onBook, style }) {
           </span>
         )}
       </div>
+      </div>
 
-      <div className="perforation mt-0" aria-hidden="true" />
+      <div className="h-4 bg-[linear-gradient(var(--tone-tint)_50%,transparent_50%)]">
+        <div className="perforation top-2" aria-hidden="true" />
+      </div>
 
       <div className="flex flex-1 flex-col gap-4 p-5 pt-4">
         <div className="space-y-1">
@@ -62,7 +69,7 @@ export default function EventCard({ event, onBook, style }) {
             <span className={STATUS_TONE[seats.state]}>{seats.label}</span>
             <span className="font-mono text-xs text-muted">{seats.percentSold}% sold</span>
           </div>
-          <SeatMeter percentSold={seats.percentSold} state={seats.state} />
+          <SeatMeter percentSold={seats.percentSold} state={seats.state} tone={tone.ink} />
         </div>
 
         <div className="flex items-center justify-between gap-3">

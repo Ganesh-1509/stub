@@ -1,19 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router'
-import App from './App'
-import { AuthProvider } from './auth/AuthContext'
-import { ToastProvider } from './components/Toast'
+import { createBrowserRouter, RouterProvider } from 'react-router'
+import { routes } from './App'
 import './index.css'
+
+// A data router with data routes, so <Link viewTransition> animates page changes.
+const router = createBrowserRouter(routes)
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <ToastProvider>
-          <App />
-        </ToastProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <RouterProvider router={router} />
   </StrictMode>,
 )

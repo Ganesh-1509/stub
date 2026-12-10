@@ -65,7 +65,7 @@ export default function FilterPanel({ id, filters, onChange, onClear }) {
                 key={preset.label}
                 type="button"
                 aria-pressed={active}
-                className={`min-h-9 rounded-full px-3 text-xs transition ${active ? 'bg-accent text-white' : 'bg-ground text-ink hover:bg-surface'}`}
+                className={`min-h-9 rounded-full px-3 text-xs transition ${active ? 'bg-accent text-accent-ink' : 'bg-ground text-ink hover:bg-ivory-deep'}`}
                 onClick={() => onChange(active ? { date_from: '', date_to: '' } : { date_from: preset.from, date_to: preset.to })}
               >
                 {preset.label}

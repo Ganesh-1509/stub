@@ -88,7 +88,7 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] bg-sky-100/85 shadow-[0_30px_60px_-40px_rgb(45_86_112/0.5)] ring-1 ring-white/60">
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] bg-petrol-700/85 bg-[radial-gradient(60%_90%_at_100%_0%,rgb(247_167_36/0.18),transparent_60%)] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10">
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
           <div>
             <p className="eyebrow">Hi {firstName}</p>
@@ -101,7 +101,7 @@ export default function EventsPage() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <div className="relative flex-1">
-                <svg viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <svg viewBox="0 0 20 20" className="pointer-events-none absolute top-1/2 left-4 z-10 size-5 -translate-y-1/2 text-[#3e5458]" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
                   <circle cx="9" cy="9" r="5.5" />
                   <path d="M13.5 13.5L17 17" strokeLinecap="round" />
                 </svg>
@@ -132,7 +132,7 @@ export default function EventsPage() {
                 </svg>
                 Filters
                 {filterCount > 0 && (
-                  <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold text-white">
+                  <span className="grid size-5 place-items-center rounded-full bg-accent text-[11px] font-semibold text-accent-ink">
                     {filterCount}
                   </span>
                 )}
@@ -237,7 +237,7 @@ function NextUp({ event, onBook }) {
   return (
     <aside
       aria-label="Next up"
-      className="group relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
+      className="group surface-light relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
     >
       <div className="p-2 pb-0" style={{ background: tone.tint }}>
         <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">
@@ -272,7 +272,7 @@ function CategoryChip({ active, onClick, tone, children }) {
   // A category chip shows its pastel dot, and fills with its tint when selected.
   const selected = tone
     ? { background: tone.tint, color: tone.ink, borderColor: tone.ink }
-    : { background: 'var(--color-ink)', color: '#fff', borderColor: 'var(--color-ink)' }
+    : { background: 'var(--color-saffron)', color: 'var(--color-petrol)', borderColor: 'var(--color-saffron)' }
   return (
     <button
       type="button"
@@ -280,7 +280,7 @@ function CategoryChip({ active, onClick, tone, children }) {
       onClick={onClick}
       style={active ? selected : undefined}
       className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition duration-200 active:scale-95 ${
-        active ? 'font-medium' : 'border-line bg-card/80 text-ink hover:-translate-y-0.5 hover:border-ink/30'
+        active ? 'font-medium' : 'border-line bg-petrol-600/60 text-ink hover:-translate-y-0.5 hover:border-accent'
       }`}
     >
       {tone && (

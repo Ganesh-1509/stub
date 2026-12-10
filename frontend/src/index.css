@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens: "sage and sand", pastel and minimal.
+  Design tokens: petrol blue, ivory and saffron gold (60 / 30 / 10).
   A sand-beige ground, deep sage for the primary action, pastel sage and sky
   bands, and one pastel tone per event category from the same blue, green and
   beige family (src/lib/theme.js). Every text colour reads at 5.7:1 or more.
@@ -9,33 +9,34 @@
   DM Mono for codes and small labels.
 */
 @theme {
-  --color-ground: #c5ddb6;
-  --color-surface: #b3d2a1;
-  --color-card: #fffcf6;
-  --color-ink: #172019;
-  --color-muted: #3b4535;
-  --color-line: #a9c79a;
-  --color-accent: #355a3c;
-  --color-accent-deep: #27432d;
-  --color-accent-soft: #d2e1c8;
-  --color-ring: #2d5670;
+  /* 60% petrol blue (the page), 30% ivory (cards, dialogs, inputs), 10% saffron (actions).
+     These are the page's values; .surface-light below swaps the text colours for ivory
+     surfaces. Every text pairing is 5.9:1 contrast or more. */
+  --color-ground: #002d37;
+  --color-surface: #0b3e4b;
+  --color-card: #fef0dd;
+  --color-ink: #fef0dd;
+  --color-muted: #b9c7c4;
+  --color-line: rgb(254 240 221 / 0.16);
+  --color-accent: #f7a724;
+  --color-accent-deep: #ffbb45;
+  --color-accent-ink: #002d37;
+  --color-accent-soft: #fbd79a;
+  --color-ring: #f7a724;
   --color-warn: #8f3f12;
-  --color-warn-soft: #f6e2d3;
+  --color-warn-soft: #f9dcc4;
   --color-ok: #1f5b47;
   --color-ok-soft: #cdebdf;
   --color-danger: #a3262c;
   --color-danger-soft: #f6dedd;
 
-  /* the pastel family: sage (main), sky (second), sand (ground) */
-  --color-sage-50: #e4ecdd;
-  --color-sage-100: #d2e1c8;
-  --color-sage-300: #a8c09b;
-  --color-sage-700: #3e5c44;
-  --color-sage-800: #2f4834;
-  --color-sky-50: #e1ecf3;
-  --color-sky-100: #b9d5ea;
-  --color-sky-700: #2d5670;
-  --color-sand-100: #e6d3af;
+  --color-petrol: #002d37;
+  --color-petrol-700: #0b3e4b;
+  --color-petrol-600: #135363;
+  --color-ivory: #fef0dd;
+  --color-ivory-deep: #f3dfc2;
+  --color-saffron: #f7a724;
+  --color-saffron-text: #8a4f00;
 
   --font-display: 'Funnel Display', system-ui, sans-serif;
   --font-sans: 'Funnel Sans', system-ui, sans-serif;
@@ -44,8 +45,8 @@
   --radius-card: 24px;
   --radius-control: 14px;
 
-  --shadow-card: 0 1px 2px rgb(32 37 31 / 0.05), 0 14px 34px -20px rgb(47 72 52 / 0.28);
-  --shadow-lift: 0 2px 6px rgb(32 37 31 / 0.06), 0 26px 50px -22px rgb(47 72 52 / 0.36);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.2), 0 18px 40px -22px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.25), 0 30px 60px -24px rgb(0 0 0 / 0.65);
 
   --animate-enter: enter 560ms cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
   --animate-pop: pop 480ms cubic-bezier(0.22, 0.75, 0.2, 1) backwards;
@@ -94,26 +95,26 @@
   width: clamp(200px, 26vw, 360px);
   aspect-ratio: 5 / 3;
   border-radius: 28px;
-  border: 1px solid rgb(255 255 255 / 0.6);
-  box-shadow: 0 40px 70px -30px rgb(39 67 45 / 0.45);
+  border: 1px solid rgb(254 240 221 / 0.25);
+  box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.6);
   /* the ticket's notches, cut with a mask */
   mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
         radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
-  opacity: 0.85;
+  opacity: 0.7;
 }
 .backdrop__orb {
   width: var(--size, 180px);
   aspect-ratio: 1;
   border-radius: 50%;
-  opacity: 0.9;
-  box-shadow: 0 40px 60px -30px rgb(39 67 45 / 0.45);
+  opacity: 0.75;
+  box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6);
 }
-.backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #9cc287); }
-.backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #8bb8d8); }
-.backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #d9bd88); }
-.backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #ffffff, #b9d3aa 55%, #8fb47f); }
-.backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffffff, #a9cbe2 55%, #7fadcc); }
-.backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #ffffff, #e4cfa8 55%, #cdb07c); }
+.backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, rgb(43 120 135 / 0.9), rgb(11 62 75 / 0.9)); }
+.backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, rgb(255 201 110 / 0.85), rgb(247 167 36 / 0.55)); }
+.backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, rgb(254 240 221 / 0.55), rgb(254 240 221 / 0.12)); }
+.backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #7fc1cc, #1e6a79 55%, #0b3e4b); }
+.backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffe2a8, #f7a724 55%, #b86e00); }
+.backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #fffaf0, #fef0dd 55%, #d9c3a0); }
 @keyframes backdrop-float {
   from { transform: translate3d(0, 0, 0) rotateX(26deg) rotateY(-32deg) rotateZ(var(--rz, 0deg)); }
   to { transform: translate3d(7vw, -9vh, 140px) rotateX(-18deg) rotateY(34deg) rotateZ(calc(var(--rz, 0deg) * -1)); }
@@ -138,16 +139,24 @@ html[data-motion='paused'] .backdrop > span {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.42), transparent 45%);
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.45), transparent 45%);
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
 .tilt:hover::after {
   opacity: 1;
 }
-/* a card that rests at a slight 3D angle (Next up) and straightens towards the pointer */
-.tilt--rest {
-  transform: perspective(900px) rotateY(-9deg) rotateX(5deg);
+
+
+/* ---- Typing headline caret (components/TypingHeadline.jsx) ---------------- */
+.typing-caret {
+  margin-left: 0.04em;
+  color: var(--color-saffron);
+  font-weight: 300;
+  animation: caret-blink 1s steps(1, end) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
 }
 
 /* ---- Page transitions ------------------------------------------------------
@@ -178,15 +187,14 @@ html[data-motion='paused'] .backdrop > span {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  /* The page background: a full-screen pastel mesh, green with sky and beige light.
+  /* The page background: deep petrol with a little saffron and teal light.
      It sits on <html> so the 3D backdrop (z-index -1) paints above it. */
   html {
     min-height: 100dvh;
     background:
-      radial-gradient(55% 45% at 100% 0%, #abcde6 0%, transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, #e6d3af 0%, transparent 70%),
-      radial-gradient(40% 35% at 15% 10%, #b3d2a1 0%, transparent 70%),
-      linear-gradient(in oklch 160deg, #c5ddb6, #bfdabf 55%, #bed6dc);
+      radial-gradient(50% 40% at 100% 0%, rgb(247 167 36 / 0.16) 0%, transparent 70%),
+      radial-gradient(55% 45% at 0% 100%, rgb(19 83 99 / 0.85) 0%, transparent 70%),
+      linear-gradient(in oklch 160deg, #002d37, #00262f 60%, #013340);
     background-attachment: fixed;
   }
   h1, h2, h3 {
@@ -206,7 +214,8 @@ html[data-motion='paused'] .backdrop > span {
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-sage-100);
+    background: var(--color-saffron);
+    color: var(--color-petrol);
     color: var(--color-ink);
   }
 }
@@ -217,11 +226,11 @@ html[data-motion='paused'] .backdrop > span {
   @apply active:scale-[0.97] disabled:pointer-events-none;
 }
 @utility btn-primary {
-  @apply btn bg-accent text-white shadow-[0_8px_18px_-10px_rgb(47_72_52/0.7)] hover:-translate-y-0.5 hover:bg-accent-deep hover:shadow-[0_12px_24px_-12px_rgb(47_72_52/0.75)];
+  @apply btn bg-accent font-semibold text-accent-ink shadow-[0_10px_22px_-12px_rgb(247_167_36/0.65)] hover:-translate-y-0.5 hover:bg-accent-deep hover:shadow-[0_14px_28px_-12px_rgb(247_167_36/0.75)];
   @apply disabled:bg-surface disabled:text-muted disabled:shadow-none;
 }
 @utility btn-quiet {
-  @apply btn border border-line bg-card text-ink hover:-translate-y-0.5 hover:border-ink/30 hover:bg-white;
+  @apply btn border border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-accent;
   @apply disabled:text-muted;
 }
 @utility btn-ghost {
@@ -246,7 +255,20 @@ html[data-motion='paused'] .backdrop > span {
     @apply font-mono text-[11px] tracking-[0.08em] text-muted uppercase;
   }
   .card {
-    @apply rounded-[var(--radius-card)] border border-white/70 bg-card shadow-[var(--shadow-card)];
+    @apply rounded-[var(--radius-card)] border border-white/40 bg-card shadow-[var(--shadow-card)];
+  }
+
+  /* Ivory surfaces (cards, dialogs, inputs, toasts): the same variables, light values. */
+  .surface-light,
+  .card,
+  .field {
+    --color-ground: #f3dfc2;
+    --color-surface: #f3dfc2;
+    --color-ink: #002d37;
+    --color-muted: #3e5458;
+    --color-line: #e2cba8;
+    --color-ring: #002d37;
+    color: var(--color-ink);
   }
 
   /* The page's main area takes part in view transitions as "page". */
@@ -274,14 +296,13 @@ html[data-motion='paused'] .backdrop > span {
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: var(--color-ground);
-    box-shadow: inset 0 0 0 1px rgb(226 216 198 / 0.8);
+    background: var(--color-petrol);
   }
   .perforation::before { left: -26px; }
   .perforation::after { right: -26px; }
 
   .skeleton {
-    background: linear-gradient(90deg, var(--color-surface) 25%, #f6f0e6 50%, var(--color-surface) 75%);
+    background: linear-gradient(90deg, var(--color-surface) 25%, #135363 50%, var(--color-surface) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s linear infinite;
   }

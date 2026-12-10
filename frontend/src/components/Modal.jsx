@@ -32,7 +32,7 @@ export default function Modal({ title, onClose, children, wide = false }) {
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
       <div
-        className="absolute inset-0 bg-ink/45 backdrop-blur-[2px] animate-[var(--animate-fade)]"
+        className="absolute inset-0 bg-black/60 backdrop-blur-[3px] animate-[var(--animate-fade)]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -41,7 +41,7 @@ export default function Modal({ title, onClose, children, wide = false }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative max-h-[92vh] w-full overflow-y-auto rounded-t-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] sm:rounded-[var(--radius-card)] ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
+        className={`surface-light relative max-h-[92vh] w-full overflow-y-auto rounded-t-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] sm:rounded-[var(--radius-card)] ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'}`}
       >
         <button
           type="button"

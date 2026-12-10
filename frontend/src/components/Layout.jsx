@@ -14,7 +14,7 @@ export function Logo({ inverted = false }) {
           d="M4 8a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v4a4 4 0 0 0 0 8v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-4a4 4 0 0 0 0-8z"
         />
         <path
-          stroke={inverted ? 'var(--color-ink)' : '#fff'}
+          stroke={inverted ? 'var(--color-ink)' : 'var(--color-petrol)'}
           strokeWidth="2"
           strokeDasharray="2 2.5"
           d="M20 8v16"
@@ -46,11 +46,11 @@ export default function Layout() {
       <Backdrop3D />
       <a
         href="#main"
-        className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-white/60 bg-white/55 backdrop-blur-xl [view-transition-name:site-header]">
+      <header className="sticky top-0 z-40 border-b border-line bg-petrol/80 backdrop-blur-xl [view-transition-name:site-header]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" viewTransition className="inline-flex min-h-11 items-center rounded-md" aria-label="Stub, all events">
             <Logo />
@@ -73,7 +73,7 @@ export default function Layout() {
           <div className="hidden items-center gap-3 sm:flex">
             <span className="text-sm text-muted">
               {user.name}
-              {isAdmin && <span className="ml-2 rounded-full bg-sage-100 px-2 py-0.5 text-xs font-medium text-sage-800">Admin</span>}
+              {isAdmin && <span className="ml-2 rounded-full bg-saffron px-2 py-0.5 text-xs font-semibold text-petrol">Admin</span>}
             </span>
             <button type="button" className="btn-ghost" onClick={logout}>
               Log out
@@ -98,7 +98,7 @@ export default function Layout() {
           <nav
             id="mobile-menu"
             aria-label="Main"
-            className="border-t border-white/60 bg-white/70 px-4 pb-4 backdrop-blur-xl sm:hidden"
+            className="border-t border-line bg-petrol/95 px-4 pb-4 backdrop-blur-xl sm:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <NavLink to="/" end viewTransition className={navClass}>Events</NavLink>
@@ -117,7 +117,7 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-white/60 bg-white/40 backdrop-blur-md">
+      <footer className="border-t border-line bg-petrol-700/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
           <div className="flex items-center justify-between gap-4">
             <Logo />

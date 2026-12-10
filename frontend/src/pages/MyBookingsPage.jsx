@@ -36,7 +36,7 @@ export default function MyBookingsPage() {
 
   return (
     <>
-      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] mb-8 bg-sand-100/90 shadow-[0_30px_60px_-40px_rgb(94_74_44/0.45)] ring-1 ring-white/60">
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] mb-8 bg-[linear-gradient(135deg,rgb(247_167_36/0.22),rgb(11_62_75/0.9)_55%)] shadow-[0_30px_60px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10">
         <p className="eyebrow">My bookings</p>
         <h1 className="mt-2 text-4xl leading-[1.02] sm:text-6xl">Your tickets</h1>
         {bookings && (
@@ -57,7 +57,7 @@ export default function MyBookingsPage() {
               type="button"
               aria-pressed={view === key}
               onClick={() => setView(key)}
-              className={`min-h-10 rounded-full px-4 text-sm transition ${view === key ? 'bg-card font-medium text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
+              className={`min-h-10 rounded-full px-4 text-sm transition ${view === key ? 'surface-light bg-card font-medium text-ink shadow-sm' : 'text-muted hover:text-ink'}`}
             >
               {label} <span className="ml-1 font-mono text-xs text-muted">{count}</span>
             </button>

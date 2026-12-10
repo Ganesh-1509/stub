@@ -57,7 +57,7 @@ export default function AuthPage({ mode }) {
       <Backdrop3D />
       <a
         href="#auth-form"
-        className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="sr-only z-[70] rounded-md bg-accent px-3 py-2 text-accent-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         Skip to the form
       </a>
@@ -129,7 +129,7 @@ export default function AuthPage({ mode }) {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[var(--radius-card)] bg-white/60 p-2 shadow-[var(--shadow-lift)] ring-1 ring-white/70 lg:h-[calc(100dvh-10rem)] lg:max-h-[620px] animate-[var(--animate-enter)] [animation-delay:120ms]">
+          <div className="overflow-hidden rounded-[var(--radius-card)] bg-petrol-700 p-2 shadow-[var(--shadow-lift)] ring-1 ring-white/10 lg:h-[calc(100dvh-10rem)] lg:max-h-[620px] animate-[var(--animate-enter)] [animation-delay:120ms]">
             <img
               src="/img/photo-f190017879.webp"
               srcSet="/img/photo-f190017879-500.webp 500w, /img/photo-f190017879-960.webp 960w, /img/photo-f190017879.webp 1280w"

@@ -35,7 +35,7 @@ STAMP="$(date +%s)"
 EMAIL="e2e-${STAMP}@example.com"
 
 step "1. Logged-out visitors see the landing page"
-ab open "$BASE_URL/"
+ab --init-script e2e/vt-counter.js open "$BASE_URL/"
 ab wait --url "**/home/index.html"
 ab wait --text "Event tickets across India"
 ab screenshot "$SHOTS/01-landing.png"
@@ -48,6 +48,18 @@ ab find label "Password" fill "e2e-pass-123"
 ab find role button click --name "Create account"
 ab wait --text "events coming up"
 ab screenshot "$SHOTS/02-events.png"
+
+step "2b. Moving between pages runs a view transition"
+# e2e/vt-counter.js (an init script) counts document.startViewTransition calls on <html data-vt>.
+BEFORE="$(ab eval "document.documentElement.dataset.vt || 0" | tr -dc '0-9')"
+ab find role link click --name "My bookings"
+ab wait --text "Your tickets"
+AFTER="$(ab eval "document.documentElement.dataset.vt || 0" | tr -dc '0-9')"
+VT_COUNT=$(( ${AFTER:-0} - ${BEFORE:-0} ))
+if [ "${VT_COUNT:-0}" -lt 1 ]; then echo "FAIL: no view transition ran (count ${VT_COUNT:-0})"; exit 1; fi
+echo "view transitions run: $VT_COUNT"
+ab find role link click --name "Events"
+ab wait --text "events coming up"
 
 step "3. Book 2 tickets for $EVENT"
 ab find role button click --name "Book tickets for $EVENT"

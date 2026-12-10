@@ -37,9 +37,7 @@ def test_register_with_existing_email_is_rejected(client):
 def test_email_is_treated_case_insensitively(client):
     client.post("/api/auth/register", json=VALID_USER)
 
-    response = client.post(
-        "/api/auth/register", json={**VALID_USER, "email": "ASHA@Example.com"}
-    )
+    response = client.post("/api/auth/register", json={**VALID_USER, "email": "ASHA@Example.com"})
 
     assert response.status_code == 409
 

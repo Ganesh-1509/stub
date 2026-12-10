@@ -8,7 +8,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    database_url: str = "postgresql+psycopg://event_booking:event_booking@localhost:5432/event_booking"
+    database_url: str = (
+        "postgresql+psycopg://event_booking:event_booking@localhost:5432/event_booking"
+    )
     test_database_url: str = (
         "postgresql+psycopg://event_booking:event_booking@localhost:5432/event_booking_test"
     )

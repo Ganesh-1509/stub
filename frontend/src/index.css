@@ -122,8 +122,10 @@
 html[data-motion='paused'] .backdrop > span {
   animation-play-state: paused;
 }
+/* on a phone the words fill the width, so shapes would sit behind them: keep only faint tickets */
 @media (max-width: 639px) {
-  .backdrop__ticket { opacity: 0.55; }
+  .backdrop__orb { display: none; }
+  .backdrop__ticket { opacity: 0.3; }
 }
 
 /* ---- Card tilt (components/useTilt.js) -----------------------------------------

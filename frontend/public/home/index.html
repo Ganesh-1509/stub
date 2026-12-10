@@ -11,7 +11,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#c5ddb6">
+<meta name="theme-color" content="#002d37">
 <!-- <link rel="canonical" href="https://[the client's domain]/"> : no domain yet -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -26,10 +26,10 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #c5ddb6; --p-surface: #b3d2a1; --p-ink: #172019; --p-muted: #3b4535;
-  --p-accent: #355a3c; --p-accent-ink: #ffffff; --p-action: #355a3c; --p-action-ink: #ffffff;
-  --p-inv-bg: #2f4834; --p-inv-surface: #3e5c44; --p-inv-ink: #f4eee3; --p-inv-muted: #d2e1c8;
-  --p-inv-accent: #f4eee3; --p-inv-accent-ink: #2f4834; --p-inv-action: #f4eee3; --p-inv-action-ink: #2f4834;
+  --p-bg: #002d37; --p-surface: #0b3e4b; --p-ink: #fef0dd; --p-muted: #b9c7c4;
+  --p-accent: #f7a724; --p-accent-ink: #002d37; --p-action: #f7a724; --p-action-ink: #002d37;
+  --p-inv-bg: #fef0dd; --p-inv-surface: #f3dfc2; --p-inv-ink: #002d37; --p-inv-muted: #3e5458;
+  --p-inv-accent: #002d37; --p-inv-accent-ink: #fef0dd; --p-inv-action: #002d37; --p-inv-action-ink: #fef0dd;
   --font-display: "Funnel Display", system-ui, sans-serif;
   --font-text: "Funnel Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -55,39 +55,56 @@
 <style>
   /* page transitions between the landing page and the app (both opt in) */
   @view-transition { navigation: auto; }
-  /* Pastel green page with sky and beige light (the same family as the app, src/lib/theme.js).
-     The mesh sits on <html>; sections are translucent pastel bands, so the slow 3D
-     backdrop shows through them. */
+  /* Petrol blue page (60%), ivory bands and windows (30%), saffron actions (10%):
+     the same palette as the app. The mesh sits on <html>; bands are translucent so
+     the slow 3D backdrop shows through the petrol ones. */
   html {
     background:
-      radial-gradient(55% 45% at 100% 0%, #abcde6 0%, transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, #e6d3af 0%, transparent 70%),
-      linear-gradient(in oklch 160deg, #c5ddb6, #bfdabf 55%, #bed6dc) fixed;
+      radial-gradient(50% 40% at 100% 0%, rgb(247 167 36 / 0.16) 0%, transparent 70%),
+      radial-gradient(55% 45% at 0% 100%, rgb(19 83 99 / 0.85) 0%, transparent 70%),
+      linear-gradient(in oklch 160deg, #002d37, #00262f 60%, #013340) fixed;
   }
   body { background: transparent; }
-  header.nav { background: rgb(255 255 255 / 0.55); backdrop-filter: blur(18px); border-bottom-color: rgb(255 255 255 / 0.6); }
-  main > section.hero { background: radial-gradient(60% 80% at 85% 20%, rgb(171 205 230 / 0.9) 0%, transparent 60%), radial-gradient(50% 70% at 0% 100%, rgb(179 210 161 / 0.9) 0%, transparent 60%); }
-  main > #events { background: rgb(185 213 234 / 0.8); }
-  main > #how { background: rgb(230 211 175 / 0.82); }
-  main > #seats { background: #27432d; color: #f4eee3; }
-  main > #seats p, main > #seats dt { color: #d2e1c8; }
-  main > #seats h2 { color: #f4eee3; }
-  main > #seats { --ink: #f4eee3; --muted: #d2e1c8; --line: rgb(244 238 227 / 0.2); }
-  main > #bookings { background: rgb(179 210 161 / 0.7); }
-  main > #questions { background: rgb(185 213 234 / 0.8); }
+  header.nav { background: rgb(0 45 55 / 0.82); backdrop-filter: blur(18px); border-bottom-color: rgb(254 240 221 / 0.14); }
+  main > section.hero { background: radial-gradient(60% 80% at 85% 20%, rgb(247 167 36 / 0.14) 0%, transparent 60%); }
+  main > #events { background: rgb(11 62 75 / 0.78); }
+  /* ivory bands: the same variables, light values */
+  main > #how, main > #questions { background: #fef0dd; --ink: #002d37; --muted: #3e5458; --line: #e2cba8; --bg: #fef0dd; --surface: #f3dfc2; color: #002d37; }
+  main > #how .link, main > #questions .link { color: #8a4f00; }
+  main > #seats { background: #001f27; color: #fef0dd; }
+  main > #seats p, main > #seats dt { color: #b9c7c4; }
+  main > #seats h2 { color: #fef0dd; }
+  main > #seats { --ink: #fef0dd; --muted: #b9c7c4; --line: rgb(254 240 221 / 0.16); }
+  main > #seats .facts-row dd { color: #f7a724; }
+  main > #bookings { background: rgb(11 62 75 / 0.6); }
+  /* every drawn app window is ivory with petrol text */
+  /* the closing footer: ivory, with the same saffron button as everywhere else */
+  footer.closing.footer--statement { background: #fef0dd; color: #002d37; --ink: #002d37; --muted: #3e5458; --line: #e2cba8; --action: #f7a724; --action-ink: #002d37; }
+  footer.closing .btn--primary { background: #f7a724; color: #002d37; }
+  /* ivory shapes stay faint and away from the hero's words, so text over them keeps its contrast */
+  .backdrop__ticket.backdrop--sand { opacity: 0.3; }
+  .backdrop__orb.backdrop--sand { opacity: 0.35; }
+  .backdrop__orb.backdrop--sky { opacity: 0.55; }
+  /* on a phone the words fill the width, so shapes would sit behind them: keep only faint tickets */
+  @media (max-width: 639px) { .backdrop__orb { display: none; } .backdrop__ticket { opacity: 0.3 !important; } }
+  /* text inside the drawn windows is petrol */
+  .bk, .mb { color: #002d37; }
+  /* on a phone the booking window shows whole: a shorter photo, tighter spacing */
+  @media (max-width: 639px) { .hero__media > .bk { padding: 16px; gap: 8px; } .hero__media .bk .bk__photo { flex: 0 0 84px; min-height: 0; margin: 4px; } .hero__media .bk .bk__title { font-size: 24px; } }
+  .ui { --fx-bg: #fef0dd; --fx-surface: #f3dfc2; --fx-ink: #002d37; --fx-muted: #3e5458; --fx-accent: #f7a724; --fx-accent-ink: #002d37; }
 
   /* the ambient 3D backdrop (same as the app's components/Backdrop3D.jsx) */
   .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 1200px; }
   .backdrop > span { position: absolute; transform-style: preserve-3d; animation: backdrop-float var(--dur, 30s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate; }
-  .backdrop__ticket { width: clamp(200px, 26vw, 360px); aspect-ratio: 5 / 3; border-radius: 28px; border: 1px solid rgb(255 255 255 / 0.6); box-shadow: 0 40px 70px -30px rgb(39 67 45 / 0.45); opacity: 0.85;
+  .backdrop__ticket { width: clamp(200px, 26vw, 360px); aspect-ratio: 5 / 3; border-radius: 28px; border: 1px solid rgb(254 240 221 / 0.25); box-shadow: 0 40px 70px -30px rgb(0 0 0 / 0.6); opacity: 0.7;
     mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
-  .backdrop__orb { width: var(--size, 180px); aspect-ratio: 1; border-radius: 50%; opacity: 0.9; box-shadow: 0 40px 60px -30px rgb(39 67 45 / 0.45); }
-  .backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #9cc287); }
-  .backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #8bb8d8); }
-  .backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #d9bd88); }
-  .backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #ffffff, #b9d3aa 55%, #8fb47f); }
-  .backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffffff, #a9cbe2 55%, #7fadcc); }
-  .backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #ffffff, #e4cfa8 55%, #cdb07c); }
+  .backdrop__orb { width: var(--size, 180px); aspect-ratio: 1; border-radius: 50%; opacity: 0.75; box-shadow: 0 40px 60px -30px rgb(0 0 0 / 0.6); }
+  .backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, rgb(43 120 135 / 0.9), rgb(11 62 75 / 0.9)); }
+  .backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, rgb(255 201 110 / 0.85), rgb(247 167 36 / 0.55)); }
+  .backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, rgb(254 240 221 / 0.55), rgb(254 240 221 / 0.12)); }
+  .backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #7fc1cc, #1e6a79 55%, #0b3e4b); }
+  .backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffe2a8, #f7a724 55%, #b86e00); }
+  .backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #fffaf0, #fef0dd 55%, #d9c3a0); }
   @keyframes backdrop-float {
     from { transform: translate3d(0, 0, 0) rotateX(26deg) rotateY(-32deg) rotateZ(var(--rz, 0deg)); }
     to { transform: translate3d(7vw, -9vh, 140px) rotateX(-18deg) rotateY(34deg) rotateZ(calc(var(--rz, 0deg) * -1)); }
@@ -96,7 +113,7 @@
   /* subtle 3D: the hero's booking window and the app frame sit at a slight angle
      and settle flat under the pointer (an interruptible transition, not a loop) */
   .hero__media { perspective: 1400px; }
-  .hero__media > .bk { transform: rotateY(14deg) rotateX(-5deg); transform-origin: 0 0; transition: transform 700ms cubic-bezier(0.2, 0.9, 0.25, 1.1); box-shadow: 0 50px 80px -40px rgb(39 67 45 / 0.55); }
+  .hero__media > .bk { transform: rotateY(14deg) rotateX(-5deg); transform-origin: 0 0; transition: transform 700ms cubic-bezier(0.2, 0.9, 0.25, 1.1); box-shadow: 0 50px 90px -40px rgb(0 0 0 / 0.75); }
   .hero__media { animation: hero-float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
   @keyframes hero-float { from { translate: 0 0; } to { translate: 0 -7px; } }
   .hero__media:hover > .bk { transform: none; }
@@ -108,33 +125,34 @@
     .hero__media > .bk, .app.ui { transform: none; transition: none; }
   }
 
-  .hero__kicker .dot { background: #3e5c44; }
-  .bk__photo { box-shadow: 0 0 0 8px #d2e1c8; margin: 8px; }
-  .bk__row, .mb__date { background: #e4ecdd !important; }
-  .mb__date { color: #2f4834; }
-  .mb__date small { color: #3e5c44 !important; }
+  .hero__kicker .dot { background: #f7a724; }
+  .bk__photo { box-shadow: 0 0 0 8px #f3dfc2; margin: 8px; }
+  .bk__row, .mb__date { background: #f3dfc2 !important; }
+  .mb__date { color: #002d37; }
+  .mb__date small { color: #3e5458 !important; }
   .mb__pill { background: #cdebdf; color: #1f5b47; }
-  #how .card:nth-child(1) .panel { background: linear-gradient(150deg, #d2e1c8, #e4ecdd) !important; }
-  #how .card:nth-child(2) .panel { background: linear-gradient(150deg, #ccdfec, #e1ecf3) !important; }
-  #how .card:nth-child(3) .panel { background: linear-gradient(150deg, #eae1d1, #f1e6c4) !important; }
-  #bookings .frame { background: linear-gradient(150deg, #d2e1c8, #ccdfec) !important; border-color: transparent !important; }
-  .app.ui { box-shadow: 0 30px 60px -30px rgb(47 72 52 / 0.45); }
+  #how .card:nth-child(1) .panel { background: linear-gradient(150deg, #0b3e4b, #135363) !important; }
+  #how .card:nth-child(2) .panel { background: linear-gradient(150deg, #f7a724, #fbc76a) !important; }
+  #how .card:nth-child(3) .panel { background: linear-gradient(150deg, #135363, #002d37) !important; }
+  #bookings .frame { background: linear-gradient(150deg, #f7a724, #fbc76a 45%, #f3dfc2) !important; border-color: transparent !important; }
+  .app.ui { box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7); }
   /* the calendar mock's highlighted dates take the page's one action colour (sage), not ink */
-  .app .ui-cal__d:is(.is-start, .is-end) b, .app .ui-cal__ev.is-now .ui-cal__date { background: #3e5c44 !important; }
-  .app .ui-cal__date { background: #e4ecdd !important; box-shadow: none !important; }
-  .app .ui-cal__date b { color: #1e271f; }
+  .app .ui-cal__d:is(.is-start, .is-end) b, .app .ui-cal__ev.is-now .ui-cal__date { background: #f7a724 !important; }
+  .app .ui-cal__d:is(.is-start, .is-end) b, .app .ui-cal__ev.is-now .ui-cal__date :is(b, i) { color: #002d37 !important; }
+  .app .ui-cal__date { background: #f3dfc2 !important; box-shadow: none !important; }
+  .app .ui-cal__date b { color: #002d37; }
   /* the floating fact sits inside the photo, clear of its edges */
   .hero__media .ly-float--tr { top: calc(var(--s-5) + 12px); right: calc(var(--s-5) + 12px); }
   @media (max-width: 639px) { .hero__media .ly-float { display: none; } }
   /* hero: three facts on the picture's bottom line fill the column under the buttons */
   .hero__text { display: flex; flex-direction: column; align-self: stretch; }
-  .hero__text .hero__facts { margin-top: auto; padding-top: var(--s-6); border-top: 1px solid #d2e1c8; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hero__text .hero__facts { margin-top: auto; padding-top: var(--s-6); border-top: 1px solid rgb(254 240 221 / 0.18); grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hero__text .hero__facts > div { grid-column: auto; }
-  .hero__text .hero__facts dd { font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: -0.02em; color: #2f4834; }
+  .hero__text .hero__facts dd { font: var(--display-weight) 28px/1.1 var(--font-display); letter-spacing: -0.02em; color: #f7a724; }
   @media (max-width: 1023px) { .hero__text .hero__facts { display: none; } }
   /* the FAQ answers in two columns, so the section uses its width */
   #questions .faq { column-gap: var(--s-7); }
-  #questions .faq h3 { color: #2f4834; }
+  #questions .faq h3 { color: #002d37; }
 
   /* app-frame recipe (sections-library.md) */
   .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
@@ -181,7 +199,7 @@
   .bk__warn { color: #8f3f12; font-size: 13px; font-weight: 500; }
   .bk__total { display: flex; align-items: baseline; justify-content: space-between; }
   .bk__sum { font: 400 34px/1 var(--font-display); letter-spacing: -0.03em; }
-  .bk__go { height: 46px; border-radius: 10px; background: var(--p-accent); color: #fff; display: grid; place-items: center; font-weight: 500; }
+  .bk__go { height: 46px; border-radius: 10px; background: #f7a724; color: #002d37; display: grid; place-items: center; font-weight: 500; }
 
   /* the bookings list in the split frame */
   .mb { padding: 24px; display: grid; gap: 12px; font-size: 15px; }
@@ -242,11 +260,11 @@
 
 <main id="top">
 <div class="backdrop" aria-hidden="true">
-  <span class="backdrop__ticket backdrop--sage" style="top:12%;left:-4%;--dur:30s;--delay:-6s;--rz:-16deg"></span>
+  <span class="backdrop__ticket backdrop--sage" style="top:62%;left:-6%;--dur:30s;--delay:-6s;--rz:-16deg"></span>
   <span class="backdrop__ticket backdrop--sky" style="top:58%;right:-5%;--dur:36s;--delay:-18s;--rz:14deg"></span>
-  <span class="backdrop__ticket backdrop--sand" style="bottom:-8%;left:28%;--dur:28s;--delay:-11s;--rz:-8deg"></span>
+  <span class="backdrop__ticket backdrop--sand" style="bottom:-8%;right:8%;--dur:28s;--delay:-11s;--rz:-8deg"></span>
   <span class="backdrop__orb backdrop--sky" style="top:4%;right:14%;--size:260px;--dur:26s;--delay:-4s"></span>
-  <span class="backdrop__orb backdrop--sage" style="top:46%;left:6%;--size:180px;--dur:32s;--delay:-15s"></span>
+  <span class="backdrop__orb backdrop--sage" style="top:82%;left:-5%;--size:180px;--dur:32s;--delay:-15s"></span>
   <span class="backdrop__orb backdrop--sand" style="bottom:6%;right:30%;--size:140px;--dur:24s;--delay:-20s"></span>
 </div>
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">

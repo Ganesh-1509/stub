@@ -1,0 +1,45 @@
+# One-command local setup: `docker compose up --build`, then open http://localhost:8080
+# Demo logins: use the "Try as guest" / "Try as admin" buttons on the login page.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: event_booking
+      POSTGRES_PASSWORD: event_booking
+      POSTGRES_DB: event_booking
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U event_booking"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://event_booking:event_booking@db:5432/event_booking
+      JWT_SECRET: local-docker-secret-change-me
+      CORS_ORIGINS: '["http://localhost:8080"]'
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # One-off: load the demo events and accounts once the backend has migrated the database.
+  seed:
+    build: ./backend
+    command: sh -c "alembic upgrade head && python -m app.cli seed --demo-users"
+    environment:
+      DATABASE_URL: postgresql+psycopg://event_booking:event_booking@db:5432/event_booking
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:

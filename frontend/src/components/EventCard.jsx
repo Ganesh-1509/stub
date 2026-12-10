@@ -18,7 +18,7 @@ export default function EventCard({ event, onBook, style }) {
   const image = eventImage(event)
   const canBook = event.is_bookable
   const tone = categoryTone(event.category)
-  const tilt = useTilt(4)
+  const tilt = useTilt(8)
 
   return (
     <article

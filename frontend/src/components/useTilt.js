@@ -17,7 +17,7 @@ export default function useTilt(max = 4) {
       const el = event.currentTarget
       const rect = el.getBoundingClientRect()
       const { rx, ry } = tiltFor({ x: event.clientX, y: event.clientY }, rect, max)
-      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`
+      el.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px) scale(1.02)`
       el.style.setProperty('--mx', `${((event.clientX - rect.left) / rect.width) * 100}%`)
       el.style.setProperty('--my', `${((event.clientY - rect.top) / rect.height) * 100}%`)
     },

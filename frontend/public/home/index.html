@@ -11,7 +11,7 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dcead2">
+<meta name="theme-color" content="#c5ddb6">
 <!-- <link rel="canonical" href="https://[the client's domain]/"> : no domain yet -->
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #dcead2; --p-surface: #cbe0be; --p-ink: #1e271f; --p-muted: #46503f;
-  --p-accent: #3e5c44; --p-accent-ink: #ffffff; --p-action: #3e5c44; --p-action-ink: #ffffff;
+  --p-bg: #c5ddb6; --p-surface: #b3d2a1; --p-ink: #172019; --p-muted: #3b4535;
+  --p-accent: #355a3c; --p-accent-ink: #ffffff; --p-action: #355a3c; --p-action-ink: #ffffff;
   --p-inv-bg: #2f4834; --p-inv-surface: #3e5c44; --p-inv-ink: #f4eee3; --p-inv-muted: #d2e1c8;
   --p-inv-accent: #f4eee3; --p-inv-accent-ink: #2f4834; --p-inv-action: #f4eee3; --p-inv-action-ink: #2f4834;
   --font-display: "Funnel Display", system-ui, sans-serif;
@@ -60,49 +60,51 @@
      backdrop shows through them. */
   html {
     background:
-      radial-gradient(55% 45% at 100% 0%, #cfe3f0 0%, transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, #eee2cb 0%, transparent 70%),
-      linear-gradient(in oklch 160deg, #dcead2, #d6e7d6 55%, #d9e5e6) fixed;
+      radial-gradient(55% 45% at 100% 0%, #abcde6 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, #e6d3af 0%, transparent 70%),
+      linear-gradient(in oklch 160deg, #c5ddb6, #bfdabf 55%, #bed6dc) fixed;
   }
   body { background: transparent; }
   header.nav { background: rgb(255 255 255 / 0.55); backdrop-filter: blur(18px); border-bottom-color: rgb(255 255 255 / 0.6); }
-  main > section.hero { background: radial-gradient(60% 80% at 85% 20%, rgb(207 227 240 / 0.9) 0%, transparent 60%), radial-gradient(50% 70% at 0% 100%, rgb(203 224 190 / 0.9) 0%, transparent 60%); }
-  main > #events { background: rgb(207 227 240 / 0.72); }
-  main > #how { background: rgb(238 226 203 / 0.78); }
-  main > #seats { background: #2f4834; color: #f4eee3; }
+  main > section.hero { background: radial-gradient(60% 80% at 85% 20%, rgb(171 205 230 / 0.9) 0%, transparent 60%), radial-gradient(50% 70% at 0% 100%, rgb(179 210 161 / 0.9) 0%, transparent 60%); }
+  main > #events { background: rgb(185 213 234 / 0.8); }
+  main > #how { background: rgb(230 211 175 / 0.82); }
+  main > #seats { background: #27432d; color: #f4eee3; }
   main > #seats p, main > #seats dt { color: #d2e1c8; }
   main > #seats h2 { color: #f4eee3; }
   main > #seats { --ink: #f4eee3; --muted: #d2e1c8; --line: rgb(244 238 227 / 0.2); }
-  main > #bookings { background: rgb(203 224 190 / 0.6); }
-  main > #questions { background: rgb(207 227 240 / 0.72); }
+  main > #bookings { background: rgb(179 210 161 / 0.7); }
+  main > #questions { background: rgb(185 213 234 / 0.8); }
 
   /* the ambient 3D backdrop (same as the app's components/Backdrop3D.jsx) */
   .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; perspective: 1200px; }
-  .backdrop > span { position: absolute; transform-style: preserve-3d; animation: backdrop-float var(--dur, 44s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate; }
-  .backdrop__ticket { width: clamp(180px, 22vw, 300px); aspect-ratio: 5 / 3; border-radius: 28px; border: 1px solid rgb(255 255 255 / 0.6); box-shadow: 0 30px 60px -30px rgb(47 72 52 / 0.35); opacity: 0.55;
+  .backdrop > span { position: absolute; transform-style: preserve-3d; animation: backdrop-float var(--dur, 30s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate; }
+  .backdrop__ticket { width: clamp(200px, 26vw, 360px); aspect-ratio: 5 / 3; border-radius: 28px; border: 1px solid rgb(255 255 255 / 0.6); box-shadow: 0 40px 70px -30px rgb(39 67 45 / 0.45); opacity: 0.85;
     mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
-  .backdrop__orb { width: var(--size, 180px); aspect-ratio: 1; border-radius: 50%; opacity: 0.6; filter: blur(1px); }
-  .backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #b9d3aa); }
-  .backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #a9cbe2); }
-  .backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #e4cfa8); }
+  .backdrop__orb { width: var(--size, 180px); aspect-ratio: 1; border-radius: 50%; opacity: 0.9; box-shadow: 0 40px 60px -30px rgb(39 67 45 / 0.45); }
+  .backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #9cc287); }
+  .backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #8bb8d8); }
+  .backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #d9bd88); }
   .backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #ffffff, #b9d3aa 55%, #8fb47f); }
   .backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffffff, #a9cbe2 55%, #7fadcc); }
   .backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #ffffff, #e4cfa8 55%, #cdb07c); }
   @keyframes backdrop-float {
-    from { transform: translate3d(0, 0, 0) rotateX(14deg) rotateY(-18deg) rotateZ(var(--rz, 0deg)); }
-    to { transform: translate3d(3vw, -4vh, 60px) rotateX(-10deg) rotateY(22deg) rotateZ(calc(var(--rz, 0deg) * -0.5)); }
+    from { transform: translate3d(0, 0, 0) rotateX(26deg) rotateY(-32deg) rotateZ(var(--rz, 0deg)); }
+    to { transform: translate3d(7vw, -9vh, 140px) rotateX(-18deg) rotateY(34deg) rotateZ(calc(var(--rz, 0deg) * -1)); }
   }
 
   /* subtle 3D: the hero's booking window and the app frame sit at a slight angle
      and settle flat under the pointer (an interruptible transition, not a loop) */
   .hero__media { perspective: 1400px; }
-  .hero__media > .bk { transform: rotateY(8deg) rotateX(-3deg); transform-origin: 0 0; transition: transform 600ms cubic-bezier(0.22, 0.75, 0.2, 1); }
+  .hero__media > .bk { transform: rotateY(14deg) rotateX(-5deg); transform-origin: 0 0; transition: transform 700ms cubic-bezier(0.2, 0.9, 0.25, 1.1); box-shadow: 0 50px 80px -40px rgb(39 67 45 / 0.55); }
+  .hero__media { animation: hero-float 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite alternate; }
+  @keyframes hero-float { from { translate: 0 0; } to { translate: 0 -7px; } }
   .hero__media:hover > .bk { transform: none; }
   #events .wrap { perspective: 1800px; }
-  .app.ui { transform: rotateX(-6deg); transform-origin: 50% 0; transition: transform 700ms cubic-bezier(0.22, 0.75, 0.2, 1); }
+  .app.ui { transform: rotateX(-11deg); transform-origin: 50% 0; transition: transform 700ms cubic-bezier(0.22, 0.75, 0.2, 1); }
   .app.ui:hover { transform: none; }
   @media (prefers-reduced-motion: reduce) {
-    .backdrop > span { animation: none; }
+    .backdrop > span, .hero__media { animation: none; }
     .hero__media > .bk, .app.ui { transform: none; transition: none; }
   }
 
@@ -240,10 +242,12 @@
 
 <main id="top">
 <div class="backdrop" aria-hidden="true">
-  <span class="backdrop__ticket backdrop--sage" style="top:14%;left:-3%;--dur:46s;--delay:-8s;--rz:-14deg"></span>
-  <span class="backdrop__ticket backdrop--sky" style="top:60%;right:-4%;--dur:52s;--delay:-22s;--rz:12deg"></span>
-  <span class="backdrop__orb backdrop--sky" style="top:6%;right:16%;--size:220px;--dur:38s;--delay:-5s"></span>
-  <span class="backdrop__orb backdrop--sand" style="bottom:8%;left:20%;--size:140px;--dur:34s;--delay:-27s"></span>
+  <span class="backdrop__ticket backdrop--sage" style="top:12%;left:-4%;--dur:30s;--delay:-6s;--rz:-16deg"></span>
+  <span class="backdrop__ticket backdrop--sky" style="top:58%;right:-5%;--dur:36s;--delay:-18s;--rz:14deg"></span>
+  <span class="backdrop__ticket backdrop--sand" style="bottom:-8%;left:28%;--dur:28s;--delay:-11s;--rz:-8deg"></span>
+  <span class="backdrop__orb backdrop--sky" style="top:4%;right:14%;--size:260px;--dur:26s;--delay:-4s"></span>
+  <span class="backdrop__orb backdrop--sage" style="top:46%;left:6%;--size:180px;--dur:32s;--delay:-15s"></span>
+  <span class="backdrop__orb backdrop--sand" style="bottom:6%;right:30%;--size:140px;--dur:24s;--delay:-20s"></span>
 </div>
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">

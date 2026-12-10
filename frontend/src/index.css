@@ -9,14 +9,14 @@
   DM Mono for codes and small labels.
 */
 @theme {
-  --color-ground: #dcead2;
-  --color-surface: #cbe0be;
+  --color-ground: #c5ddb6;
+  --color-surface: #b3d2a1;
   --color-card: #fffcf6;
-  --color-ink: #1e271f;
-  --color-muted: #46503f;
-  --color-line: #c6d7ba;
-  --color-accent: #3e5c44;
-  --color-accent-deep: #2f4834;
+  --color-ink: #172019;
+  --color-muted: #3b4535;
+  --color-line: #a9c79a;
+  --color-accent: #355a3c;
+  --color-accent-deep: #27432d;
   --color-accent-soft: #d2e1c8;
   --color-ring: #2d5670;
   --color-warn: #8f3f12;
@@ -33,9 +33,9 @@
   --color-sage-700: #3e5c44;
   --color-sage-800: #2f4834;
   --color-sky-50: #e1ecf3;
-  --color-sky-100: #ccdfec;
+  --color-sky-100: #b9d5ea;
   --color-sky-700: #2d5670;
-  --color-sand-100: #eee2cb;
+  --color-sand-100: #e6d3af;
 
   --font-display: 'Funnel Display', system-ui, sans-serif;
   --font-sans: 'Funnel Sans', system-ui, sans-serif;
@@ -88,48 +88,48 @@
 .backdrop > span {
   position: absolute;
   transform-style: preserve-3d;
-  animation: backdrop-float var(--dur, 44s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate;
+  animation: backdrop-float var(--dur, 30s) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--delay, 0s) infinite alternate;
 }
 .backdrop__ticket {
-  width: clamp(180px, 22vw, 300px);
+  width: clamp(200px, 26vw, 360px);
   aspect-ratio: 5 / 3;
   border-radius: 28px;
   border: 1px solid rgb(255 255 255 / 0.6);
-  box-shadow: 0 30px 60px -30px rgb(47 72 52 / 0.35);
+  box-shadow: 0 40px 70px -30px rgb(39 67 45 / 0.45);
   /* the ticket's notches, cut with a mask */
   mask: radial-gradient(circle 16px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
         radial-gradient(circle 16px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
-  opacity: 0.55;
+  opacity: 0.85;
 }
 .backdrop__orb {
   width: var(--size, 180px);
   aspect-ratio: 1;
   border-radius: 50%;
-  opacity: 0.6;
-  filter: blur(1px);
+  opacity: 0.9;
+  box-shadow: 0 40px 60px -30px rgb(39 67 45 / 0.45);
 }
-.backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #b9d3aa); }
-.backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #a9cbe2); }
-.backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #e4cfa8); }
+.backdrop__ticket.backdrop--sage { background: linear-gradient(in oklch 135deg, #f4f9ef, #9cc287); }
+.backdrop__ticket.backdrop--sky { background: linear-gradient(in oklch 135deg, #f2f8fc, #8bb8d8); }
+.backdrop__ticket.backdrop--sand { background: linear-gradient(in oklch 135deg, #fffaf0, #d9bd88); }
 .backdrop__orb.backdrop--sage { background: radial-gradient(circle at 32% 28%, #ffffff, #b9d3aa 55%, #8fb47f); }
 .backdrop__orb.backdrop--sky { background: radial-gradient(circle at 32% 28%, #ffffff, #a9cbe2 55%, #7fadcc); }
 .backdrop__orb.backdrop--sand { background: radial-gradient(circle at 32% 28%, #ffffff, #e4cfa8 55%, #cdb07c); }
 @keyframes backdrop-float {
-  from { transform: translate3d(0, 0, 0) rotateX(14deg) rotateY(-18deg) rotateZ(var(--rz, 0deg)); }
-  to { transform: translate3d(3vw, -4vh, 60px) rotateX(-10deg) rotateY(22deg) rotateZ(calc(var(--rz, 0deg) * -0.5)); }
+  from { transform: translate3d(0, 0, 0) rotateX(26deg) rotateY(-32deg) rotateZ(var(--rz, 0deg)); }
+  to { transform: translate3d(7vw, -9vh, 140px) rotateX(-18deg) rotateY(34deg) rotateZ(calc(var(--rz, 0deg) * -1)); }
 }
 html[data-motion='paused'] .backdrop > span {
   animation-play-state: paused;
 }
 @media (max-width: 639px) {
-  .backdrop__ticket { opacity: 0.4; }
+  .backdrop__ticket { opacity: 0.55; }
 }
 
 /* ---- Card tilt (components/useTilt.js) -----------------------------------------
    The JS writes the transform; this transition eases it back when the pointer
    leaves, and can be interrupted. A soft sheen follows the pointer. */
 .tilt {
-  transition: transform 450ms cubic-bezier(0.22, 0.75, 0.2, 1), box-shadow 300ms ease-out;
+  transition: transform 600ms cubic-bezier(0.2, 0.9, 0.25, 1.15), box-shadow 300ms ease-out;
   will-change: transform;
 }
 .tilt::after {
@@ -138,12 +138,16 @@ html[data-motion='paused'] .backdrop > span {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.28), transparent 45%);
+  background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 0.42), transparent 45%);
   opacity: 0;
   transition: opacity 300ms ease-out;
 }
 .tilt:hover::after {
   opacity: 1;
+}
+/* a card that rests at a slight 3D angle (Next up) and straightens towards the pointer */
+.tilt--rest {
+  transform: perspective(900px) rotateY(-9deg) rotateX(5deg);
 }
 
 /* ---- Page transitions ------------------------------------------------------
@@ -179,10 +183,10 @@ html[data-motion='paused'] .backdrop > span {
   html {
     min-height: 100dvh;
     background:
-      radial-gradient(55% 45% at 100% 0%, #cfe3f0 0%, transparent 70%),
-      radial-gradient(50% 40% at 0% 100%, #eee2cb 0%, transparent 70%),
-      radial-gradient(40% 35% at 15% 10%, #cbe0be 0%, transparent 70%),
-      linear-gradient(in oklch 160deg, #dcead2, #d6e7d6 55%, #d9e5e6);
+      radial-gradient(55% 45% at 100% 0%, #abcde6 0%, transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, #e6d3af 0%, transparent 70%),
+      radial-gradient(40% 35% at 15% 10%, #b3d2a1 0%, transparent 70%),
+      linear-gradient(in oklch 160deg, #c5ddb6, #bfdabf 55%, #bed6dc);
     background-attachment: fixed;
   }
   h1, h2, h3 {

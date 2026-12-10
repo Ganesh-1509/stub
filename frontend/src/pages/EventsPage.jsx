@@ -233,12 +233,12 @@ function NextUp({ event, onBook }) {
   const tone = categoryTone(event.category)
   const seats = availability(event)
   const image = eventImage(event)
-  const tilt = useTilt(5)
+  const tilt = useTilt(10)
   return (
     <aside
       {...tilt}
       aria-label="Next up"
-      className="group tilt relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
+      className="group tilt tilt--rest relative overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-lift)] animate-[var(--animate-pop)] [animation-delay:140ms]"
     >
       <div className="p-2 pb-0" style={{ background: tone.tint }}>
         <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">

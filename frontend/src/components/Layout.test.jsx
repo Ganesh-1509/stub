@@ -30,6 +30,34 @@ function renderApp(path = '/') {
 beforeEach(() => logIn())
 afterEach(() => localStorage.clear())
 
+describe('Layout background motion', () => {
+  afterEach(() => delete document.documentElement.dataset.motion)
+
+  it('lets people pause the moving background, and remembers it', async () => {
+    renderApp('/')
+
+    const toggle = screen.getByRole('button', { name: 'Pause background motion' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    expect(document.documentElement.dataset.motion).toBe('paused')
+    expect(localStorage.getItem('stub.motion')).toBe('paused')
+  })
+
+  it('starts paused when it was paused last time', () => {
+    localStorage.setItem('stub.motion', 'paused')
+
+    renderApp('/')
+
+    expect(screen.getByRole('button', { name: 'Pause background motion' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(document.documentElement.dataset.motion).toBe('paused')
+  })
+})
+
 describe('Layout mobile menu', () => {
   it('closes after choosing a page from it', async () => {
     renderApp('/')

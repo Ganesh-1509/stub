@@ -43,6 +43,10 @@ def create_app() -> FastAPI:
             },
         )
 
+    @app.get("/api/health", tags=["health"])
+    def health() -> dict:
+        return {"status": "ok"}
+
     app.include_router(auth.router)
     app.include_router(events.router)
     app.include_router(bookings.router)

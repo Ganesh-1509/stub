@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app.config import get_settings
 from app.errors import AppError
-from app.routers import auth, events
+from app.routers import auth, bookings, events
 
 
 def readable_validation_message(error: dict) -> str:
@@ -45,6 +45,7 @@ def create_app() -> FastAPI:
 
     app.include_router(auth.router)
     app.include_router(events.router)
+    app.include_router(bookings.router)
     return app
 
 

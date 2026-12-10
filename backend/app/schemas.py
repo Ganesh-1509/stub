@@ -123,3 +123,25 @@ class EventUpdate(BaseModel):
 
 class AddSeatsRequest(BaseModel):
     seats: int = Field(ge=1, strict=True)
+
+
+# --- Bookings ------------------------------------------------------------------
+
+
+class BookingRequest(BaseModel):
+    # strict: 2.5, "2" and null are rejected rather than silently converted.
+    tickets: int = Field(ge=1, strict=True)
+
+
+class BookingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    tickets: int
+    unit_price: Money
+    total_price: Money
+    status: str
+    booked_at: datetime
+    cancelled_at: datetime | None
+    can_cancel: bool
+    event: EventResponse

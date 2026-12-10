@@ -56,6 +56,34 @@ class EventRepository:
         self.session.commit()
         return event
 
+    def try_reserve_seats(self, event_id: int, tickets: int, now: datetime) -> Event | None:
+        """Take seats in ONE conditional UPDATE. Does not commit.
+
+        The WHERE clause re-checks "enough seats" and "not started" inside the
+        database. PostgreSQL locks the row, so when many requests race for the
+        last seats each one sees the previous one's result: no overselling.
+        Returns the updated event, or None if the conditions were not met.
+        """
+        return self.session.scalar(
+            update(Event)
+            .where(
+                Event.id == event_id,
+                Event.seats_available >= tickets,
+                Event.starts_at > now,
+            )
+            .values(seats_available=Event.seats_available - tickets)
+            .returning(Event)
+            .execution_options(populate_existing=True)
+        )
+
+    def release_seats(self, event_id: int, tickets: int) -> None:
+        """Give seats back (on cancellation). Does not commit."""
+        self.session.execute(
+            update(Event)
+            .where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + tickets)
+        )
+
     def search_upcoming(self, filters: EventSearch, now: datetime) -> list[Event]:
         query = select(Event).where(Event.starts_at > now)
         query = self._apply_filters(query, filters, now.tzinfo)

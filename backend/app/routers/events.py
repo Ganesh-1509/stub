@@ -7,8 +7,16 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query, Response, status
 
-from app.dependencies import AdminUser, CurrentUser, EventServiceDep
-from app.schemas import AddSeatsRequest, EventCreate, EventResponse, EventSearch, EventUpdate
+from app.dependencies import AdminUser, BookingServiceDep, CurrentUser, EventServiceDep
+from app.schemas import (
+    AddSeatsRequest,
+    BookingRequest,
+    BookingResponse,
+    EventCreate,
+    EventResponse,
+    EventSearch,
+    EventUpdate,
+)
 
 router = APIRouter(prefix="/api/events", tags=["events"])
 
@@ -50,3 +58,12 @@ def delete_event(event_id: int, service: EventServiceDep, _: AdminUser):
 @router.post("/{event_id}/add-seats", response_model=EventResponse)
 def add_seats(event_id: int, request: AddSeatsRequest, service: EventServiceDep, _: AdminUser):
     return service.add_seats(event_id, request)
+
+
+@router.post(
+    "/{event_id}/book", response_model=BookingResponse, status_code=status.HTTP_201_CREATED
+)
+def book_tickets(
+    event_id: int, request: BookingRequest, service: BookingServiceDep, user: CurrentUser
+):
+    return service.book(user, event_id, request)

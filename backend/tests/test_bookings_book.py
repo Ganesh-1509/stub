@@ -121,14 +121,14 @@ def test_concurrent_bookings_never_oversell(db_session, user_headers):
     """
     from concurrent.futures import ThreadPoolExecutor
 
-    from app.repositories.booking_repository import BookingRepository
-    from app.services.booking_service import BookingService
     from sqlalchemy import select
 
     from app.errors import ValidationFailed
     from app.models import Event, User
+    from app.repositories.booking_repository import BookingRepository
     from app.repositories.event_repository import EventRepository
     from app.schemas import BookingRequest
+    from app.services.booking_service import BookingService
     from tests.conftest import TestSession
 
     event = insert_event(db_session, seats_available=5)

@@ -1,9 +1,170 @@
-# Event Ticket Booking System
+# Stub: Event Ticket Booking System
 
-A full-stack event ticket booking app built test-first (TDD) for the Incubyte kata.
+A full-stack ticket booking app built test-first for the Incubyte TDD kata. People sign up, browse
+and search upcoming events, see how many seats are left, book tickets and cancel them. Admins add,
+edit and delete events and add seats.
 
-- **Backend:** Python, FastAPI, SQLAlchemy, PostgreSQL, JWT auth
-- **Frontend:** React (JavaScript), Vite, Tailwind CSS
+| Layer | Stack |
+|---|---|
+| Backend | Python 3.13, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL, JWT (PyJWT), bcrypt |
+| Frontend | React 19 (JavaScript), Vite, Tailwind CSS 4, React Router |
+| Tests | pytest + pytest-cov (against a real PostgreSQL test database), Vitest + Testing Library |
 
-> Work in progress. Setup instructions, screenshots, the test report and the
-> "My AI Usage" section will be added as the project is built.
+![Events page](docs/screenshots/02-events.png)
+
+## What stands out
+
+- **No overselling, proven by a test.** A booking takes its seats in one conditional SQL
+  `UPDATE … WHERE seats_available >= :tickets AND starts_at > now()`. PostgreSQL locks the row, so
+  concurrent requests queue up. `test_concurrent_bookings_never_oversell` fires 20 simultaneous
+  bookings at 5 seats: exactly 5 succeed. A `CHECK (seats_available >= 0)` constraint backs it up.
+- **Cancel exactly once.** Cancelling locks the booking row (`SELECT … FOR UPDATE`), so two clicks
+  at the same moment can't both return the seats.
+- **Price snapshot.** Each booking stores the unit price at booking time, so later price changes
+  never alter what someone paid.
+- **Errors you can show to people.** Every error is one sentence (`"Only 3 seats left for this
+  event"`, `"Event code 'ROCK-2027' already exists"`). Validation errors also come back per field,
+  so the admin form shows them under the right input.
+- **A UI built for speed.** Filters live in the URL (shareable, Back button works), `/` jumps to
+  search, the Book dialog has a bounded −/+ counter and a live total, a booking updates the seat
+  meter in place, cancel is a two-step inline confirm, and bookings export to your calendar (.ics).
+- **Accessible and responsive.** Skip link, visible focus, focus-trapped dialogs that close on
+  Escape, labelled controls, 44px tap targets, reduced-motion support, and layouts from 320px up.
+
+## Architecture
+
+```
+backend/app/
+  routers/        HTTP only: parse the request, call a service, return a schema
+  services/       Business rules (AuthService, EventService, BookingService)
+  repositories/   The only code that runs SQL
+  models.py       SQLAlchemy tables (User, Event, Booking)
+  schemas.py      Pydantic request/response shapes and validation
+  errors.py       Domain errors (NotFound, Conflict, …) mapped to HTTP in one handler
+  dependencies.py Wiring: builds services, resolves the current user from the JWT
+  security.py     bcrypt hashing and JWT helpers (pure functions)
+  cli.py          create-admin and seed commands
+frontend/src/
+  api/client.js   fetch wrapper + every endpoint in one place
+  auth/           session context (token in localStorage)
+  lib/            pure helpers (prices, availability, URL filters, .ics), unit-tested
+  components/     EventCard, BookingDialog, Modal, FilterPanel, …
+  pages/          Events, My bookings, Manage events, Login/Register
+```
+
+Services depend on repositories, not on SQL or FastAPI. That's why the race-condition fallbacks
+can be tested with small stub repositories (`tests/test_race_conditions.py`), and why time-based
+rules take an injectable clock.
+
+### API
+
+| Method | Path | Who |
+|---|---|---|
+| POST | `/api/auth/register` | anyone (always creates a regular user) |
+| POST | `/api/auth/login` | anyone |
+| GET | `/api/events` | logged in: upcoming events, soonest first |
+| GET | `/api/events/search?q=&name=&venue=&category=&date_from=&date_to=&min_price=&max_price=` | logged in |
+| GET | `/api/events/{id}` | logged in |
+| POST | `/api/events` | admin |
+| PUT | `/api/events/{id}` | admin (partial update) |
+| DELETE | `/api/events/{id}` | admin (removes its bookings) |
+| POST | `/api/events/{id}/add-seats` `{ "seats": 50 }` | admin |
+| POST | `/api/events/{id}/book` `{ "tickets": 2 }` | logged in |
+| GET | `/api/bookings/me` | logged in |
+| POST | `/api/bookings/{id}/cancel` | the booking's owner |
+
+Interactive docs: http://localhost:8000/docs once the backend is running.
+
+## Running it locally
+
+You need **Python 3.12+**, **Node 20+** and **PostgreSQL 14+**.
+
+### 1. Databases
+
+Create a user and two databases (one for the app, one for tests), e.g. in `psql` as `postgres`:
+
+```sql
+CREATE USER event_booking WITH PASSWORD 'event_booking' CREATEDB;
+CREATE DATABASE event_booking OWNER event_booking;
+CREATE DATABASE event_booking_test OWNER event_booking;
+```
+
+### 2. Backend
+
+```bash
+cd backend
+python -m venv .venv
+.venv/Scripts/activate          # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+cp .env.example .env            # edit if your database URL differs; set a real JWT_SECRET
+alembic upgrade head            # create the tables
+python -m app.cli seed          # 12 demo events (optional)
+python -m app.cli create-admin --name "Admin" --email admin@example.com --password change-me-123
+uvicorn app.main:app --reload   # http://localhost:8000
+```
+
+### 3. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                     # http://localhost:5173 (proxies /api to :8000)
+```
+
+Log in with the admin you created, or register a new account for a regular user.
+
+### Tests
+
+```bash
+cd backend && python -m pytest --cov=app      # 100 tests, uses event_booking_test
+cd frontend && npm test                       # 27 tests
+```
+
+The latest run, with coverage, is in [docs/test-report.md](docs/test-report.md):
+**100 backend tests and 27 frontend tests passing, 97% backend coverage.**
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Login](docs/screenshots/01-login.png) | ![Book tickets](docs/screenshots/03-book-tickets.png) |
+| ![My bookings](docs/screenshots/04-my-bookings.png) | ![Manage events](docs/screenshots/05-admin.png) |
+| ![Events on a phone](docs/screenshots/06-mobile-events.png) | ![Bookings on a phone](docs/screenshots/07-mobile-bookings.png) |
+
+## How it was built (TDD)
+
+The commit history follows red → green → refactor: each `test: … (red)` commit adds failing tests
+and the next `feat: … (green)` commit makes them pass. Backend tests run against real PostgreSQL,
+because the booking rules depend on database behaviour (row locks, constraints) that a mock would
+hide.
+
+## My AI Usage
+
+**Tool:** Claude Code (Anthropic's CLI agent, model Claude Opus 5.5), used throughout. Every
+commit it helped with carries a `Co-Authored-By: Claude` trailer, and the full, unedited chat
+history is in [`prompts/`](prompts/).
+
+**How I used it:**
+
+- **Choosing the stack.** I gave it the assessment PDF. Because I'm not comfortable with
+  TypeScript, we chose FastAPI + plain-JavaScript React.
+- **Environment setup.** Installing Python and the packages, and creating the PostgreSQL user and
+  databases.
+- **Writing tests first, then code.** For each feature it wrote the failing tests from the spec's
+  business rules, ran them to show red, then wrote the implementation and showed green. I reviewed
+  each step and asked it to explain the design (layers, atomic seat updates, row locking).
+- **Design.** I pointed it at a design skill (taste-skill), which it used to pick the palette and
+  typefaces and to source licensed stand-in photographs from Wikimedia Commons.
+- **Checking its own work.** It screenshotted the running app in a headless browser at desktop
+  and phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo
+  credit) and fixed them test-first.
+
+**Reflection:**
+
+> _TODO (write this in your own words before submitting): what AI sped up, where you had to
+> steer or correct it, what you learned from its explanations, and what you would do differently._
+
+## Photo credits
+
+Event photographs are stand-ins from Wikimedia Commons under CC BY / CC BY-SA licences. The
+photographer credits are in the app's footer and in `frontend/public/img/credits.json`.

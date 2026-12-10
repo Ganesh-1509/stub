@@ -1,20 +1,44 @@
 """Request and response shapes (validated by Pydantic)."""
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from datetime import datetime
+from decimal import Decimal
+from typing import Annotated
+
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    PlainSerializer,
+    StringConstraints,
+)
+
+from app.models import Category
+
+
+def _text(max_length: int, min_length: int = 1):
+    """A string that is trimmed, then length-checked (so "   " counts as empty)."""
+    return Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=min_length, max_length=max_length)
+    ]
+
+
+# Prices are stored as exact decimals but sent to the frontend as plain JSON numbers.
+Money = Annotated[Decimal, PlainSerializer(float, return_type=float)]
+PriceInput = Annotated[Decimal, Field(ge=0, max_digits=10, decimal_places=2)]
+EventCode = Annotated[
+    str, StringConstraints(strip_whitespace=True, to_upper=True, min_length=1, max_length=30)
+]
+
+
+# --- Auth ----------------------------------------------------------------------
 
 
 class RegisterRequest(BaseModel):
-    name: str = Field(min_length=1, max_length=100)
+    name: _text(100)
     email: EmailStr
     password: str = Field(min_length=8, max_length=72)  # bcrypt uses at most 72 bytes
-
-    @field_validator("name")
-    @classmethod
-    def name_must_not_be_blank(cls, value: str) -> str:
-        value = value.strip()
-        if not value:
-            raise ValueError("Name must not be blank")
-        return value
 
 
 class UserResponse(BaseModel):
@@ -35,3 +59,36 @@ class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+# --- Events --------------------------------------------------------------------
+
+
+class EventCreate(BaseModel):
+    code: EventCode
+    name: _text(150)
+    description: _text(2000, min_length=0) = ""
+    venue: _text(150)
+    category: Category
+    starts_at: AwareDatetime
+    price: PriceInput
+    seats: int = Field(ge=0)
+    image_url: _text(500, min_length=0) | None = None
+
+
+class EventResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    code: str
+    name: str
+    description: str
+    venue: str
+    category: str
+    starts_at: datetime
+    price: Money
+    seats_available: int
+    capacity: int
+    image_url: str | None
+    has_started: bool
+    is_bookable: bool

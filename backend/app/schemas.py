@@ -1,6 +1,6 @@
 """Request and response shapes (validated by Pydantic)."""
 
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Annotated
 
@@ -92,3 +92,16 @@ class EventResponse(BaseModel):
     image_url: str | None
     has_started: bool
     is_bookable: bool
+
+
+class EventSearch(BaseModel):
+    """Query-string filters for GET /api/events/search. Every filter is optional."""
+
+    q: str | None = Field(default=None, description="Matches name, venue or category")
+    name: str | None = None
+    venue: str | None = None
+    category: Category | None = None
+    date_from: date | None = None
+    date_to: date | None = None
+    min_price: Decimal | None = Field(default=None, ge=0)
+    max_price: Decimal | None = Field(default=None, ge=0)

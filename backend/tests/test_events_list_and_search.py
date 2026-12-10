@@ -138,3 +138,10 @@ def test_date_from_after_date_to_is_rejected(client, user_headers):
 
     assert response.status_code == 400
     assert response.json()["detail"] == "date_from cannot be after date_to"
+
+
+def test_search_treats_percent_and_underscore_literally(client, db_session, user_headers):
+    insert_event(db_session, code="A", name="100% Comedy")
+    insert_event(db_session, code="B", name="1000 Comedy")
+
+    assert codes(search(client, user_headers, name="100%")) == ["A"]

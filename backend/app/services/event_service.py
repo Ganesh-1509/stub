@@ -8,7 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from app.errors import Conflict, ValidationFailed
 from app.models import Event
 from app.repositories.event_repository import EventRepository
-from app.schemas import EventCreate
+from app.schemas import EventCreate, EventSearch
 
 
 def utc_now() -> datetime:
@@ -41,6 +41,20 @@ class EventService:
         except IntegrityError as error:  # a concurrent create took the same code
             self.events.session.rollback()
             raise Conflict(self._duplicate_code_message(request.code)) from error
+
+    def list_upcoming(self) -> list[Event]:
+        return self.events.search_upcoming(EventSearch(), now=self.clock())
+
+    def search(self, filters: EventSearch) -> list[Event]:
+        if (
+            filters.min_price is not None
+            and filters.max_price is not None
+            and filters.min_price > filters.max_price
+        ):
+            raise ValidationFailed("min_price cannot be greater than max_price")
+        if filters.date_from and filters.date_to and filters.date_from > filters.date_to:
+            raise ValidationFailed("date_from cannot be after date_to")
+        return self.events.search_upcoming(filters, now=self.clock())
 
     # --- rules ---------------------------------------------------------------
 

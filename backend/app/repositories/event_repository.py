@@ -1,9 +1,18 @@
 """Data access for events. The only place that queries the events table."""
 
-from sqlalchemy import select
+from datetime import datetime, time, timedelta
+
+from sqlalchemy import Select, or_, select
 from sqlalchemy.orm import Session
 
 from app.models import Event
+from app.schemas import EventSearch
+
+
+def _contains(text: str) -> str:
+    """Pattern for a case-insensitive 'contains' match, with LIKE wildcards escaped."""
+    escaped = text.strip().replace("\\", "\\\\").replace("%", r"\%").replace("_", r"\_")
+    return f"%{escaped}%"
 
 
 class EventRepository:
@@ -21,3 +30,37 @@ class EventRepository:
         self.session.commit()
         self.session.refresh(event)
         return event
+
+    def search_upcoming(self, filters: EventSearch, now: datetime) -> list[Event]:
+        query = select(Event).where(Event.starts_at > now)
+        query = self._apply_filters(query, filters, now.tzinfo)
+        return list(self.session.scalars(query.order_by(Event.starts_at, Event.id)))
+
+    @staticmethod
+    def _apply_filters(query: Select, filters: EventSearch, tz) -> Select:
+        if filters.q and filters.q.strip():
+            pattern = _contains(filters.q)
+            query = query.where(
+                or_(
+                    Event.name.ilike(pattern),
+                    Event.venue.ilike(pattern),
+                    Event.category.ilike(pattern),
+                )
+            )
+        if filters.name and filters.name.strip():
+            query = query.where(Event.name.ilike(_contains(filters.name)))
+        if filters.venue and filters.venue.strip():
+            query = query.where(Event.venue.ilike(_contains(filters.venue)))
+        if filters.category:
+            query = query.where(Event.category == filters.category)
+        if filters.min_price is not None:
+            query = query.where(Event.price >= filters.min_price)
+        if filters.max_price is not None:
+            query = query.where(Event.price <= filters.max_price)
+        if filters.date_from:
+            query = query.where(Event.starts_at >= datetime.combine(filters.date_from, time(), tz))
+        if filters.date_to:
+            # Inclusive of the whole day: everything before midnight of the next day.
+            end = datetime.combine(filters.date_to + timedelta(days=1), time(), tz)
+            query = query.where(Event.starts_at < end)
+        return query

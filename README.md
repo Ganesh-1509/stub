@@ -251,6 +251,9 @@ chat history is in [`prompts/`](prompts/).
   phone sizes, found problems (demo event times in the wrong time zone, a mis-encoded photo credit,
   page transitions silently not running, the mobile menu staying open) and fixed each test-first.
 
+  **REFLECTION**
+  I used AI to code parts of the website and used git repos to train it to design a professional website with immaculate UI?UX
+
 ## Photo credits
 
 Event photographs are stand-ins from Wikimedia Commons under CC BY / CC BY-SA licences. The

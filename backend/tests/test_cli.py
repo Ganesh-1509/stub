@@ -59,3 +59,34 @@ def test_demo_events_start_at_evening_or_daytime_hours_in_india(db_session):
         local = event.starts_at.astimezone(ZoneInfo("Asia/Kolkata"))
         assert 9 <= local.hour <= 21, f"{event.code} starts at {local:%H:%M} IST"
         assert local.minute == 0
+
+
+def test_seed_demo_users_creates_a_guest_and_an_admin(db_session):
+    from app.cli import DEMO_ADMIN, DEMO_GUEST, seed_demo_users
+
+    created = seed_demo_users(db_session)
+
+    guest = db_session.scalar(select(User).where(User.email == DEMO_GUEST["email"]))
+    admin = db_session.scalar(select(User).where(User.email == DEMO_ADMIN["email"]))
+    assert created == 2
+    assert guest.role == "user"
+    assert admin.role == "admin"
+    assert verify_password(DEMO_GUEST["password"], guest.password_hash)
+    assert verify_password(DEMO_ADMIN["password"], admin.password_hash)
+
+
+def test_seeding_demo_users_twice_resets_them_without_duplicates(db_session):
+    from app.cli import DEMO_GUEST, seed_demo_users
+
+    seed_demo_users(db_session)
+    guest = db_session.scalar(select(User).where(User.email == DEMO_GUEST["email"]))
+    guest.role = "admin"
+    db_session.commit()
+
+    created_again = seed_demo_users(db_session)
+
+    db_session.expire_all()
+    assert created_again == 0
+    assert db_session.scalar(select(func.count()).select_from(User)) == 2
+    guest = db_session.scalar(select(User).where(User.email == DEMO_GUEST["email"]))
+    assert guest.role == "user"

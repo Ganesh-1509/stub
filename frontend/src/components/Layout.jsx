@@ -46,8 +46,8 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-line/60 bg-ground/75 backdrop-blur-xl [view-transition-name:site-header]">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <header className="sticky top-0 z-40 border-b border-sage-100 bg-sage-50/80 backdrop-blur-xl [view-transition-name:site-header]">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <Link to="/" viewTransition className="inline-flex min-h-11 items-center rounded-md" aria-label="Stub, all events">
             <Logo />
           </Link>
@@ -69,7 +69,7 @@ export default function Layout() {
           <div className="hidden items-center gap-3 sm:flex">
             <span className="text-sm text-muted">
               {user.name}
-              {isAdmin && <span className="ml-2 rounded-full bg-lilac px-2 py-0.5 text-xs font-medium text-[#45397D]">Admin</span>}
+              {isAdmin && <span className="ml-2 rounded-full bg-sage-100 px-2 py-0.5 text-xs font-medium text-sage-800">Admin</span>}
             </span>
             <button type="button" className="btn-ghost" onClick={logout}>
               Log out
@@ -94,7 +94,7 @@ export default function Layout() {
           <nav
             id="mobile-menu"
             aria-label="Main"
-            className="border-t border-line bg-ground px-4 pb-4 sm:hidden"
+            className="border-t border-sage-100 bg-sage-50 px-4 pb-4 sm:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <NavLink to="/" end viewTransition className={navClass}>Events</NavLink>
@@ -109,12 +109,12 @@ export default function Layout() {
       </header>
 
       {/* key: each route remounts, so pages without View Transitions still get the entrance animation */}
-      <main id="main" key={pathname} className="page mx-auto w-full max-w-6xl flex-1 px-4 pb-20 sm:px-6">
+      <main id="main" key={pathname} className="page mx-auto w-full max-w-7xl flex-1 px-4 pb-20 sm:px-6">
         <Outlet />
       </main>
 
-      <footer className="border-t border-line/70">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
+      <footer className="border-t border-sage-100 bg-sage-50">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:px-6">
           <Logo />
           <p>
             Photographs via Wikimedia Commons:{' '}

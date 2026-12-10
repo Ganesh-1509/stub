@@ -7,7 +7,8 @@ import EventCard from '../components/EventCard'
 import FilterPanel from '../components/FilterPanel'
 import { useToast } from '../components/Toast'
 import { activeFilterCount, filtersFromParams, paramsFromFilters } from '../lib/filters'
-import { CATEGORIES, categoryLabel } from '../lib/images'
+import { availability, formatDateTime, formatPrice } from '../lib/format'
+import { CATEGORIES, categoryLabel, eventImage } from '../lib/images'
 import { categoryTone } from '../lib/theme'
 
 const SEARCH_DELAY_MS = 250
@@ -81,18 +82,24 @@ export default function EventsPage() {
   }
 
   const filterCount = activeFilterCount(filters)
+  const nextUp = soonestBookable(events)
   const firstName = user.name.split(' ')[0]
 
   return (
     <>
-      <section className="pt-10 pb-8 sm:pt-14 animate-[var(--animate-enter)]">
-        <p className="eyebrow">Hi {firstName}</p>
-        <h1 className="mt-2 max-w-3xl text-4xl leading-[1.02] sm:text-6xl">
-          Book seats for concerts, matches and talks
-        </h1>
-        <p className="mt-4 max-w-xl text-muted">
-          Every event shows the seats left before you book. Choose how many you need and you're in.
-        </p>
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] bg-sage-100/80">
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-12">
+          <div>
+            <p className="eyebrow">Hi {firstName}</p>
+            <h1 className="mt-2 max-w-3xl text-4xl leading-[1.02] sm:text-6xl">
+              Book seats for concerts, matches and talks
+            </h1>
+            <p className="mt-4 max-w-xl text-muted">
+              Every event shows the seats left before you book. Choose how many you need and you're in.
+            </p>
+          </div>
+          {nextUp && <NextUp event={nextUp} onBook={setBookingFor} />}
+        </div>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
@@ -160,7 +167,7 @@ export default function EventsPage() {
         )}
       </section>
 
-      <section aria-labelledby="results-heading">
+      <section aria-labelledby="results-heading" className="mt-10">
         <div className="mb-4 flex items-baseline justify-between">
           <h2 id="results-heading" className="text-lg">
             {events === null
@@ -193,7 +200,7 @@ export default function EventsPage() {
         )}
 
         {events?.length > 0 && (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {events.map((event, index) => (
               <EventCard
                 key={event.id}
@@ -210,6 +217,52 @@ export default function EventsPage() {
         <BookingDialog event={bookingFor} onBook={book} onClose={() => setBookingFor(null)} />
       )}
     </>
+  )
+}
+
+/** The soonest event in the list that can still be booked, or null. */
+function soonestBookable(events) {
+  const bookable = (events ?? []).filter((event) => event.is_bookable)
+  bookable.sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
+  return bookable[0] ?? null
+}
+
+/** The header's spotlight: the next event you can still get into, bookable in one click. */
+function NextUp({ event, onBook }) {
+  const tone = categoryTone(event.category)
+  const seats = availability(event)
+  const image = eventImage(event)
+  return (
+    <aside
+      aria-label="Next up"
+      className="group overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-card)] animate-[var(--animate-pop)] [animation-delay:140ms]"
+    >
+      <div className="p-2 pb-0" style={{ background: tone.tint }}>
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[18px]">
+          <img src={image.src} srcSet={image.srcSet} sizes="400px" alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+          <span className="absolute top-3 left-3 rounded-full bg-card/95 px-3 py-1 text-xs font-medium text-ink shadow-sm">
+            Next up
+          </span>
+        </div>
+      </div>
+      <div className="space-y-3 p-5">
+        <div>
+          <p className="font-display text-2xl leading-tight tracking-tight">{event.name}</p>
+          <p className="mt-1 text-sm text-muted">
+            {formatDateTime(event.starts_at)} · {event.venue}
+          </p>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="font-display text-xl tracking-tight">{formatPrice(event.price)}</p>
+            <p className={`text-xs ${seats.state === 'low' ? 'font-medium text-warn' : 'text-muted'}`}>{seats.label}</p>
+          </div>
+          <button type="button" className="btn-primary" aria-label={`Book next: ${event.name}`} onClick={() => onBook(event)}>
+            Book tickets
+          </button>
+        </div>
+      </div>
+    </aside>
   )
 }
 
@@ -242,7 +295,7 @@ function CategoryChip({ active, onClick, tone, children }) {
 
 function SkeletonGrid() {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i} className="card overflow-hidden">
           <div className="skeleton aspect-[16/10]" />

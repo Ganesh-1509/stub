@@ -1,37 +1,41 @@
 @import 'tailwindcss';
 
 /*
-  Design tokens: "pastel minimal".
-  A warm off-white ground, near-black ink for text and the primary action, and
-  soft pastel tints that only colour things (one per event category, see
-  src/lib/theme.js). Every text colour reads at 6.6:1 or more on its ground.
+  Design tokens: "sage and sand", pastel and minimal.
+  A sand-beige ground, deep sage for the primary action, pastel sage and sky
+  bands, and one pastel tone per event category from the same blue, green and
+  beige family (src/lib/theme.js). Every text colour reads at 5.7:1 or more.
   Type: Funnel Display for headings and numbers, Funnel Sans for text,
   DM Mono for codes and small labels.
 */
 @theme {
-  --color-ground: #fbf8f4;
-  --color-surface: #f3eee7;
-  --color-card: #ffffff;
-  --color-ink: #1d1b20;
-  --color-muted: #57525c;
-  --color-line: #e8e1d8;
-  --color-accent: #1d1b20;
-  --color-accent-deep: #3a3640;
-  --color-accent-soft: #e4def7;
-  --color-ring: #5b6ce0;
-  --color-warn: #a8400d;
-  --color-warn-soft: #ffe7da;
-  --color-ok: #1b5a37;
-  --color-ok-soft: #d2f0de;
-  --color-danger: #b3262d;
-  --color-danger-soft: #fbe2e4;
+  --color-ground: #f4eee3;
+  --color-surface: #eae1d1;
+  --color-card: #fffcf6;
+  --color-ink: #20251f;
+  --color-muted: #535a50;
+  --color-line: #e2d8c6;
+  --color-accent: #3e5c44;
+  --color-accent-deep: #2f4834;
+  --color-accent-soft: #d2e1c8;
+  --color-ring: #2d5670;
+  --color-warn: #8f3f12;
+  --color-warn-soft: #f6e2d3;
+  --color-ok: #1f5b47;
+  --color-ok-soft: #cdebdf;
+  --color-danger: #a3262c;
+  --color-danger-soft: #f6dedd;
 
-  --color-rose: #fbd9e3;
-  --color-sky: #d3e7fa;
-  --color-mint: #d2f0de;
-  --color-lilac: #e4def7;
-  --color-butter: #fcefc0;
-  --color-peach: #ffddcc;
+  /* the pastel family: sage (main), sky (second), sand (ground) */
+  --color-sage-50: #e4ecdd;
+  --color-sage-100: #d2e1c8;
+  --color-sage-300: #a8c09b;
+  --color-sage-700: #3e5c44;
+  --color-sage-800: #2f4834;
+  --color-sky-50: #e1ecf3;
+  --color-sky-100: #ccdfec;
+  --color-sky-700: #2d5670;
+  --color-sand-100: #eae1d1;
 
   --font-display: 'Funnel Display', system-ui, sans-serif;
   --font-sans: 'Funnel Sans', system-ui, sans-serif;
@@ -40,8 +44,8 @@
   --radius-card: 24px;
   --radius-control: 14px;
 
-  --shadow-card: 0 1px 2px rgb(29 27 32 / 0.04), 0 12px 32px -18px rgb(29 27 32 / 0.18);
-  --shadow-lift: 0 2px 6px rgb(29 27 32 / 0.05), 0 24px 48px -20px rgb(29 27 32 / 0.26);
+  --shadow-card: 0 1px 2px rgb(32 37 31 / 0.05), 0 14px 34px -20px rgb(47 72 52 / 0.28);
+  --shadow-lift: 0 2px 6px rgb(32 37 31 / 0.06), 0 26px 50px -22px rgb(47 72 52 / 0.36);
 
   --animate-enter: enter 640ms cubic-bezier(0.22, 0.75, 0.2, 1) both;
   --animate-pop: pop 360ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
@@ -106,9 +110,9 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(40% 50% at 12% 30%, rgb(255 221 204 / 0.55), transparent 70%),
-      radial-gradient(35% 45% at 55% 10%, rgb(228 222 247 / 0.6), transparent 70%),
-      radial-gradient(40% 50% at 92% 35%, rgb(211 231 250 / 0.6), transparent 70%);
+      radial-gradient(42% 55% at 10% 25%, rgb(210 225 200 / 0.75), transparent 70%),
+      radial-gradient(35% 45% at 55% 5%, rgb(234 225 209 / 0.8), transparent 70%),
+      radial-gradient(42% 55% at 92% 30%, rgb(204 223 236 / 0.75), transparent 70%);
     animation: drift 18s ease-in-out infinite alternate;
   }
   h1, h2, h3 {
@@ -128,7 +132,7 @@
     outline-offset: 3px;
   }
   ::selection {
-    background: var(--color-lilac);
+    background: var(--color-sage-100);
     color: var(--color-ink);
   }
 }
@@ -139,7 +143,7 @@
   @apply active:scale-[0.97] disabled:pointer-events-none;
 }
 @utility btn-primary {
-  @apply btn bg-accent text-white shadow-[0_6px_16px_-8px_rgb(29_27_32/0.5)] hover:-translate-y-0.5 hover:bg-accent-deep hover:shadow-[0_10px_22px_-10px_rgb(29_27_32/0.55)];
+  @apply btn bg-accent text-white shadow-[0_8px_18px_-10px_rgb(47_72_52/0.7)] hover:-translate-y-0.5 hover:bg-accent-deep hover:shadow-[0_12px_24px_-12px_rgb(47_72_52/0.75)];
   @apply disabled:bg-surface disabled:text-muted disabled:shadow-none;
 }
 @utility btn-quiet {
@@ -197,20 +201,20 @@
     height: 18px;
     border-radius: 50%;
     background: var(--color-ground);
-    box-shadow: inset 0 0 0 1px rgb(232 225 216 / 0.7);
+    box-shadow: inset 0 0 0 1px rgb(226 216 198 / 0.8);
   }
   .perforation::before { left: -26px; }
   .perforation::after { right: -26px; }
 
   .skeleton {
-    background: linear-gradient(90deg, var(--color-surface) 25%, #f8f4ee 50%, var(--color-surface) 75%);
+    background: linear-gradient(90deg, var(--color-surface) 25%, #f6f0e6 50%, var(--color-surface) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s linear infinite;
   }
 
   /* One page container: equal left and right margins (120px at 1440, ~20px on a phone). */
   .wrap {
-    width: min(100% - 2 * clamp(16px, 5vw, 64px), 1200px);
+    width: min(100% - 2 * clamp(16px, 5vw, 64px), 1320px);
     margin-inline: auto;
   }
 }

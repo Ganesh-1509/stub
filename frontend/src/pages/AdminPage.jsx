@@ -59,7 +59,7 @@ export default function AdminPage() {
 
   return (
     <>
-      <section className="flex flex-col gap-6 pt-10 pb-8 sm:flex-row sm:items-end sm:justify-between sm:pt-14 animate-[var(--animate-enter)]">
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] mb-8 flex flex-col gap-6 bg-sand-100 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Admin</p>
           <h1 className="mt-2 text-4xl leading-[1.02] sm:text-6xl">Manage events</h1>

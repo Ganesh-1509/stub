@@ -36,7 +36,7 @@ export default function MyBookingsPage() {
 
   return (
     <>
-      <section className="pt-10 pb-8 sm:pt-14 animate-[var(--animate-enter)]">
+      <section className="relative mt-6 overflow-hidden rounded-[32px] px-5 py-10 sm:mt-8 sm:px-12 sm:py-14 animate-[var(--animate-enter)] mb-8 bg-sky-100/80">
         <p className="eyebrow">My bookings</p>
         <h1 className="mt-2 text-4xl leading-[1.02] sm:text-6xl">Your tickets</h1>
         {bookings && (

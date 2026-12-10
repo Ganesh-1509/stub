@@ -127,7 +127,7 @@ export default function AuthPage({ mode }) {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[var(--radius-card)] bg-rose p-2 shadow-[var(--shadow-card)] lg:h-[calc(100dvh-10rem)] lg:max-h-[620px] animate-[var(--animate-enter)] [animation-delay:120ms]">
+          <div className="overflow-hidden rounded-[var(--radius-card)] bg-sage-100 p-2 shadow-[var(--shadow-card)] lg:h-[calc(100dvh-10rem)] lg:max-h-[620px] animate-[var(--animate-enter)] [animation-delay:120ms]">
             <img
               src="/img/photo-f190017879.webp"
               srcSet="/img/photo-f190017879-500.webp 500w, /img/photo-f190017879-960.webp 960w, /img/photo-f190017879.webp 1280w"

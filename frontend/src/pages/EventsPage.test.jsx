@@ -90,7 +90,8 @@ describe('EventsPage', () => {
     expect(screen.getByText('Booked 2 tickets for Hamlet')).toBeInTheDocument()
 
     await userEvent.click(within(dialog).getByRole('button', { name: 'Keep browsing' }))
-    expect(screen.getByText('Only 8 left')).toBeInTheDocument()
+    const card = screen.getByRole('heading', { name: 'Hamlet' }).closest('article')
+    expect(within(card).getByText('Only 8 left')).toBeInTheDocument()
   })
 
   it('spotlights the soonest event that can still be booked, skipping sold-out ones', async () => {

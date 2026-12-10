@@ -51,3 +51,23 @@ def insert_event(session, **overrides):
 
 def days_from_now(days: int) -> datetime:
     return datetime.now(UTC) + timedelta(days=days)
+
+
+def insert_booking(session, *, user_email: str, event, tickets: int = 1, status="confirmed"):
+    """Insert a booking directly, e.g. for an event that has since started."""
+    from sqlalchemy import select
+
+    from app.models import Booking, User
+
+    user = session.scalar(select(User).where(User.email == user_email))
+    booking = Booking(
+        user_id=user.id,
+        event_id=event.id,
+        tickets=tickets,
+        unit_price=event.price,
+        total_price=event.price * tickets,
+        status=status,
+    )
+    session.add(booking)
+    session.commit()
+    return booking

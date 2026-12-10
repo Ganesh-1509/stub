@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +20,16 @@ class Settings(BaseSettings):
     # Lowered only in tests to keep them fast; never lower it in production.
     password_rounds: int = 12
     cors_origins: list[str] = ["http://localhost:5173"]
+
+    @field_validator("database_url", "test_database_url")
+    @classmethod
+    def use_the_psycopg_driver(cls, url: str) -> str:
+        """Hosts such as Neon and Render give `postgres(ql)://` URLs; SQLAlchemy needs
+        the driver named, so a pasted URL works as-is."""
+        for prefix in ("postgresql://", "postgres://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url.removeprefix(prefix)
+        return url
 
 
 @lru_cache

@@ -27,3 +27,6 @@ shots/
 
 # tdd-guard runtime data (test results, guard state)
 .claude/tdd-guard/
+
+# agent-browser e2e screenshots (regenerated each run)
+e2e/screenshots/
